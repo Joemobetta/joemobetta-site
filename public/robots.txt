@@ -1,4 +1,7 @@
+# Search engines may crawl every public page and asset, including CSS and JS under /assets/.
+# /admin is not blocked here so search engines can read its noindex tag and header.
 User-agent: *
 Allow: /
+Allow: /assets/
 
 Sitemap: https://joemobetta.com/sitemap.xml
