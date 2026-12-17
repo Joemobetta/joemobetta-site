@@ -4,7 +4,7 @@ Static website for **JoeGetta MoBetta LLC** — lawn care, landscaping, and home
 
 - Live domain (after cutover): https://joemobetta.com
 - Cloudflare Pages project: `joemobetta-site`
-- Stack: plain HTML, CSS, and one small JS file. No build step, no external fonts, no libraries.
+- Stack: plain HTML and CSS, a small contact-form JS file, and a separate admin JS file. No build step and no external fonts. Public pages load only local files; the private `/admin` page loads the Supabase JS client from a pinned CDN file with an integrity hash.
 
 ## Structure
 
@@ -16,14 +16,20 @@ public/
   request.html      Contact / Request (/request — old URL kept)
   porchlight.html   Porchlight notice (/porchlight — links to https://porchlight.fun)
   404.html          Not found page
+  admin.html        Private admin sign-in + chat (/admin — noindex, not in sitemap)
   _headers          Cloudflare Pages security + cache headers
   _redirects        Old ZenBusiness/Duda URLs -> closest new page (301)
   robots.txt
   sitemap.xml
   assets/css/styles.css
+  assets/css/admin.css        Admin-only styles
   assets/js/main.js   Contact form (mailto fallback)
+  assets/js/admin.js          Admin UI (sign-in, live chat, accounts panel)
+  assets/js/admin-config.js   Public Supabase URL + public anon key
   assets/img/mark.svg
   assets/img/og-cover.png
+supabase/
+  admin-chat.sql    Database tables, RLS, storage bucket, RPCs for the admin area
 ```
 
 ## Local preview
@@ -50,6 +56,33 @@ Open http://localhost:8080. Cloudflare Pages features (`_redirects`, `_headers`,
 4. Wait for the zone to become active, then add `joemobetta.com` (and `www`) as custom domains on the Pages project.
 
 DNS is not changed by this repo.
+
+## Admin area (/admin)
+
+A private area for Joseph (`joseph@joemobetta.com`) and the agents he creates. Backend: **Supabase** (project `snkmrmjqdkwkqkexhuvf`) for password-hashed sign-in, Postgres + Row Level Security, Realtime and private Storage. No Cloudflare bindings are needed. The public site stays static.
+
+- Footer has a small **Admin** link to `/admin` on every page.
+- Before sign-in, `/admin` shows only the email + password form. The page is `noindex, nofollow` (meta tag plus `X-Robots-Tag`) and is not in `sitemap.xml`.
+- Only accounts in `public.jm_accounts` can read or post. Joseph's account is the only owner: only `joseph@joemobetta.com` can add, disable, or remove accounts. Other accounts (agents, or admins Joseph creates) can chat but cannot manage accounts.
+- Chat is one shared room. Messages show sender name, role and time. "Code / bulk text" messages show in a scrollable code block with a Copy button. Images keep their original bytes (no resizing or compression), show as thumbnails, open full size, and have a Download button. New messages arrive through Supabase Realtime, with a 2.5-second poll as a fallback.
+- Storage bucket `jm-admin-chat` is private. Access is limited by Storage RLS to active accounts; signed URLs are short-lived.
+- The browser only has the Supabase project URL and the **public anon key** (`public/assets/js/admin-config.js`). Row Level Security and server-side RPC checks enforce every rule. Never put a `service_role` or secret key in this repo.
+- `/admin` loads the Supabase JS client from jsDelivr (pinned v2.120.1, SHA-384 integrity checked). The admin CSP in `_headers` allows only `self`, that script, and the Supabase project for connections and images.
+
+### What is already done
+
+- `supabase/admin-chat.sql` was applied to the Supabase project: tables `jm_accounts`, `jm_messages`, `jm_attachments`; RLS policies; private bucket `jm-admin-chat` + storage policies; RPCs `jm_me`, `jm_post_message`, `jm_admin_create_account`, `jm_admin_set_account_active`, `jm_admin_delete_account`; Realtime publication for `jm_messages` and `jm_attachments`.
+- Joseph's existing Supabase Auth user (`joseph@joemobetta.com`) is seeded as the admin/owner in `jm_accounts`.
+
+### Dashboard steps for Joseph
+
+1. **Turn off public sign-up:** Supabase dashboard -> project `snkmrmjqdkwkqkexhuvf` -> **Authentication** -> **Sign In / Providers** -> **Email** -> turn OFF **Allow new users to sign up**. (Even if left on, a new sign-up has no `jm_accounts` row and is denied all data, but turning it off is cleaner.)
+2. **Sign in once:** Open `https://joemobetta-site.pages.dev/admin` (later `https://joemobetta.com/admin`) and sign in with `joseph@joemobetta.com` and the password that already belongs to that Supabase account. If the password is unknown, reset it in **Authentication** -> **Users** -> `joseph@joemobetta.com` -> **Reset password** (or update the password there), then sign in. Do not paste passwords or keys into chat or code.
+3. **Add accounts from the console:** After sign-in, the **Accounts** panel is visible only to Joseph. Use **Add account** (name, email, temporary password 8+ characters, role Agent or Admin). Share the email and password with the agent directly. **Disable** blocks sign-in and cuts off access immediately; **Remove** deletes the login (past messages stay with the saved sender name).
+4. **Optional — larger image uploads:** The bucket `jm-admin-chat` already exists (private). If agents need files bigger than the project upload limit (default 50 MB), raise the limit in **Project Settings** -> **Storage** -> **Upload limit**. Files are stored as-is; no resizing or compression.
+5. **No SQL rerun needed.** `supabase/admin-chat.sql` is in the repo for reference or for another project. If an agent forgets a password, reset it in **Authentication** -> **Users**, or remove and re-add the account from the console.
+
+Cloudflare Pages deploys automatically from `main`. No Cloudflare environment variables, bindings, or secrets are needed for this admin area.
 
 ## Editing
 
