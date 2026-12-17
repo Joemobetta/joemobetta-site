@@ -44,7 +44,7 @@
     window.location.href = href;
 
     if (status) {
-      status.textContent = "Your email app should open with this request ready to send. If it does not open, email " + EMAIL + " or call or text +1 660 620 4877.";
+      status.textContent = "Your email app should open with this request ready to send. If it does not open, email " + EMAIL + " or call or text 816-955-1803.";
     }
   });
 })();
