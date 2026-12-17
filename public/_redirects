@@ -1,0 +1,17 @@
+# Old ZenBusiness / Duda paths -> closest new page (301 permanent)
+
+/home-old              /                 301
+/home30a6a14e          /                 301
+/home                  /                 301
+/main                  /                 301
+/joegetta-mobetta      /                 301
+/my-post               /                 301
+/blog                  /services         301
+/new-page              /services         301
+/kansas-city-metro-lawn-care-legend  /services  301
+/contact               /request          301
+/feed                  /                 301
+/feed/*                /                 301
+
+# Current pages that already exist as files (served directly, no redirect):
+# /  /services  /reviews  /request  /porchlight
