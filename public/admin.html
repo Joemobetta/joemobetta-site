@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In | JoeGetta MoBetta</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="theme-color" content="#12382a">
+  <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <script src="/assets/js/admin-config.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous" defer></script>
+  <script src="/assets/js/admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="JoeGetta MoBetta home">
+        <img src="/assets/img/mark.svg" width="42" height="42" alt="">
+        <span class="brand-text">
+          <strong>JoeGetta MoBetta</strong>
+          <span>LLC · Greater Kansas City</span>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="admin-main">
+    <section id="login-view" class="admin-login" aria-labelledby="login-heading">
+      <div class="admin-card">
+        <h1 id="login-heading">Sign in</h1>
+        <form id="login-form" class="form">
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input id="login-email" name="email" type="email" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <p class="form-status admin-error" id="login-error" role="alert" aria-live="polite"></p>
+          <button class="btn" type="submit" id="login-submit">Sign in</button>
+        </form>
+      </div>
+    </section>
+    <div id="app-root"></div>
+  </main>
+</body>
+</html>
