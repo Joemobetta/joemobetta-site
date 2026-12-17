@@ -696,6 +696,23 @@ li { margin-bottom: 0.4em; }
   color: #9fb8a9;
 }
 .footer-base p { margin: 0; }
+.footer-admin {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.7rem;
+  border: 1px solid rgba(201, 219, 206, 0.35);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #c9dbce;
+}
+.site-footer a.footer-admin:hover {
+  color: var(--forest);
+  background: var(--gold);
+  border-color: var(--gold);
+  text-decoration: none;
+}
 
 /* ---------- Responsive ---------- */
 
