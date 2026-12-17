@@ -23,3 +23,12 @@
 
 /sitemap.xml
   Cache-Control: public, max-age=3600
+
+# Private admin area. The "!" lines remove site-wide values inherited from /*
+# so /admin can set its own CSP (Supabase auth, realtime, storage) and no-store.
+/admin*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data: blob: https://snkmrmjqdkwkqkexhuvf.supabase.co; font-src 'self'; connect-src 'self' https://snkmrmjqdkwkqkexhuvf.supabase.co wss://snkmrmjqdkwkqkexhuvf.supabase.co; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+  ! Cache-Control
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex, nofollow
