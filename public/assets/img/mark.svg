@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="JoeGetta MoBetta leaf and sun mark">
+  <rect width="64" height="64" rx="14" fill="#12382a"/>
+  <circle cx="45" cy="19" r="7.5" fill="#e7ad3c"/>
+  <path d="M14 48c1-16 11-28 32-33-2 19-12 31-28 35z" fill="#faf7ef"/>
+  <path d="M15 49c7-10 15-19 26-27" fill="none" stroke="#12382a" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M10 54h44" stroke="#3c7a57" stroke-width="3" stroke-linecap="round"/>
+</svg>
