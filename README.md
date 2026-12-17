@@ -54,7 +54,7 @@ DNS is not changed by this repo.
 ## Editing
 
 - Phone: `816-955-1803` (`tel:+18169551803`)
-- Reviews shown: `5.0 Google rating, 41 five-star reviews`
+- Reviews shown: `5.0 Google rating, 36 five-star reviews`
 - Services shown: lawn care and leaf removal, gutter cleaning and window cleaning, pressure washing, house washing and roof washing, gutter guard install, overgrowth removal, junk and debris removal, moving and junking
 - Email: `joseph@joemobetta.com`
 - Google reviews link: https://maps.app.goo.gl/TGvnXqghuDBMnXv17
