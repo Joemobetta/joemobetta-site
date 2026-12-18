@@ -1,0 +1,30 @@
+name: Update hero section
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-hero.yml'
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python .github/apply_hero.py
+      - name: Commit hero update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/index.html public/assets/css/styles.css
+          git commit -m "Remove hero illustration and center hero text"
+          git push origin HEAD:main
+      - name: Remove temporary workflow
+        run: |
+          git rm .github/workflows/apply-hero.yml .github/apply_hero.py
+          git commit -m "Remove temporary hero workflow"
+          git push origin HEAD:main
