@@ -459,64 +459,6 @@ li { margin-bottom: 0.4em; }
 .service-block p { color: var(--muted); max-width: 68ch; }
 .service-block .checklist { margin-top: 0.4rem; color: var(--ink); }
 
-/* ---------- Photo spots ---------- */
-
-.photo-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-}
-.photo-slot {
-  margin: 0;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-.photo-art {
-  aspect-ratio: 4 / 3;
-  position: relative;
-}
-.photo-art::after {
-  content: "Photo spot";
-  position: absolute;
-  right: 0.7rem;
-  bottom: 0.7rem;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--forest);
-  background: rgba(250, 247, 239, 0.9);
-  padding: 0.25rem 0.55rem;
-  border-radius: 999px;
-}
-.photo-art--mow {
-  background:
-    repeating-linear-gradient(100deg, #2f6f4c 0 22px, #3c8159 22px 44px);
-}
-.photo-art--leaves {
-  background:
-    radial-gradient(circle at 22% 30%, #e7ad3c 0 14px, transparent 15px),
-    radial-gradient(circle at 68% 24%, #c98f1e 0 10px, transparent 11px),
-    radial-gradient(circle at 48% 62%, #d9852b 0 16px, transparent 17px),
-    radial-gradient(circle at 80% 70%, #b47e14 0 11px, transparent 12px),
-    radial-gradient(circle at 14% 76%, #6a8f4b 0 13px, transparent 14px),
-    linear-gradient(180deg, #eef2e0, #dfe8cf);
-}
-.photo-art--wash {
-  background:
-    repeating-linear-gradient(135deg, #cfdcdc 0 26px, #e6eeee 26px 52px);
-}
-.photo-slot figcaption {
-  padding: 0.95rem 1.1rem 1.05rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-.photo-slot figcaption strong { font-family: var(--font-display); font-size: 1.08rem; color: var(--forest); }
-.photo-slot figcaption span { font-size: 0.86rem; color: var(--muted); }
-
 /* ---------- Recent work (before/after gallery) ---------- */
 
 .comparison-grid {
@@ -931,14 +873,14 @@ html.js .comparison-slider:focus-visible {
 
 @media (max-width: 960px) {
   .split { grid-template-columns: 1fr; }
-  .grid-3, .photo-grid, .quote-grid, .steps, .work-grid { grid-template-columns: repeat(2, 1fr); }
+  .grid-3, .quote-grid, .steps, .work-grid { grid-template-columns: repeat(2, 1fr); }
   .facts-grid { grid-template-columns: repeat(2, 1fr); gap: 1.1rem 0.75rem; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 640px) {
   body { font-size: 1rem; }
-  .grid-3, .grid-2, .photo-grid, .quote-grid, .steps, .work-grid, .comparison-grid, .field-row { grid-template-columns: 1fr; }
+  .grid-3, .grid-2, .quote-grid, .steps, .work-grid, .comparison-grid, .field-row { grid-template-columns: 1fr; }
   .work-list { display: grid; grid-template-columns: 1fr; gap: 0.7rem; max-width: 420px; }
   .work-list li { border-radius: 14px; padding: 0.95rem 1rem; }
   .service-block { grid-template-columns: 1fr; gap: 0.75rem; }
