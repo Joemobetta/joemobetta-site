@@ -1,0 +1,30 @@
+name: Add comparison sliders to services gallery
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-services-gallery.yml'
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python .github/apply_services_gallery.py
+      - name: Commit services page
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/services.html
+          git commit -m "Replace services gallery illustrations with comparison sliders"
+          git push origin HEAD:main
+      - name: Remove temporary files
+        run: |
+          git rm .github/workflows/apply-services-gallery.yml .github/apply_services_gallery.py .github/new-services-gallery.html
+          git commit -m "Remove temporary services gallery workflow"
+          git push origin HEAD:main
