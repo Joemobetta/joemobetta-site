@@ -9,7 +9,8 @@
   <link rel="canonical" href="https://joemobetta.com/services">
   <meta name="theme-color" content="#12382a">
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=5">
+  <script src="/assets/js/work-gallery.js?v=2"></script>
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JoeGetta MoBetta LLC">
@@ -549,24 +550,89 @@
         <div class="section-head">
           <p class="eyebrow">Work gallery</p>
           <h2 id="photos-heading">Recent work across Greater Kansas City</h2>
-          <p class="lead">These are tidy spots for real job photos. Clean illustrations stand in until Joseph adds pictures of finished work.</p>
+          <p class="lead">Real photos from recent jobs across Greater Kansas City. Drag a slider to see before and after.</p>
         </div>
-        <div class="photo-grid">
-          <!-- Replace this slot with: <img src="/assets/img/photo-mow.jpg" alt="Freshly mowed lawn with clean stripes in a Kansas City yard" loading="lazy"> -->
-          <figure class="photo-slot">
-            <div class="photo-art photo-art--mow" role="img" aria-label="Illustration of a freshly mowed lawn with clean stripes"></div>
-            <figcaption><strong>Fresh mow &amp; trim</strong><span>Illustration · real job photo coming soon</span></figcaption>
-          </figure>
-          <!-- Replace this slot with: <img src="/assets/img/photo-cleanup.jpg" alt="Yard after leaf and brush cleanup in the Kansas City Northland" loading="lazy"> -->
-          <figure class="photo-slot">
-            <div class="photo-art photo-art--leaves" role="img" aria-label="Illustration of fall leaves cleared from a yard"></div>
-            <figcaption><strong>Leaf &amp; brush cleanup</strong><span>Illustration · real job photo coming soon</span></figcaption>
-          </figure>
-          <!-- Replace this slot with: <img src="/assets/img/photo-wash.jpg" alt="Driveway after pressure washing at a Kansas City home" loading="lazy"> -->
-          <figure class="photo-slot">
-            <div class="photo-art photo-art--wash" role="img" aria-label="Illustration of a clean driveway after pressure washing"></div>
-            <figcaption><strong>Driveway pressure wash</strong><span>Illustration · real job photo coming soon</span></figcaption>
-          </figure>
+        <div class="comparison-grid">
+          <article class="work-card">
+            <div class="comparison-slider" role="slider" tabindex="0" aria-label="Overgrowth removal before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <div class="comparison-layer before">
+                <img src="/assets/img/work/work-overgrowth-before.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Overgrown bed with tall weeds beside a house before overgrowth removal">
+                <span class="comparison-label comparison-label--before comparison-label--stack" aria-hidden="true">Before</span>
+              </div>
+              <div class="comparison-layer after">
+                <img src="/assets/img/work/work-overgrowth-after.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Cleared bed with fresh mulch and a retaining wall after overgrowth removal">
+                <span class="comparison-label comparison-label--after comparison-label--stack" aria-hidden="true">After</span>
+              </div>
+              <span class="comparison-label comparison-label--before comparison-label--overlay" aria-hidden="true">Before</span>
+              <span class="comparison-label comparison-label--after comparison-label--overlay" aria-hidden="true">After</span>
+              <div class="comparison-handle" aria-hidden="true">
+                <span class="comparison-grabber">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6"/><path d="M15 6l5 6-5 6"/></svg>
+                </span>
+              </div>
+            </div>
+            <h3>Overgrowth removal</h3>
+          </article>
+          <article class="work-card">
+            <div class="comparison-slider" role="slider" tabindex="0" aria-label="House washing before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <div class="comparison-layer before">
+                <img src="/assets/img/work/work-house-washing-before.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Mobile home siding with green algae streaks before house washing">
+                <span class="comparison-label comparison-label--before comparison-label--stack" aria-hidden="true">Before</span>
+              </div>
+              <div class="comparison-layer after">
+                <img src="/assets/img/work/work-house-washing-after.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Clean cream vinyl siding on a mobile home after house washing">
+                <span class="comparison-label comparison-label--after comparison-label--stack" aria-hidden="true">After</span>
+              </div>
+              <span class="comparison-label comparison-label--before comparison-label--overlay" aria-hidden="true">Before</span>
+              <span class="comparison-label comparison-label--after comparison-label--overlay" aria-hidden="true">After</span>
+              <div class="comparison-handle" aria-hidden="true">
+                <span class="comparison-grabber">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6"/><path d="M15 6l5 6-5 6"/></svg>
+                </span>
+              </div>
+            </div>
+            <h3>House washing</h3>
+          </article>
+          <article class="work-card">
+            <div class="comparison-slider" role="slider" tabindex="0" aria-label="Hedge and shrub trimming entrance before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <div class="comparison-layer before">
+                <img src="/assets/img/work/work-shrub-trimming-entrance-before.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Overgrown shrubs beside front steps before hedge and shrub trimming">
+                <span class="comparison-label comparison-label--before comparison-label--stack" aria-hidden="true">Before</span>
+              </div>
+              <div class="comparison-layer after">
+                <img src="/assets/img/work/work-shrub-trimming-entrance-after.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Trimmed rounded shrubs beside front steps after hedge and shrub trimming">
+                <span class="comparison-label comparison-label--after comparison-label--stack" aria-hidden="true">After</span>
+              </div>
+              <span class="comparison-label comparison-label--before comparison-label--overlay" aria-hidden="true">Before</span>
+              <span class="comparison-label comparison-label--after comparison-label--overlay" aria-hidden="true">After</span>
+              <div class="comparison-handle" aria-hidden="true">
+                <span class="comparison-grabber">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6"/><path d="M15 6l5 6-5 6"/></svg>
+                </span>
+              </div>
+            </div>
+            <h3>Hedge and shrub trimming (entrance)</h3>
+          </article>
+          <article class="work-card">
+            <div class="comparison-slider" role="slider" tabindex="0" aria-label="Hedge and shrub trimming walkway before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <div class="comparison-layer before">
+                <img src="/assets/img/work/work-shrub-trimming-walkway-before.webp" width="750" height="1000" loading="lazy" decoding="async" alt="Overgrown tall shrubs along a front walkway before hedge and shrub trimming">
+                <span class="comparison-label comparison-label--before comparison-label--stack" aria-hidden="true">Before</span>
+              </div>
+              <div class="comparison-layer after">
+                <img src="/assets/img/work/work-shrub-trimming-walkway-after.webp" width="750" height="1000" loading="lazy" decoding="async" alt="Trimmed rounded shrubs along a front walkway after hedge and shrub trimming">
+                <span class="comparison-label comparison-label--after comparison-label--stack" aria-hidden="true">After</span>
+              </div>
+              <span class="comparison-label comparison-label--before comparison-label--overlay" aria-hidden="true">Before</span>
+              <span class="comparison-label comparison-label--after comparison-label--overlay" aria-hidden="true">After</span>
+              <div class="comparison-handle" aria-hidden="true">
+                <span class="comparison-grabber">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6"/><path d="M15 6l5 6-5 6"/></svg>
+                </span>
+              </div>
+            </div>
+            <h3>Hedge and shrub trimming (walkway)</h3>
+          </article>
         </div>
       </div>
     </section>
