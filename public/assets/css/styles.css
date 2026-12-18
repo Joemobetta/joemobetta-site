@@ -232,17 +232,23 @@ li { margin-bottom: 0.4em; }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: clamp(1.75rem, 4vw, 3.5rem);
-  align-items: center;
+  grid-template-columns: 1fr;
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
 }
 
 .hero h1 { margin-bottom: 0.5rem; }
-.hero .lead { margin-bottom: 1.5rem; }
+.hero .lead {
+  margin-bottom: 1.5rem;
+  margin-left: auto;
+  margin-right: auto;
+}
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.75rem;
   margin-bottom: 1.6rem;
 }
@@ -255,10 +261,13 @@ li { margin-bottom: 0.4em; }
 
 .hero-points {
   list-style: none;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
   display: grid;
   gap: 0.45rem;
+  width: fit-content;
+  max-width: 100%;
+  text-align: left;
   font-size: 0.98rem;
   color: var(--muted);
 }
@@ -277,15 +286,6 @@ li { margin-bottom: 0.4em; }
   border-radius: 50%;
   background: var(--moss);
 }
-
-.hero-art {
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 24px 50px -24px rgba(18, 56, 42, 0.45);
-  border: 1px solid rgba(18, 56, 42, 0.12);
-  background: #e6efe3;
-}
-.hero-art svg { width: 100%; height: auto; }
 
 /* ---------- Facts strip ---------- */
 
@@ -840,8 +840,7 @@ html.js .work-hint {
 /* ---------- Responsive ---------- */
 
 @media (max-width: 960px) {
-  .hero-grid, .split { grid-template-columns: 1fr; }
-  .hero-art { max-width: 560px; }
+  .split { grid-template-columns: 1fr; }
   .grid-3, .photo-grid, .quote-grid, .steps, .work-grid { grid-template-columns: repeat(2, 1fr); }
   .facts-grid { grid-template-columns: repeat(2, 1fr); gap: 1.1rem 0.75rem; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
