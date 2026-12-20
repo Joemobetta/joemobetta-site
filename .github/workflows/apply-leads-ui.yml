@@ -1,0 +1,43 @@
+name: Apply leads UI files
+
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-leads-ui.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch and verify files
+        run: |
+          set -euo pipefail
+          BASE="https://snkmrmjqdkwkqkexhuvf.supabase.co/storage/v1/object/public/jm-tmp-deploy/apply-7f3a"
+          curl -fsSL "$BASE/admin.js" -o public/assets/js/admin.js
+          curl -fsSL "$BASE/admin.html" -o public/admin.html
+          curl -fsSL "$BASE/request.html" -o public/request.html
+          curl -fsSL "$BASE/README.md" -o README.md
+          echo "c9efcc485df47c8e3586462ec11815cd4fab4f8d481dde875a747bd8b5435899  public/assets/js/admin.js" | sha256sum -c -
+          echo "41ad8900038cb25cf3e086a587395a39a3e3ed6fa6063c9f301fcf152aef941f  public/admin.html" | sha256sum -c -
+          echo "08e7acdb7c16e7a756249d1bcd8bac326b178b9298e673fbe8cffd84c2d8e7ce  public/request.html" | sha256sum -c -
+          echo "c6ea95e45379cd1e738c5a9283b48f481977bf82794f51fe2d2bff57343119a1  README.md" | sha256sum -c -
+          node --check public/assets/js/admin.js
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/js/admin.js public/admin.html public/request.html README.md
+          git commit -m "Switch request page to saved-lead form, add admin Leads tab, update docs"
+          git push origin HEAD:main
+          git rm .github/workflows/apply-leads-ui.yml
+          git commit -m "Remove temporary leads UI workflow"
+          git push origin HEAD:main
