@@ -1,0 +1,31 @@
+name: Add Sticky Story to home page
+on:
+  push:
+    paths:
+      - '.github/workflows/sticky-story.yml'
+permissions:
+  contents: write
+jobs:
+  story:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python .github/apply_story.py
+      - name: Commit story files and home page
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/index.html public/assets/img/story
+          git commit -m "Add Sticky Story section to home page and flip overgrowth slider"
+          git push origin HEAD:main
+      - name: Remove temporary workflow
+        run: |
+          git rm .github/workflows/sticky-story.yml .github/apply_story.py
+          git commit -m "Remove temporary sticky story workflow"
+          git push origin HEAD:main
