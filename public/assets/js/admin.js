@@ -6,6 +6,7 @@
 
   var cfg = window.JM_ADMIN_CONFIG || {};
   var BUCKET = cfg.BUCKET || "jm-admin-chat";
+  var LEADS_BUCKET = cfg.LEADS_BUCKET || "jm-lead-photos";
   var OWNER_EMAIL = "joseph@joemobetta.com";
 
   var loginView = document.getElementById("login-view");
@@ -29,14 +30,25 @@
   var tickCount = 0;
   var refreshTimer = null;
   var signedUrls = new Map();
+  var leadUrls = new Map();
   var lightboxAttachment = null;
   var ui = {};
   var accountBusy = false;
+  var activeTab = "chat";
+  var leadsRows = [];
+  var leadsLoading = false;
+  var leadsPollTimer = null;
 
   var APP_HTML = [
     '<section class="admin-app" id="app-view" aria-label="Admin console">',
     '  <div class="admin-topbar">',
-    '    <h1 class="admin-title">Team chat</h1>',
+    '    <div class="admin-head">',
+    '      <h1 class="admin-title" id="admin-title">Team chat</h1>',
+    '      <div class="admin-tabs" role="group" aria-label="Admin sections">',
+    '        <button class="tab-btn is-active" type="button" id="tab-chat" aria-pressed="true">Team chat</button>',
+    '        <button class="tab-btn" type="button" id="tab-leads" aria-pressed="false" hidden>Leads<span class="tab-count" id="leads-count" hidden></span></button>',
+    '      </div>',
+    '    </div>',
     '    <div class="admin-me">',
     '      <span id="me-name" class="me-name"></span>',
     '      <span id="me-role" class="role-badge"></span>',
@@ -79,6 +91,18 @@
     '      <ul id="accounts-list" class="accounts-list"></ul>',
     '    </aside>',
     '  </div>',
+    '  <section class="panel leads-panel" id="leads-view" hidden aria-labelledby="leads-heading">',
+    '    <div class="leads-head">',
+    '      <div>',
+    '        <h2 id="leads-heading">Estimate requests</h2>',
+    '        <p class="leads-summary" id="leads-summary"></p>',
+    '      </div>',
+    '      <button class="btn btn-sm btn-outline" type="button" id="leads-refresh">Refresh</button>',
+    '    </div>',
+    '    <p class="leads-warning" id="leads-warning" hidden></p>',
+    '    <p class="form-status leads-status" id="leads-status" role="status" aria-live="polite"></p>',
+    '    <div class="leads-list" id="leads-list"></div>',
+    '  </section>',
     '</section>',
     '<dialog id="lightbox" class="lightbox" aria-label="Image preview">',
     '  <div class="lightbox-inner">',
@@ -146,9 +170,22 @@
     loginError.textContent = "";
     appRoot.innerHTML = APP_HTML;
 
+    activeTab = "chat";
+    leadsRows = [];
+    leadUrls.clear();
     ui = {
       app: document.getElementById("app-view"),
       layout: document.getElementById("admin-layout"),
+      title: document.getElementById("admin-title"),
+      tabChat: document.getElementById("tab-chat"),
+      tabLeads: document.getElementById("tab-leads"),
+      leadsCount: document.getElementById("leads-count"),
+      leadsView: document.getElementById("leads-view"),
+      leadsList: document.getElementById("leads-list"),
+      leadsSummary: document.getElementById("leads-summary"),
+      leadsWarning: document.getElementById("leads-warning"),
+      leadsStatus: document.getElementById("leads-status"),
+      leadsRefresh: document.getElementById("leads-refresh"),
       meName: document.getElementById("me-name"),
       meRole: document.getElementById("me-role"),
       signoutBtn: document.getElementById("signout-btn"),
@@ -224,6 +261,14 @@
       lightboxAttachment = null;
     });
 
+    ui.tabChat.addEventListener("click", function () { showTab("chat"); });
+    ui.tabLeads.addEventListener("click", function () { showTab("leads"); });
+    ui.leadsRefresh.addEventListener("click", function () { loadLeads(true); });
+
+    if (me && me.role === "admin") {
+      ui.tabLeads.hidden = false;
+    }
+
     if (isOwner) {
       ui.accountsPanel.hidden = false;
       ui.layout.classList.add("has-accounts");
@@ -251,12 +296,16 @@
 
   async function signOut() {
     stopLive();
+    stopLeadsPolling();
     try { await client.auth.signOut(); } catch (_) {}
     me = null;
     isOwner = false;
     lastId = 0;
     pendingFiles = [];
     signedUrls.clear();
+    leadUrls.clear();
+    leadsRows = [];
+    activeTab = "chat";
     ui = {};
     showLogin("");
   }
@@ -515,8 +564,14 @@
     if (typeof ui.lightbox.showModal === "function" && !ui.lightbox.open) {
       ui.lightbox.showModal();
     }
-    await ensureUrls([att.storage_path]);
-    var url = signedUrlFor(att.storage_path);
+    var url = "";
+    if (att.bucket === LEADS_BUCKET) {
+      await ensureLeadUrls([att.storage_path]);
+      url = leadUrlFor(att.storage_path);
+    } else {
+      await ensureUrls([att.storage_path]);
+      url = signedUrlFor(att.storage_path);
+    }
     if (url && lightboxAttachment === att) ui.lightboxImg.src = url;
   }
 
@@ -526,7 +581,8 @@
 
   async function downloadAttachment(att) {
     try {
-      var res = await client.storage.from(BUCKET).createSignedUrl(att.storage_path, 120, { download: att.file_name });
+      var bucket = att.bucket === LEADS_BUCKET ? LEADS_BUCKET : BUCKET;
+      var res = await client.storage.from(bucket).createSignedUrl(att.storage_path, 120, { download: att.file_name });
       if (res.error || !res.data || !res.data.signedUrl) {
         throw res.error || new Error("No download link");
       }
@@ -828,6 +884,252 @@
       accountBusy = false;
       ui.acctSubmit.disabled = false;
     }
+  }
+
+  // ---------- Leads (admins only; enforced by Row Level Security) ----------
+
+  function showTab(next) {
+    if (!ui.layout || !ui.leadsView) return;
+    activeTab = next === "leads" ? "leads" : "chat";
+    var onLeads = activeTab === "leads";
+    ui.layout.hidden = onLeads;
+    ui.leadsView.hidden = !onLeads;
+    if (ui.title) ui.title.textContent = onLeads ? "Leads" : "Team chat";
+    if (ui.tabChat) {
+      ui.tabChat.classList.toggle("is-active", !onLeads);
+      ui.tabChat.setAttribute("aria-pressed", onLeads ? "false" : "true");
+    }
+    if (ui.tabLeads) {
+      ui.tabLeads.classList.toggle("is-active", onLeads);
+      ui.tabLeads.setAttribute("aria-pressed", onLeads ? "true" : "false");
+    }
+    if (onLeads) {
+      loadLeads(true);
+      startLeadsPolling();
+    } else {
+      stopLeadsPolling();
+    }
+  }
+
+  function startLeadsPolling() {
+    stopLeadsPolling();
+    leadsPollTimer = setInterval(function () {
+      if (activeTab === "leads" && !document.hidden) loadLeads(false);
+    }, 20000);
+  }
+
+  function stopLeadsPolling() {
+    if (leadsPollTimer) {
+      clearInterval(leadsPollTimer);
+      leadsPollTimer = null;
+    }
+  }
+
+  async function loadLeads(showBusy) {
+    if (!client || leadsLoading || !ui.leadsList) return;
+    if (activeTab !== "leads") return;
+    leadsLoading = true;
+    if (showBusy && ui.leadsStatus) ui.leadsStatus.textContent = "Loading leads…";
+    try {
+      var res = await client
+        .from("jm_leads")
+        .select("id, created_at, name, phone, email, location, services, timing, details, photo_path, photo_name, photo_mime_type, photo_size_bytes, notify_status")
+        .order("created_at", { ascending: false })
+        .limit(200);
+      if (res.error) throw new Error(res.error.message);
+      leadsRows = res.data || [];
+      await renderLeads();
+      if (ui.leadsStatus) ui.leadsStatus.textContent = "";
+    } catch (err) {
+      if (ui.leadsStatus) {
+        ui.leadsStatus.textContent = "Could not load leads: " + (err && err.message ? err.message : "try again");
+      }
+    } finally {
+      leadsLoading = false;
+    }
+  }
+
+  function cacheLeadUrl(path, url) {
+    if (!path || !url) return;
+    leadUrls.set(path, { url: url, exp: Date.now() + 3300 * 1000 });
+  }
+
+  async function ensureLeadUrls(paths) {
+    var now = Date.now();
+    var need = [];
+    var seen = {};
+    paths.forEach(function (path) {
+      if (!path || seen[path]) return;
+      seen[path] = true;
+      var cached = leadUrls.get(path);
+      if (!cached || cached.exp < now + 60 * 1000) need.push(path);
+    });
+    if (!need.length) return;
+
+    for (var i = 0; i < need.length; i += 50) {
+      var chunk = need.slice(i, i + 50);
+      var res = await client.storage.from(LEADS_BUCKET).createSignedUrls(chunk, 3600);
+      if (res.error || !res.data) continue;
+      res.data.forEach(function (item, index) {
+        if (item && item.signedUrl) {
+          cacheLeadUrl(chunk[index], item.signedUrl);
+          if (item.path) cacheLeadUrl(item.path, item.signedUrl);
+        }
+      });
+    }
+  }
+
+  function leadUrlFor(path) {
+    var cached = leadUrls.get(path);
+    return cached && cached.exp > Date.now() ? cached.url : "";
+  }
+
+  function telHref(raw) {
+    var digits = String(raw || "").replace(/[^\d+]/g, "");
+    if (digits.length === 10) digits = "+1" + digits;
+    return "tel:" + digits;
+  }
+
+  function smsHref(raw) {
+    return telHref(raw).replace(/^tel:/, "sms:");
+  }
+
+  function formatLeadTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    var opts = { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" };
+    if (d.getFullYear() !== new Date().getFullYear()) opts.year = "numeric";
+    return d.toLocaleString([], opts);
+  }
+
+  async function renderLeads() {
+    if (!ui.leadsList) return;
+    var rows = leadsRows.slice();
+    await ensureLeadUrls(rows.map(function (lead) { return lead.photo_path; }).filter(Boolean));
+
+    ui.leadsList.innerHTML = "";
+
+    var total = rows.length;
+    var dayStart = new Date();
+    dayStart.setHours(0, 0, 0, 0);
+    var today = rows.filter(function (lead) { return new Date(lead.created_at) >= dayStart; }).length;
+
+    if (ui.leadsSummary) {
+      ui.leadsSummary.textContent = total === 0
+        ? "No leads yet. Requests sent from the request page show up here."
+        : total + (total === 1 ? " lead" : " leads") + " · " + today + " today · newest first";
+    }
+    if (ui.leadsCount) {
+      ui.leadsCount.textContent = total ? String(total) : "";
+      ui.leadsCount.hidden = total === 0;
+    }
+    if (ui.leadsWarning) {
+      var notConfigured = rows.some(function (lead) { return lead.notify_status === "not_configured"; });
+      var failed = rows.some(function (lead) { return lead.notify_status === "failed"; });
+      if (notConfigured) {
+        ui.leadsWarning.textContent = "Email alerts are not switched on yet. Every lead is still saved here. To turn on email alerts, follow the email alert steps in the README.";
+        ui.leadsWarning.hidden = false;
+      } else if (failed) {
+        ui.leadsWarning.textContent = "The last email alert did not go out. That lead is still saved here. Check the Cloudflare email settings.";
+        ui.leadsWarning.hidden = false;
+      } else {
+        ui.leadsWarning.textContent = "";
+        ui.leadsWarning.hidden = true;
+      }
+    }
+
+    rows.forEach(function (lead) {
+      ui.leadsList.appendChild(renderLead(lead));
+    });
+  }
+
+  function renderLead(lead) {
+    var card = el("article", "lead");
+
+    var head = el("div", "lead-head");
+    head.appendChild(el("strong", "lead-name", lead.name));
+    var time = el("time", "lead-time", formatLeadTime(lead.created_at));
+    if (lead.created_at) time.dateTime = lead.created_at;
+    head.appendChild(time);
+    card.appendChild(head);
+
+    var contact = el("div", "lead-contact");
+    var phoneLink = el("a", "lead-contact-link", lead.phone);
+    phoneLink.href = telHref(lead.phone);
+    contact.appendChild(phoneLink);
+    if (lead.email) {
+      var mailLink = el("a", "lead-contact-link", lead.email);
+      mailLink.href = "mailto:" + lead.email;
+      contact.appendChild(mailLink);
+    }
+    card.appendChild(contact);
+
+    var facts = [];
+    if (lead.location) facts.push(lead.location);
+    if (lead.timing) facts.push("Timing: " + lead.timing);
+    if (facts.length) card.appendChild(el("p", "lead-meta", facts.join(" · ")));
+
+    if (Array.isArray(lead.services) && lead.services.length) {
+      var chips = el("ul", "lead-services");
+      chips.setAttribute("aria-label", "Services");
+      lead.services.forEach(function (service) {
+        chips.appendChild(el("li", "lead-chip", service));
+      });
+      card.appendChild(chips);
+    }
+
+    if (lead.details) {
+      card.appendChild(el("p", "lead-details", lead.details));
+    }
+
+    var actions = el("div", "lead-actions");
+    var callBtn = el("a", "btn btn-sm", "Call");
+    callBtn.href = telHref(lead.phone);
+    actions.appendChild(callBtn);
+    var textBtn = el("a", "btn btn-sm btn-outline", "Text");
+    textBtn.href = smsHref(lead.phone);
+    actions.appendChild(textBtn);
+    if (lead.email) {
+      var emailBtn = el("a", "btn btn-sm btn-outline", "Email");
+      emailBtn.href = "mailto:" + lead.email + "?subject=" + encodeURIComponent("Your JoeGetta MoBetta estimate request");
+      actions.appendChild(emailBtn);
+    }
+    card.appendChild(actions);
+
+    if (lead.photo_path) {
+      var photoRow = el("div", "lead-photo-row");
+      var att = {
+        storage_path: lead.photo_path,
+        file_name: lead.photo_name || "Lead photo",
+        bucket: LEADS_BUCKET
+      };
+      var photoBtn = el("button", "lead-photo-btn");
+      photoBtn.type = "button";
+      photoBtn.setAttribute("aria-label", "Open photo " + att.file_name);
+      var url = leadUrlFor(lead.photo_path);
+      if (url) {
+        var img = el("img");
+        img.loading = "lazy";
+        img.alt = att.file_name;
+        img.src = url;
+        img.addEventListener("error", function () {
+          photoBtn.textContent = "Photo attached (" + att.file_name + ")";
+        });
+        photoBtn.appendChild(img);
+      } else {
+        photoBtn.textContent = "Photo attached (" + att.file_name + ")";
+      }
+      photoBtn.addEventListener("click", function () { openLightbox(att); });
+      photoRow.appendChild(photoBtn);
+      photoRow.appendChild(el("span", "lead-photo-name", att.file_name));
+      card.appendChild(photoRow);
+    }
+
+    if (lead.notify_status === "failed") {
+      card.appendChild(el("p", "lead-notify-warn", "Email alert did not go out for this lead."));
+    }
+
+    return card;
   }
 
   // ---------- Start ----------

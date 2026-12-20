@@ -4,7 +4,7 @@ Static website for **JoeGetta MoBetta LLC** — lawn care, landscaping, and home
 
 - Live domain (after cutover): https://joemobetta.com
 - Cloudflare Pages project: `joemobetta-site`
-- Stack: plain HTML and CSS, a small contact-form JS file, and a separate admin JS file. No build step and no external fonts. Public pages load only local files; the private `/admin` page loads the Supabase JS client from a pinned CDN file with an integrity hash.
+- Stack: plain HTML and CSS, a small request-form JS file, a separate admin JS file, and one Cloudflare Pages Function (`/api/lead`). No build step and no external fonts. Public pages load only local files; the private `/admin` page loads the Supabase JS client from a pinned CDN file with an integrity hash.
 
 ## Structure
 
@@ -16,20 +16,25 @@ public/
   request.html      Contact / Request (/request — old URL kept)
   porchlight.html   Porchlight notice (/porchlight — links to https://porchlight.fun)
   404.html          Not found page
-  admin.html        Private admin sign-in + chat (/admin — noindex, not in sitemap)
+  admin.html        Private admin sign-in + chat + leads (/admin — noindex, not in sitemap)
   _headers          Cloudflare Pages security + cache headers
   _redirects        Old ZenBusiness/Duda URLs -> closest new page (301)
   robots.txt
   sitemap.xml
   assets/css/styles.css
+  assets/css/leads.css        Request form styles (request page only)
   assets/css/admin.css        Admin-only styles
-  assets/js/main.js   Contact form (mailto fallback)
-  assets/js/admin.js          Admin UI (sign-in, live chat, accounts panel)
+  assets/js/main.js   Old mailto form script (no longer loaded by /request)
+  assets/js/request-form.js   Request form (posts to /api/lead, photo resizing)
+  assets/js/admin.js          Admin UI (sign-in, live chat, leads, accounts panel)
   assets/js/admin-config.js   Public Supabase URL + public anon key
   assets/img/mark.svg
   assets/img/og-cover.png
+functions/
+  api/lead.js       Cloudflare Pages Function: saves leads, uploads photos, emails Joseph
 supabase/
   admin-chat.sql    Database tables, RLS, storage bucket, RPCs for the admin area
+  leads.sql         Leads table, RLS, photo bucket, RPCs for /request
 ```
 
 ## Local preview
@@ -64,6 +69,7 @@ A private area for Joseph (`joseph@joemobetta.com`) and the agents he creates. B
 - Footer has a small **Admin** link to `/admin` on every page.
 - Before sign-in, `/admin` shows only the email + password form. The page is `noindex, nofollow` (meta tag plus `X-Robots-Tag`) and is not in `sitemap.xml`.
 - Only accounts in `public.jm_accounts` can read or post. Joseph's account is the only owner: only `joseph@joemobetta.com` can add, disable, or remove accounts. Other accounts (agents, or admins Joseph creates) can chat but cannot manage accounts.
+- Admin accounts (`role = admin`) also see a **Leads** tab in `/admin`. It lists every saved request from `/request`, newest first, with call, text, and email buttons and the visitor's photo. Agents (`role = agent`) do not see the tab, and Row Level Security blocks them from reading leads or lead photos.
 - Chat is one shared room. Messages show sender name, role and time. "Code / bulk text" messages show in a scrollable code block with a Copy button. Images keep their original bytes (no resizing or compression), show as thumbnails, open full size, and have a Download button. New messages arrive through Supabase Realtime, with a 2.5-second poll as a fallback.
 - Storage bucket `jm-admin-chat` is private. Access is limited by Storage RLS to active accounts; signed URLs are short-lived.
 - The browser only has the Supabase project URL and the **public anon key** (`public/assets/js/admin-config.js`). Row Level Security and server-side RPC checks enforce every rule. Never put a `service_role` or secret key in this repo.
@@ -74,6 +80,23 @@ A private area for Joseph (`joseph@joemobetta.com`) and the agents he creates. B
 - `supabase/admin-chat.sql` was applied to the Supabase project: tables `jm_accounts`, `jm_messages`, `jm_attachments`; RLS policies; private bucket `jm-admin-chat` + storage policies; RPCs `jm_me`, `jm_post_message`, `jm_admin_create_account`, `jm_admin_set_account_active`, `jm_admin_delete_account`; Realtime publication for `jm_messages` and `jm_attachments`.
 - Joseph's existing Supabase Auth user (`joseph@joemobetta.com`) is seeded as the admin/owner in `jm_accounts`.
 
+### Leads (`/request`)
+
+- The form on `/request` sends to the Cloudflare Pages Function `functions/api/lead.js` (`POST /api/lead`) on the same domain. No mailto step.
+- Each lead is saved in Supabase table `public.jm_leads` through the `jm_submit_lead` RPC (validated on the server, basic spam trap in the function, simple limits per IP and duplicate guard per phone). An optional photo is resized in the browser, stored in the private bucket `jm-lead-photos`, and attached to the lead. Only active admins can read leads or view photos.
+- Lead alerts by email use **Cloudflare Email Service** (free on the Workers Free plan for email to your own verified address). The function calls the Email Sending REST API and also attaches the visitor's photo when there is one.
+- Until the email settings below are done, the form still saves every lead and the Leads tab shows them. The page never asks the visitor to email.
+
+### Email alerts setup (one-time, Joseph)
+
+1. **Verify the inbox:** Cloudflare dashboard -> **Compute** -> **Email Service** -> **Email Routing** -> **Destination Addresses** -> add `joseph@joemobetta.com` and click the link in the Cloudflare email to verify it.
+2. **Onboard the sending domain:** **Email Service** -> **Email Sending** -> **Onboard Domain** -> `joemobetta.com`. Cloudflare adds the DNS records for sending (`cf-bounce.joemobetta.com`, DKIM, DMARC). This does not change the root mail records.
+3. **Create the API token:** **My Profile** -> **API Tokens** -> **Create Token** -> custom token with one permission: **Account** -> **Email Sending** -> **Edit**, limited to the account that holds `joemobetta.com`.
+4. **Add the token to Pages:** Cloudflare dashboard -> **Workers & Pages** -> **joemobetta-site** -> **Settings** -> **Variables and Secrets** -> add `CF_EMAIL_TOKEN` as a **Secret** for Production (and Preview if wanted). Optional variables: `LEAD_FROM_EMAIL` (default `leads@joemobetta.com`), `LEAD_TO_EMAIL` (default `joseph@joemobetta.com`), `CF_ACCOUNT_ID` (defaults to the joemobetta.com account).
+5. **Redeploy** the Pages project (or push any commit) so the Function picks up the new variable. New leads then email Joseph and also appear in the Leads tab.
+
+`supabase/leads.sql` was applied to the Supabase project as migration `jm_leads_request_form` (table `jm_leads`, private bucket `jm-lead-photos`, RPCs `jm_submit_lead`, `jm_attach_lead_photo`, `jm_set_lead_notify`, Storage policies, RLS select for active admins).
+
 ### Dashboard steps for Joseph
 
 1. **Sign-up setting (optional; check Porchlight first):** This Supabase project also holds other tables (Porchlight). In Supabase dashboard -> project `snkmrmjqdkwkqkexhuvf` -> **Authentication** -> **Sign In / Providers** -> **Email**, leave **Allow new users to sign up** ON if Porchlight still needs public sign-up. Admin chat stays private either way: a new sign-up has no `jm_accounts` row and is denied all chat data, messages, images, and RPCs by Row Level Security. Turn sign-up OFF only if nothing else on this project uses it.
@@ -82,7 +105,7 @@ A private area for Joseph (`joseph@joemobetta.com`) and the agents he creates. B
 4. **Optional — larger image uploads:** The bucket `jm-admin-chat` already exists (private). If agents need files bigger than the project upload limit (default 50 MB), raise the limit in **Project Settings** -> **Storage** -> **Upload limit**. Files are stored as-is; no resizing or compression.
 5. **No SQL rerun needed.** `supabase/admin-chat.sql` is in the repo for reference or for another project. If an agent forgets a password, reset it in **Authentication** -> **Users**, or remove and re-add the account from the console.
 
-Cloudflare Pages deploys automatically from `main`. No Cloudflare environment variables, bindings, or secrets are needed for this admin area.
+Cloudflare Pages deploys automatically from `main`. No Cloudflare environment variables, bindings, or secrets are needed for this admin area. The only optional secret is `CF_EMAIL_TOKEN`, which turns on lead alert emails for `/request`.
 
 ## Editing
 
@@ -95,4 +118,4 @@ Cloudflare Pages deploys automatically from `main`. No Cloudflare environment va
 
 ## Contact form
 
-The form on `/request` builds a pre-filled email to `joseph@joemobetta.com` and opens the visitor's email app (mailto). No API key or paid service is needed. Phone and email are shown next to the form as a fallback.
+The form on `/request` sends in the page to `/api/lead` (Cloudflare Pages Function). It asks for name, phone, optional email, address or neighborhood, details, one or more services (lawn care, leaf removal, overgrowth removal, gutter cleaning, gutter guard installation, pressure washing, house washing, roof washing, window cleaning, hedge and shrub trimming, moving, junking, or not sure yet), timing, and an optional photo. Every valid request is saved in Supabase first, then Joseph is emailed. The visitor sees a clear success message and the call or text option (`816-955-1803`) stays visible. `assets/js/main.js` is the old mailto script and is no longer loaded by `/request`.

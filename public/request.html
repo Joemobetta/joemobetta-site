@@ -10,7 +10,8 @@
   <meta name="theme-color" content="#12382a">
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/styles.css">
-  <script src="/assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/leads.css?v=1">
+  <script src="/assets/js/request-form.js?v=1" defer></script>
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JoeGetta MoBetta LLC">
@@ -148,53 +149,84 @@
 
     <section class="section-tint" aria-label="Request form and contact details">
       <div class="wrap split">
-        <div class="panel">
-          <h2>Send a service request</h2>
-          <form id="request-form" class="form">
+        <div class="panel request-panel">
+          <h2 id="request-heading">Send a service request</h2>
+          <p class="form-note form-intro" id="request-intro">Fill in the form and Joseph will call or text you back. It takes about a minute.</p>
+          <form id="request-form" class="form request-form" method="post" action="/api/lead" enctype="multipart/form-data">
             <div class="field">
               <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
-              <input id="name" name="name" type="text" autocomplete="name" required>
+              <input id="name" name="name" type="text" autocomplete="name" maxlength="120" required>
             </div>
             <div class="field-row">
               <div class="field">
                 <label for="phone">Phone <span class="req" aria-hidden="true">*</span></label>
-                <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required>
               </div>
               <div class="field">
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" autocomplete="email">
+                <label for="email">Email <span class="optional">(optional)</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="254">
               </div>
             </div>
-            <div class="field">
-              <label for="service">Service needed</label>
-              <select id="service" name="service">
-                <option value="">Choose a service (optional)</option>
-                <option>Lawn care &amp; leaf removal</option>
-                <option>Gutter cleaning &amp; window cleaning</option>
-                <option>Pressure washing, house washing &amp; roof washing</option>
-                <option>Gutter guard install</option>
-                <option>Overgrowth removal</option>
-                <option>Junk &amp; debris removal</option>
-                <option>Moving &amp; junking</option>
-                <option>Multiple services / not sure</option>
-              </select>
-            </div>
+            <fieldset class="field service-field">
+              <legend>Service needed <span class="field-hint">Pick one or more</span></legend>
+              <div class="service-options">
+                <label class="service-option"><input type="checkbox" name="services" value="Lawn care"><span>Lawn care</span></label>
+                <label class="service-option"><input type="checkbox" name="services" value="Leaf removal"><span>Leaf removal</span></label>
+                <label class="service-option"><input type="checkbox" name="services" value="Overgrowth removal"><span>Overgrowth removal</span></label>
+                <label class="service-option"><input type="checkbox" name="services" value="Gutter cleaning"><span>Gutter cleaning</span></label>
+                <label class="service-option"><input type="checkbox" name="services" value="Gutter guard installation"><span>Gutter guard installation</span></label>
+                <label class="service-option"><input type="checkbox" name="services" value="Pressure washing"><span>Pressure washing</span></label>
+                <label class="service-option"><input type="checkbox" name="services" value="House washing"><span>House washing</span></label>
+                <label class="service-option"><input type="checkbox" name="services" value="Roof washing"><span>Roof washing</span></label>
+                <label class="service-option"><input type="checkbox" name="services" value="Window cleaning"><span>Window cleaning</span></label>
+                <label class="service-option"><input type="checkbox" name="services" value="Hedge and shrub trimming"><span>Hedge and shrub trimming</span></label>
+                <label class="service-option"><input type="checkbox" name="services" value="Moving"><span>Moving</span></label>
+                <label class="service-option"><input type="checkbox" name="services" value="Junking"><span>Junking</span></label>
+                <label class="service-option"><input type="checkbox" name="services" value="Not sure yet"><span>Not sure yet</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="field timing-field">
+              <legend>When do you need it? <span class="field-hint">(optional)</span></legend>
+              <div class="timing-options">
+                <label class="timing-option"><input type="radio" name="timing" value="As soon as possible"><span>As soon as possible</span></label>
+                <label class="timing-option"><input type="radio" name="timing" value="This week"><span>This week</span></label>
+                <label class="timing-option"><input type="radio" name="timing" value="Just getting a price"><span>Just getting a price</span></label>
+              </div>
+            </fieldset>
             <div class="field">
               <label for="location">Address or neighborhood</label>
-              <input id="location" name="location" type="text" autocomplete="street-address">
+              <input id="location" name="location" type="text" autocomplete="street-address" maxlength="200">
             </div>
             <div class="field">
-              <label for="message">Details</label>
-              <textarea id="message" name="message" rows="5" placeholder="Tell us about your yard or project, the timing, and anything we should know."></textarea>
+              <label for="message">Details <span class="optional">(optional)</span></label>
+              <textarea id="message" name="message" rows="5" maxlength="4000" placeholder="Tell us about your yard or project and anything we should know."></textarea>
             </div>
-            <div>
-              <button class="btn" type="submit">Send request by email</button>
+            <div class="field">
+              <label for="photo">Photo <span class="optional">(optional)</span></label>
+              <input id="photo" name="photo" class="file-input" type="file" accept="image/*">
+              <p class="field-hint" id="photo-hint">A photo of the yard or project helps. One photo, up to 10 MB.</p>
             </div>
-            <p class="form-note">This opens your email app with your request ready to send to <a href="mailto:joseph@joemobetta.com">joseph@joemobetta.com</a>. If it does not open, call or text <a href="tel:+18169551803">816-955-1803</a>.</p>
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">Website</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <input id="request-ts" name="_ts" type="hidden" value="">
+            <div class="form-actions">
+              <button class="btn" type="submit" id="request-submit">Send request</button>
+              <p class="form-call">Prefer to talk? Call or text <a href="tel:+18169551803">816-955-1803</a>.</p>
+            </div>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
+          <div class="request-success" id="request-success" hidden>
+            <span class="success-mark" aria-hidden="true">✓</span>
+            <h3 id="success-heading" tabindex="-1">Request sent. Thank you!</h3>
+            <p id="success-text">Joseph will call or text you to talk about your free estimate.</p>
+            <p class="success-photo" id="success-photo" hidden></p>
+            <p class="success-call">Need it sooner? Call or text <a href="tel:+18169551803">816-955-1803</a>.</p>
+            <button class="btn btn-outline" type="button" id="request-again">Send another request</button>
+          </div>
           <noscript>
-            <p class="form-note">This form needs JavaScript to open your email app. You can always email <a href="mailto:joseph@joemobetta.com">joseph@joemobetta.com</a> or call or text <a href="tel:+18169551803">816-955-1803</a> directly.</p>
+            <p class="form-note">This form needs JavaScript to send your request. Please call or text <a href="tel:+18169551803">816-955-1803</a> or email <a href="mailto:joseph@joemobetta.com">joseph@joemobetta.com</a> directly.</p>
           </noscript>
         </div>
 
