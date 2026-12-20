@@ -1,0 +1,277 @@
+/* JoeGetta MoBetta LLC — request page form (leads).
+   Loaded only by /request, after styles.css. Mobile-first. */
+
+[hidden] { display: none !important; }
+
+.request-panel .form-intro {
+  margin: -0.35rem 0 1.1rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.request-form fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.request-form legend {
+  padding: 0;
+  margin-bottom: 0.45rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--forest);
+}
+
+.request-form .field-hint {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.request-form .field-hint.is-error {
+  color: #a33327;
+  font-weight: 600;
+}
+
+.request-form .optional {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* ---------- Service checkboxes ---------- */
+
+.service-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.service-option,
+.timing-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #c9c2b0;
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--forest);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.service-option input,
+.timing-option input {
+  flex: 0 0 auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--forest);
+}
+
+.service-option:hover,
+.timing-option:hover {
+  border-color: var(--forest-2);
+}
+
+.service-option:has(input:checked),
+.timing-option:has(input:checked) {
+  background: #e9f1e7;
+  border-color: var(--forest);
+}
+
+.service-option:has(input:focus-visible),
+.timing-option:has(input:focus-visible) {
+  outline: 3px solid var(--gold-dark);
+  outline-offset: 2px;
+}
+
+/* ---------- Timing radios ---------- */
+
+.timing-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+/* ---------- Photo ---------- */
+
+.request-form .file-input {
+  width: 100%;
+  padding: 0.5rem;
+  background: var(--cream);
+  border: 1px dashed #b9b19c;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.request-form .file-input::file-selector-button {
+  margin-right: 0.65rem;
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--forest);
+  color: var(--cream);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.request-form .file-input:hover::file-selector-button {
+  background: var(--forest-2);
+}
+
+/* ---------- Honeypot ---------- */
+
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ---------- Actions and status ---------- */
+
+.form-actions {
+  display: grid;
+  gap: 0.65rem;
+  justify-items: stretch;
+}
+
+.form-actions .btn {
+  width: 100%;
+  min-height: 50px;
+  font-size: 1.05rem;
+}
+
+.form-actions .btn[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.form-call {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.form-call a {
+  font-weight: 700;
+  color: var(--forest);
+  white-space: nowrap;
+}
+
+.request-form .form-status.is-error {
+  color: #a33327;
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  background: #fbeeea;
+  border: 1px solid #f0cfc6;
+}
+
+/* ---------- Success panel ---------- */
+
+.request-success {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+  padding: 1.35rem 1.25rem;
+  border: 1px solid #cfe0d3;
+  border-top: 4px solid var(--gold);
+  border-radius: var(--radius);
+  background: #eef5ee;
+}
+
+.request-success[hidden] {
+  display: none;
+}
+
+.request-success h3 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+  color: var(--forest);
+}
+
+.request-success h3:focus {
+  outline: none;
+}
+
+.request-success p {
+  margin: 0;
+  color: var(--ink);
+}
+
+.success-mark {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--cream);
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.success-photo {
+  font-size: 0.93rem;
+  color: var(--muted);
+}
+
+.success-call {
+  font-weight: 600;
+}
+
+.success-call a {
+  color: var(--forest);
+  white-space: nowrap;
+}
+
+.request-success .btn {
+  margin-top: 0.25rem;
+}
+
+/* ---------- Larger screens ---------- */
+
+@media (min-width: 480px) {
+  .timing-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 560px) {
+  .form-actions {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    justify-items: start;
+    gap: 0.6rem 1rem;
+  }
+
+  .form-actions .btn {
+    width: auto;
+  }
+
+  .form-call {
+    text-align: left;
+  }
+}
+
+@media (max-width: 359px) {
+  .service-options {
+    grid-template-columns: 1fr;
+  }
+}
