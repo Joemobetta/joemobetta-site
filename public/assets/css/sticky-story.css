@@ -2,9 +2,6 @@
    A pinned text column beside scrolling photos. Scoped to .fx-story.
    Plain CSS, no libraries. Works without JavaScript as a stacked list. */
 
-/* The story has its own gold top rule, so drop the double rule above it. */
-body.page-home .work-list-section { border-bottom: 0; }
-
 .fx-story,
 .fx-story *,
 .fx-story *::before,

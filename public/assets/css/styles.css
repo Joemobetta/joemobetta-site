@@ -313,40 +313,6 @@ li { margin-bottom: 0.4em; }
   color: #c9dbce;
 }
 
-/* ---------- Exterior property maintenance list ---------- */
-
-.work-list-section {
-  background: var(--forest);
-  color: #e9f1ea;
-  border-top: 4px solid var(--gold);
-  border-bottom: 4px solid var(--gold);
-}
-.work-list-section h2 { color: var(--cream); }
-.work-list-section .lead { color: #d5e2d8; }
-.work-list-section .section-head { margin-bottom: 1.5rem; }
-.work-list {
-  list-style: none;
-  margin: 0 auto;
-  padding: 0;
-  max-width: 980px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.85rem 0.75rem;
-}
-.work-list li {
-  margin: 0;
-  padding: 0.85rem 1.3rem;
-  border-radius: 999px;
-  background: var(--gold);
-  color: var(--forest);
-  border: 2px solid rgba(250, 247, 239, 0.35);
-  font-size: clamp(1.02rem, 1.6vw, 1.18rem);
-  font-weight: 800;
-  line-height: 1.2;
-  text-align: center;
-}
-
 /* ---------- Cards ---------- */
 
 .grid-3 {
@@ -1017,29 +983,6 @@ html.js .comparison-slider:focus-visible {
 }
 .page-home .facts-grid span { color: var(--muted); }
 
-/* Exterior property maintenance list */
-
-.page-home .work-list-section {
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(760px 320px at 50% 0%, rgba(231, 173, 60, 0.14), transparent 66%),
-    linear-gradient(180deg, #153e2e, #0e2e22);
-  padding: clamp(3.4rem, 6vw, 5rem) 0;
-}
-.page-home .work-list-section h2 {
-  margin-bottom: 0.6rem;
-  font-size: clamp(1.75rem, 3.3vw, 2.5rem);
-}
-.page-home .work-list-section .section-head { margin-bottom: 2rem; }
-.page-home .work-list li {
-  padding: 0.8rem 1.3rem;
-  border: 2px solid rgba(255, 248, 226, 0.55);
-  background: linear-gradient(180deg, #f4bf55, var(--gold));
-  box-shadow: 0 12px 20px -14px rgba(0, 0, 0, 0.6);
-  font-size: clamp(1rem, 1.5vw, 1.13rem);
-}
-
 /* Services overview */
 
 .page-home .home-services {
@@ -1378,8 +1321,6 @@ html.js .comparison-slider:focus-visible {
 @media (max-width: 640px) {
   body { font-size: 1rem; }
   .grid-3, .grid-2, .quote-grid, .steps, .work-grid, .comparison-grid, .field-row { grid-template-columns: 1fr; }
-  .work-list { display: grid; grid-template-columns: 1fr; gap: 0.7rem; max-width: 420px; }
-  .work-list li { border-radius: 14px; padding: 0.95rem 1rem; }
   .service-block { grid-template-columns: 1fr; gap: 0.75rem; }
   .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
   .header-inner { justify-content: center; text-align: center; }

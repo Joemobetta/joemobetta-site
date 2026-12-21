@@ -9,12 +9,12 @@
   <link rel="canonical" href="https://joemobetta.com/">
   <meta name="theme-color" content="#12382a">
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=7">
-  <link rel="stylesheet" href="/assets/css/sticky-story.css?v=1">
-  <link rel="stylesheet" href="/assets/css/service-ticker.css?v=1">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=8">
+  <link rel="stylesheet" href="/assets/css/sticky-story.css?v=2">
+  <link rel="stylesheet" href="/assets/css/orbit-badges.css?v=1">
   <script src="/assets/js/work-gallery.js?v=2"></script>
   <script src="/assets/js/sticky-story.js?v=1" defer></script>
-  <script src="/assets/js/service-ticker.js?v=1" defer></script>
+  <script src="/assets/js/orbit-badges.js?v=1" defer></script>
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JoeGetta MoBetta LLC">
@@ -299,34 +299,54 @@
       </div>
     </section>
 
-    <section class="section work-list-section" aria-labelledby="work-list-heading">
-      <div class="wrap">
-        <div class="section-head center">
-          <h2 id="work-list-heading">Exterior property maintenance</h2>
-          <p class="lead">JoeGetta MoBetta handles outdoor work for homes and businesses across Gladstone and the Northland.</p>
-        </div>
-      </div>
-      <div class="fx-marquee" data-fx-marquee>
-        <div class="fx-marquee__band">
-          <div class="fx-marquee__viewport">
-            <ul class="fx-marquee__list">
-              <li>Lawn care</li>
-              <li>Leaf removal</li>
-              <li>Overgrowth removal</li>
-              <li>Gutter cleaning</li>
-              <li>Gutter guard installation</li>
-              <li>Pressure washing</li>
-              <li>House washing</li>
-              <li>Roof washing</li>
-              <li>Window cleaning</li>
-              <li>Moving</li>
-              <li>Junking</li>
-            </ul>
+    <section class="fx-ob" data-fx-ob aria-labelledby="orbit-heading">
+      <div class="fx-ob__wrap">
+        <div class="fx-ob__copy">
+          <p class="fx-ob__eyebrow">One call covers it all</p>
+          <h2 class="fx-ob__title" id="orbit-heading">Everything your curb needs, <em>in one orbit.</em></h2>
+          <p class="fx-ob__lead">Owner-operated lawn care, gutters, washing, and hauling for homes across Gladstone and the Northland.</p>
+          <div class="fx-ob__actions">
+            <a class="btn" href="/request">Request a free estimate</a>
+            <a class="btn btn-ghost fx-ob__btn-ghost" href="tel:+18169551803">Call or text 816-955-1803</a>
           </div>
         </div>
-        <div class="fx-marquee__bar">
-          <p class="fx-marquee__caption">Hover to pause <span aria-hidden="true">·</span> One call covers it all</p>
-          <button type="button" class="fx-marquee__pause" data-fx-marquee-pause hidden>Pause ticker</button>
+
+        <div class="fx-ob__stage">
+          <div class="fx-ob__system" data-fx-ob-system tabindex="0" role="group" aria-label="Orbit of services and trust badges" aria-describedby="orbit-hint">
+            <div class="fx-ob__ring fx-ob__ring--outer" aria-hidden="true">
+              <span class="fx-ob__chip">Lawn care</span>
+              <span class="fx-ob__chip">Pressure washing</span>
+              <span class="fx-ob__chip">Gutter cleans</span>
+              <span class="fx-ob__chip">Moving</span>
+              <span class="fx-ob__chip">Overgrowth removal</span>
+              <span class="fx-ob__chip">Junking</span>
+              <span class="fx-ob__chip">Gutter cleaning</span>
+              <span class="fx-ob__chip">Leaf removal</span>
+              <span class="fx-ob__chip">Window cleaning</span>
+              <span class="fx-ob__chip">Roof washing</span>
+              <span class="fx-ob__chip">Hedge &amp; shrub trim</span>
+              <span class="fx-ob__chip">House washing</span>
+              <span class="fx-ob__chip">Gutter guards</span>
+            </div>
+            <div class="fx-ob__ring fx-ob__ring--inner" aria-hidden="true">
+              <span class="fx-ob__chip fx-ob__chip--small">5.0 ★ Google</span>
+              <span class="fx-ob__chip fx-ob__chip--small">Owner-operated</span>
+              <span class="fx-ob__chip fx-ob__chip--small">Local to Gladstone</span>
+              <span class="fx-ob__chip fx-ob__chip--small">Free estimates</span>
+            </div>
+            <div class="fx-ob__core">
+              <span class="fx-ob__core-kicker">MoBetta</span>
+              <strong>One crew.<br>Zero hassle.</strong>
+            </div>
+            <ul class="fx-ob__sr">
+              <li>Services: lawn care, leaf removal, overgrowth removal, gutter cleans, gutter cleaning, gutter guard installation, pressure washing, house washing, roof washing, window cleaning, moving, junking, and hedge and shrub trimming.</li>
+              <li>5.0-star Google rating, owner-operated, local to Gladstone and the Northland, and free estimates.</li>
+            </ul>
+          </div>
+          <div class="fx-ob__controls">
+            <p class="fx-ob__hint" id="orbit-hint">Hover or focus to pause</p>
+            <button type="button" class="fx-ob__pause" data-fx-ob-pause aria-pressed="false" hidden>Pause orbit</button>
+          </div>
         </div>
       </div>
     </section>

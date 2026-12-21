@@ -1,0 +1,473 @@
+/* JoeGetta MoBetta — Orbit Badges (home page).
+   Adapted from the Orbit Badges effect on MoBetta Effects (effects/orbit-badges).
+   Service badges circle the core promise in two slow orbits. Hover or focus
+   pauses. A Pause orbit button stops it for touch and keyboard. Respects
+   reduced motion. Scoped to .fx-ob. Plain CSS, no libraries. */
+
+.fx-ob,
+.fx-ob *,
+.fx-ob *::before,
+.fx-ob *::after { box-sizing: border-box; }
+
+.fx-ob {
+  --ob-gold: #e7ad3c;
+  --ob-gold-bright: #f4bf55;
+  --ob-gold-deep: #b47e14;
+  --ob-cream: #faf7ef;
+  --ob-ink: #fdfbf5;
+  --ob-muted: #c9dbce;
+  --ob-deep: #0e2e22;
+  --ob-green: #154030;
+  --ob-chip: rgba(11, 39, 28, 0.95);
+  --ob-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --ob-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-top: 4px solid var(--ob-gold);
+  background:
+    radial-gradient(ellipse 58% 48% at 82% 8%, rgba(231, 173, 60, 0.16), transparent 66%),
+    radial-gradient(ellipse 44% 44% at 4% 94%, rgba(127, 179, 146, 0.13), transparent 70%),
+    linear-gradient(180deg, var(--ob-green) 0%, var(--ob-deep) 100%);
+  color: var(--ob-ink);
+  font-family: var(--ob-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.fx-ob::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 26px);
+  pointer-events: none;
+}
+
+/* Phones: full-width orbit area so the rings can use the whole screen width. */
+
+.fx-ob__wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.2rem, 3.4vw, 1.9rem);
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(2.6rem, 6vw, 4.2rem) 0 clamp(2.4rem, 5vw, 3.8rem);
+  text-align: center;
+}
+
+.fx-ob__copy {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  padding-inline: 1.25rem;
+}
+
+.fx-ob__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.85rem;
+  color: var(--ob-gold-bright);
+  font-family: var(--ob-body);
+  font-size: clamp(0.66rem, 0.8vw, 0.76rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.fx-ob__eyebrow::before {
+  content: "";
+  flex: none;
+  width: 1.7rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ob-gold);
+}
+
+.fx-ob__title {
+  margin: 0 0 0.85rem;
+  color: var(--ob-cream);
+  font-family: var(--ob-display);
+  font-size: clamp(1.8rem, 7.2vw, 2.45rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.fx-ob__title em {
+  color: var(--ob-gold-bright);
+  font-style: italic;
+  font-weight: inherit;
+}
+
+.fx-ob__lead {
+  max-width: 44ch;
+  margin: 0 auto 1.35rem;
+  color: var(--ob-muted);
+  font-size: clamp(0.97rem, 1.05vw, 1.07rem);
+  line-height: 1.6;
+}
+
+.fx-ob__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.fx-ob .btn {
+  min-height: 46px;
+  text-decoration: none;
+}
+
+.fx-ob .fx-ob__btn-ghost {
+  border-color: rgba(250, 247, 239, 0.55);
+  background: transparent;
+  color: var(--ob-cream);
+}
+
+.fx-ob .fx-ob__btn-ghost:hover {
+  border-color: var(--ob-cream);
+  background: rgba(250, 247, 239, 0.12);
+  color: var(--ob-cream);
+}
+
+.fx-ob__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+/* Phone geometry. --ob-core and the two orbit radii are based on the real
+   width of the stage (cqw), so the outer badges never pass the screen edge
+   and the rings never touch. Desktop and tablet values are set below. */
+
+.fx-ob__system {
+  --ob-core: clamp(82px, calc(100cqw - 289px), 148px);
+  --r-inner: calc(var(--ob-core) / 2 + 37px);
+  --r-outer: calc(var(--ob-core) / 2 + 105px);
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  height: calc(2 * var(--r-outer) + 44px);
+  flex: none;
+  margin-inline: auto;
+  border-radius: 28px;
+  outline: none;
+}
+
+.fx-ob__ring {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Badge positions. Angles and radii come from CSS (no inline styles) so the
+   site Content-Security-Policy stays strict. 13 services on the outer orbit,
+   4 trust badges on the inner orbit. */
+
+.fx-ob__ring--outer .fx-ob__chip:nth-child(1) { --a: 0deg; --r: var(--r-outer); }
+.fx-ob__ring--outer .fx-ob__chip:nth-child(2) { --a: 27.69deg; --r: var(--r-outer); }
+.fx-ob__ring--outer .fx-ob__chip:nth-child(3) { --a: 55.38deg; --r: var(--r-outer); }
+.fx-ob__ring--outer .fx-ob__chip:nth-child(4) { --a: 83.08deg; --r: var(--r-outer); }
+.fx-ob__ring--outer .fx-ob__chip:nth-child(5) { --a: 110.77deg; --r: var(--r-outer); }
+.fx-ob__ring--outer .fx-ob__chip:nth-child(6) { --a: 138.46deg; --r: var(--r-outer); }
+.fx-ob__ring--outer .fx-ob__chip:nth-child(7) { --a: 166.15deg; --r: var(--r-outer); }
+.fx-ob__ring--outer .fx-ob__chip:nth-child(8) { --a: 193.85deg; --r: var(--r-outer); }
+.fx-ob__ring--outer .fx-ob__chip:nth-child(9) { --a: 221.54deg; --r: var(--r-outer); }
+.fx-ob__ring--outer .fx-ob__chip:nth-child(10) { --a: 249.23deg; --r: var(--r-outer); }
+.fx-ob__ring--outer .fx-ob__chip:nth-child(11) { --a: 276.92deg; --r: var(--r-outer); }
+.fx-ob__ring--outer .fx-ob__chip:nth-child(12) { --a: 304.62deg; --r: var(--r-outer); }
+.fx-ob__ring--outer .fx-ob__chip:nth-child(13) { --a: 332.31deg; --r: var(--r-outer); }
+
+.fx-ob__ring--inner .fx-ob__chip:nth-child(1) { --a: 45deg; --r: var(--r-inner); }
+.fx-ob__ring--inner .fx-ob__chip:nth-child(2) { --a: 135deg; --r: var(--r-inner); }
+.fx-ob__ring--inner .fx-ob__chip:nth-child(3) { --a: 225deg; --r: var(--r-inner); }
+.fx-ob__ring--inner .fx-ob__chip:nth-child(4) { --a: 315deg; --r: var(--r-inner); }
+
+.fx-ob__chip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: inline-block;
+  max-width: 63px;
+  padding: 2px 3px;
+  border: 1px solid rgba(250, 247, 239, 0.24);
+  border-radius: 999px;
+  background: var(--ob-chip);
+  color: var(--ob-ink);
+  font-family: var(--ob-body);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.12;
+  text-align: center;
+  white-space: normal;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32);
+  transform:
+    translate(-50%, -50%)
+    rotate(calc(var(--a) + var(--rot, 0deg)))
+    translateY(calc(-1 * var(--r)))
+    rotate(calc(-1 * (var(--a) + var(--rot, 0deg))));
+  will-change: transform;
+}
+
+.fx-ob__ring--outer .fx-ob__chip:nth-child(5n + 1) { border-color: rgba(231, 173, 60, 0.55); color: #f6cf7c; }
+.fx-ob__ring--outer .fx-ob__chip:nth-child(5n + 2) { border-color: rgba(250, 247, 239, 0.26); color: var(--ob-ink); }
+.fx-ob__ring--outer .fx-ob__chip:nth-child(5n + 3) { border-color: rgba(127, 179, 146, 0.55); color: #d6ebdc; }
+.fx-ob__ring--outer .fx-ob__chip:nth-child(5n + 4) { border-color: rgba(250, 247, 239, 0.26); color: var(--ob-ink); }
+.fx-ob__ring--outer .fx-ob__chip:nth-child(5n + 5) { border-color: rgba(231, 173, 60, 0.4); color: var(--ob-gold-bright); }
+
+.fx-ob__chip--small {
+  max-width: 55px;
+  padding: 2px 3px;
+  border-color: rgba(231, 173, 60, 0.5);
+  background: rgba(9, 32, 23, 0.96);
+  color: #f6cf7c;
+  font-size: 0.6rem;
+  white-space: normal;
+}
+
+.fx-ob__core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: var(--ob-core);
+  aspect-ratio: 1;
+  padding: 6px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 36% 28%, rgba(255, 255, 255, 0.5), transparent 36%),
+    linear-gradient(145deg, #f4c35c 0%, var(--ob-gold) 50%, var(--ob-gold-deep) 100%);
+  color: #0e2e22;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42), 0 0 0 5px rgba(231, 173, 60, 0.12);
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.fx-ob__core::before,
+.fx-ob__core::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 1px solid rgba(231, 173, 60, 0.3);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.fx-ob__core::after {
+  inset: -4px;
+  border-color: rgba(250, 247, 239, 0.12);
+}
+
+.fx-ob__core-kicker {
+  margin-bottom: 1px;
+  font-family: var(--ob-body);
+  font-size: 0.44rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.fx-ob__core strong {
+  font-family: var(--ob-display);
+  font-size: clamp(0.7rem, 3.2vw, 0.95rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.fx-ob__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  list-style: none;
+}
+
+.fx-ob__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 0.9rem;
+  min-height: 44px;
+  padding-inline: 1.25rem;
+}
+
+.fx-ob__hint {
+  margin: 0;
+  color: var(--ob-muted);
+  font-family: var(--ob-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.fx-ob__pause {
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border: 2px solid var(--ob-gold);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ob-cream);
+  font-family: var(--ob-body);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.fx-ob__pause:hover {
+  border-color: var(--ob-gold-bright);
+  background: var(--ob-gold);
+  color: #0e2e22;
+}
+
+.fx-ob__pause[hidden],
+.fx-ob__hint[hidden] { display: none; }
+
+.fx-ob :focus-visible {
+  outline-color: var(--ob-gold-bright);
+}
+
+.fx-ob .fx-ob__system:focus-visible {
+  outline: 3px solid var(--ob-gold-bright);
+  outline-offset: -3px;
+}
+
+@media (max-width: 480px) {
+  .fx-ob__actions { width: 100%; }
+  .fx-ob .fx-ob__actions .btn {
+    width: 100%;
+    max-width: 21rem;
+    justify-content: center;
+  }
+}
+
+/* Very narrow stage (small phones and narrow browser windows): smaller
+   badges keep the two rings apart and clear of the core. */
+
+@container (max-width: 349px) {
+  .fx-ob__system {
+    --ob-core: clamp(64px, calc(100cqw - 252px), 100px);
+    --r-inner: calc(var(--ob-core) / 2 + 34px);
+    --r-outer: calc(var(--ob-core) / 2 + 95px);
+    height: calc(2 * var(--r-outer) + 38px);
+  }
+
+  .fx-ob__chip {
+    max-width: 56px;
+    padding: 2px 3px;
+    font-size: 0.53rem;
+  }
+
+  .fx-ob__chip--small {
+    max-width: 49px;
+    padding: 2px 3px;
+    font-size: 0.53rem;
+  }
+
+  .fx-ob__core { padding: 5px; }
+  .fx-ob__core-kicker { font-size: 0.4rem; }
+  .fx-ob__core strong { font-size: 0.6rem; }
+}
+
+/* Tablets and stacked layout: larger badges and two clear rings. */
+
+@media (min-width: 700px) {
+  .fx-ob__wrap {
+    padding: clamp(2.8rem, 5.5vw, 4rem) 1.25rem clamp(2.6rem, 5vw, 3.8rem);
+  }
+
+  .fx-ob__copy { padding-inline: 0; }
+  .fx-ob__controls { padding-inline: 0; }
+
+  .fx-ob__system {
+    --ob-core: clamp(112px, 12vw, 150px);
+    --r-outer: clamp(226px, 25vw, 256px);
+    --r-inner: calc(var(--r-outer) - 106px);
+    height: calc(2 * var(--r-outer) + 52px);
+  }
+
+  .fx-ob__chip {
+    max-width: 100px;
+    padding: 5px 9px;
+    font-size: 0.7rem;
+  }
+
+  .fx-ob__chip--small {
+    max-width: 94px;
+    padding: 4px 9px;
+    font-size: 0.67rem;
+  }
+
+  .fx-ob__core { padding: 10px; }
+  .fx-ob__core::before { inset: -6px; }
+  .fx-ob__core::after { inset: -12px; }
+  .fx-ob__core-kicker { font-size: 0.5rem; margin-bottom: 2px; }
+  .fx-ob__core strong { font-size: 0.95rem; }
+}
+
+/* Wide screens: copy on the left, orbit on the right. */
+
+@media (min-width: 1100px) {
+  .fx-ob__wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 3vw, 2.75rem);
+    padding-top: clamp(3.4rem, 5vw, 4.6rem);
+    padding-bottom: clamp(3.2rem, 4.6vw, 4.2rem);
+    text-align: left;
+  }
+
+  .fx-ob__copy { max-width: 420px; }
+  .fx-ob__title { font-size: clamp(2.05rem, 2.9vw, 2.7rem); }
+  .fx-ob__lead { margin-left: 0; margin-right: 0; }
+  .fx-ob__actions { justify-content: flex-start; }
+  .fx-ob__stage { align-items: center; }
+
+  .fx-ob__system {
+    --ob-core: 150px;
+    --r-outer: 256px;
+    --r-inner: 150px;
+  }
+
+  .fx-ob__core strong { font-size: 1rem; }
+  .fx-ob__core-kicker { font-size: 0.52rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-ob__chip { will-change: auto; }
+  .fx-ob__controls { display: none; }
+  .fx-ob__pause { transition: none; }
+}

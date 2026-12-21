@@ -22,8 +22,12 @@ public/
   robots.txt
   sitemap.xml
   assets/css/styles.css
+  assets/css/sticky-story.css Home sticky story styles
+  assets/css/orbit-badges.css Home Orbit Badges styles (adapted from MoBetta Effects effects/orbit-badges)
   assets/css/leads.css        Request form styles (request page only)
   assets/css/admin.css        Admin-only styles
+  assets/js/sticky-story.js   Home sticky story motion
+  assets/js/orbit-badges.js   Home Orbit Badges motion (from MoBetta Effects effects/orbit-badges)
   assets/js/main.js   Old mailto form script (no longer loaded by /request)
   assets/js/request-form.js   Request form (posts to /api/lead, photo resizing)
   assets/js/admin.js          Admin UI (sign-in, live chat, leads, accounts panel, Tools tab)
