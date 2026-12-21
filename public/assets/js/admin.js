@@ -38,6 +38,11 @@
   var leadsRows = [];
   var leadsLoading = false;
   var leadsPollTimer = null;
+  var toolsLoaded = false;
+  var toolsLoading = false;
+  var activeTool = "payroll";
+  var payrollApp = null;
+  var invoicingApp = null;
 
   var APP_HTML = [
     '<section class="admin-app" id="app-view" aria-label="Admin console">',
@@ -47,6 +52,7 @@
     '      <div class="admin-tabs" role="group" aria-label="Admin sections">',
     '        <button class="tab-btn is-active" type="button" id="tab-chat" aria-pressed="true">Team chat</button>',
     '        <button class="tab-btn" type="button" id="tab-leads" aria-pressed="false" hidden>Leads<span class="tab-count" id="leads-count" hidden></span></button>',
+    '        <button class="tab-btn" type="button" id="tab-tools" aria-pressed="false">Tools</button>',
     '      </div>',
     '    </div>',
     '    <div class="admin-me">',
@@ -102,6 +108,23 @@
     '    <p class="leads-warning" id="leads-warning" hidden></p>',
     '    <p class="form-status leads-status" id="leads-status" role="status" aria-live="polite"></p>',
     '    <div class="leads-list" id="leads-list"></div>',
+    '  </section>',
+    '  <section class="panel tools-panel admin-tools" id="tools-view" hidden aria-labelledby="tools-heading">',
+    '    <div class="tools-head">',
+    '      <div>',
+    '        <h2 id="tools-heading">Tools</h2>',
+    '        <p class="tools-summary">Payroll, invoices, and estimates. Saved on this device.</p>',
+    '      </div>',
+    '      <button class="btn btn-sm btn-outline" type="button" id="tools-back">Back to team chat</button>',
+    '    </div>',
+    '    <div class="admin-tabs tools-switch" role="tablist" aria-label="Choose a tool">',
+    '      <button class="tab-btn is-active" type="button" role="tab" id="tool-btn-payroll" data-tool="payroll" aria-selected="true" aria-controls="tools-payroll">Payroll</button>',
+    '      <button class="tab-btn" type="button" role="tab" id="tool-btn-invoices" data-tool="invoices" aria-selected="false" aria-controls="tools-invoicing">Invoices</button>',
+    '      <button class="tab-btn" type="button" role="tab" id="tool-btn-estimates" data-tool="estimates" aria-selected="false" aria-controls="tools-invoicing">Estimates</button>',
+    '    </div>',
+    '    <p class="form-status tools-status" id="tools-status" role="status" aria-live="polite"></p>',
+    '    <div class="tools-mount" id="tools-payroll" role="tabpanel" aria-labelledby="tool-btn-payroll"></div>',
+    '    <div class="tools-mount" id="tools-invoicing" role="tabpanel" aria-labelledby="tool-btn-invoices" hidden></div>',
     '  </section>',
     '</section>',
     '<dialog id="lightbox" class="lightbox" aria-label="Image preview">',
@@ -168,9 +191,11 @@
   function showApp() {
     loginView.hidden = true;
     loginError.textContent = "";
+    destroyTools();
     appRoot.innerHTML = APP_HTML;
 
     activeTab = "chat";
+    activeTool = "payroll";
     leadsRows = [];
     leadUrls.clear();
     ui = {
@@ -179,6 +204,13 @@
       title: document.getElementById("admin-title"),
       tabChat: document.getElementById("tab-chat"),
       tabLeads: document.getElementById("tab-leads"),
+      tabTools: document.getElementById("tab-tools"),
+      toolsView: document.getElementById("tools-view"),
+      toolsBack: document.getElementById("tools-back"),
+      toolsStatus: document.getElementById("tools-status"),
+      toolsPayroll: document.getElementById("tools-payroll"),
+      toolsInvoicing: document.getElementById("tools-invoicing"),
+      toolBtns: Array.prototype.slice.call(document.querySelectorAll("#tools-view [data-tool]")),
       leadsCount: document.getElementById("leads-count"),
       leadsView: document.getElementById("leads-view"),
       leadsList: document.getElementById("leads-list"),
@@ -263,6 +295,11 @@
 
     ui.tabChat.addEventListener("click", function () { showTab("chat"); });
     ui.tabLeads.addEventListener("click", function () { showTab("leads"); });
+    ui.tabTools.addEventListener("click", function () { showTab("tools"); });
+    ui.toolsBack.addEventListener("click", function () { showTab("chat"); });
+    ui.toolBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () { selectTool(btn.getAttribute("data-tool")); });
+    });
     ui.leadsRefresh.addEventListener("click", function () { loadLeads(true); });
 
     if (me && me.role === "admin") {
@@ -289,6 +326,9 @@
     me = row;
     isOwner = me.role === "admin" && String(me.email).toLowerCase() === OWNER_EMAIL;
     showApp();
+    var startTab = String(window.location.hash || "").replace(/^#/, "");
+    if (startTab === "tools") showTab("tools");
+    else if (startTab === "leads" && me.role === "admin") showTab("leads");
     await loadInitialMessages();
     startLive();
     if (isOwner) loadAccounts();
@@ -297,6 +337,7 @@
   async function signOut() {
     stopLive();
     stopLeadsPolling();
+    destroyTools();
     try { await client.auth.signOut(); } catch (_) {}
     me = null;
     isOwner = false;
@@ -306,7 +347,9 @@
     leadUrls.clear();
     leadsRows = [];
     activeTab = "chat";
+    activeTool = "payroll";
     ui = {};
+    setTabHash("chat");
     showLogin("");
   }
 
@@ -888,20 +931,36 @@
 
   // ---------- Leads (admins only; enforced by Row Level Security) ----------
 
+  function setTabHash(tab) {
+    if (!window.history || typeof window.history.replaceState !== "function") return;
+    var base = window.location.pathname + window.location.search;
+    var nextUrl = tab === "chat" ? base : base + "#" + tab;
+    if (window.location.pathname + window.location.search + window.location.hash === nextUrl) return;
+    try { window.history.replaceState(null, "", nextUrl); } catch (_) {}
+  }
+
   function showTab(next) {
-    if (!ui.layout || !ui.leadsView) return;
-    activeTab = next === "leads" ? "leads" : "chat";
+    if (!ui.layout || !ui.leadsView || !ui.toolsView) return;
+    if (next === "leads" && !(me && me.role === "admin")) next = "chat";
+    activeTab = next === "leads" ? "leads" : (next === "tools" ? "tools" : "chat");
+    var onChat = activeTab === "chat";
     var onLeads = activeTab === "leads";
-    ui.layout.hidden = onLeads;
+    var onTools = activeTab === "tools";
+    ui.layout.hidden = !onChat;
     ui.leadsView.hidden = !onLeads;
-    if (ui.title) ui.title.textContent = onLeads ? "Leads" : "Team chat";
+    ui.toolsView.hidden = !onTools;
+    if (ui.title) ui.title.textContent = onLeads ? "Leads" : (onTools ? "Tools" : "Team chat");
     if (ui.tabChat) {
-      ui.tabChat.classList.toggle("is-active", !onLeads);
-      ui.tabChat.setAttribute("aria-pressed", onLeads ? "false" : "true");
+      ui.tabChat.classList.toggle("is-active", onChat);
+      ui.tabChat.setAttribute("aria-pressed", onChat ? "true" : "false");
     }
     if (ui.tabLeads) {
       ui.tabLeads.classList.toggle("is-active", onLeads);
       ui.tabLeads.setAttribute("aria-pressed", onLeads ? "true" : "false");
+    }
+    if (ui.tabTools) {
+      ui.tabTools.classList.toggle("is-active", onTools);
+      ui.tabTools.setAttribute("aria-pressed", onTools ? "true" : "false");
     }
     if (onLeads) {
       loadLeads(true);
@@ -909,6 +968,107 @@
     } else {
       stopLeadsPolling();
     }
+    if (onTools) openTools();
+    setTabHash(activeTab);
+  }
+
+  // ---------- Tools (mounted only after sign-in) ----------
+
+  var TOOL_SCRIPTS = [
+    "/tools/invoicing/app.js?v=1",
+    "/tools/payroll/calc.js?v=1",
+    "/tools/payroll/pdf.js?v=1",
+    "/tools/payroll/app.js?v=1"
+  ];
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement("script");
+      script.src = src;
+      script.async = false;
+      script.onload = function () { resolve(); };
+      script.onerror = function () {
+        script.remove();
+        reject(new Error("Could not load " + src));
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  function setToolsStatus(text) {
+    if (ui.toolsStatus) ui.toolsStatus.textContent = text || "";
+  }
+
+  async function loadTools() {
+    for (var i = 0; i < TOOL_SCRIPTS.length; i += 1) {
+      await loadScript(TOOL_SCRIPTS[i]);
+    }
+  }
+
+  async function openTools() {
+    if (!ui.toolsView || !ui.toolsPayroll || !ui.toolsInvoicing) return;
+    if (toolsLoaded) {
+      selectTool(activeTool);
+      return;
+    }
+    if (toolsLoading || !me) return;
+    toolsLoading = true;
+    setToolsStatus("Loading tools…");
+    try {
+      await loadTools();
+      if (!me || !ui.toolsPayroll || !ui.toolsInvoicing) return;
+      invoicingApp = window.JoegettaMobetta.mount(ui.toolsInvoicing, {
+        tool: "both",
+        storagePrefix: "jm_admin_",
+        initialTool: "invoice",
+        initialView: "edit"
+      });
+      payrollApp = window.SoloPaycheck.mount(ui.toolsPayroll, {
+        storageKey: "jm_admin_payroll_v1",
+        initialTab: "pay",
+        iconBase: "/tools/payroll/icons/"
+      });
+      toolsLoaded = true;
+      setToolsStatus("");
+      selectTool(activeTool);
+    } catch (err) {
+      setToolsStatus("Could not open the tools: " + (err && err.message ? err.message : "try again"));
+    } finally {
+      toolsLoading = false;
+    }
+  }
+
+  function selectTool(name) {
+    activeTool = name === "invoices" || name === "estimates" || name === "payroll" ? name : "payroll";
+    if (ui.toolBtns && ui.toolBtns.length) {
+      ui.toolBtns.forEach(function (btn) {
+        var on = btn.getAttribute("data-tool") === activeTool;
+        btn.classList.toggle("is-active", on);
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
+    if (!toolsLoaded || !ui.toolsPayroll || !ui.toolsInvoicing) return;
+    var showPayroll = activeTool === "payroll";
+    ui.toolsPayroll.hidden = !showPayroll;
+    ui.toolsInvoicing.hidden = showPayroll;
+    if (!showPayroll && invoicingApp) {
+      invoicingApp.setTool(activeTool === "estimates" ? "estimate" : "invoice");
+      ui.toolsInvoicing.setAttribute("aria-labelledby", activeTool === "estimates" ? "tool-btn-estimates" : "tool-btn-invoices");
+    }
+  }
+
+  function destroyTools() {
+    try { if (payrollApp) payrollApp.destroy(); } catch (_) {}
+    try { if (invoicingApp) invoicingApp.destroy(); } catch (_) {}
+    payrollApp = null;
+    invoicingApp = null;
+    toolsLoaded = false;
+    toolsLoading = false;
+    document.body.classList.remove("sp-printing", "jm-printing");
+    var printArea = document.getElementById("printArea");
+    if (printArea && printArea.parentNode) printArea.parentNode.removeChild(printArea);
+    var printRoot = document.getElementById("jm-print-root");
+    if (printRoot && printRoot.parentNode) printRoot.parentNode.removeChild(printRoot);
   }
 
   function startLeadsPolling() {
@@ -1163,6 +1323,13 @@
       loginPassword.value = "";
       await enterApp();
       setLoginBusy(false);
+    });
+
+    window.addEventListener("hashchange", function () {
+      if (!me || !ui.app) return;
+      var h = String(window.location.hash || "").replace(/^#/, "");
+      var next = h === "tools" ? "tools" : (h === "leads" ? "leads" : "chat");
+      if (next !== activeTab) showTab(next);
     });
 
     var sessionRes = await client.auth.getSession();

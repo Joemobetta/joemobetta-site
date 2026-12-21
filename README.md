@@ -16,7 +16,7 @@ public/
   request.html      Contact / Request (/request — old URL kept)
   porchlight.html   Porchlight notice (/porchlight — links to https://porchlight.fun)
   404.html          Not found page
-  admin.html        Private admin sign-in + chat + leads (/admin — noindex, not in sitemap)
+  admin.html        Private admin sign-in + chat + leads + tools (/admin — noindex, not in sitemap)
   _headers          Cloudflare Pages security + cache headers
   _redirects        Old ZenBusiness/Duda URLs -> closest new page (301)
   robots.txt
@@ -26,8 +26,10 @@ public/
   assets/css/admin.css        Admin-only styles
   assets/js/main.js   Old mailto form script (no longer loaded by /request)
   assets/js/request-form.js   Request form (posts to /api/lead, photo resizing)
-  assets/js/admin.js          Admin UI (sign-in, live chat, leads, accounts panel)
+  assets/js/admin.js          Admin UI (sign-in, live chat, leads, accounts panel, Tools tab)
   assets/js/admin-config.js   Public Supabase URL + public anon key
+  tools/payroll/              Solo Paycheck files for the admin Tools tab (copied from mobetta-tools)
+  tools/invoicing/            Invoice & estimate maker files for the admin Tools tab (copied from mobetta-tools)
   assets/img/mark.svg
   assets/img/og-cover.png
 functions/
@@ -70,6 +72,7 @@ A private area for Joseph (`joseph@joemobetta.com`) and the agents he creates. B
 - Before sign-in, `/admin` shows only the email + password form. The page is `noindex, nofollow` (meta tag plus `X-Robots-Tag`) and is not in `sitemap.xml`.
 - Only accounts in `public.jm_accounts` can read or post. Joseph's account is the only owner: only `joseph@joemobetta.com` can add, disable, or remove accounts. Other accounts (agents, or admins Joseph creates) can chat but cannot manage accounts.
 - Admin accounts (`role = admin`) also see a **Leads** tab in `/admin`. It lists every saved request from `/request`, newest first, with call, text, and email buttons and the visitor's photo. Agents (`role = agent`) do not see the tab, and Row Level Security blocks them from reading leads or lead photos.
+- Every signed-in account also sees a **Tools** tab (`/admin#tools`): **Payroll** (Solo Paycheck), **Invoices**, and **Estimates**. The tool files are copied from the public repo `Joemobetta/mobetta-tools` (commit `99c71b5`) into `public/tools/payroll/` and `public/tools/invoicing/`; the calculation logic is unchanged. The payroll app's few inline `style` attributes were moved into classes in its `styles.css` so the admin CSP (`style-src 'self'`) works without `unsafe-inline`. No standalone `index.html`, manifest, or service worker files are copied, and the scripts load only after sign-in, so the tools can only be reached through the login-gated admin page. Tool data is saved on the device in `localStorage` under `jm_admin_payroll_v1`, `jm_admin_business`, `jm_admin_documents`, and `jm_admin_counters`, apart from the standalone apps. Print / Save as PDF uses each tool's own print sheet on `<body>` (`#printArea` for pay stubs, `#jm-print-root` for invoices and estimates). `/tools/*` sends `X-Robots-Tag: noindex, nofollow`, and the tools page stays under `/admin`, which is not listed in `robots.txt` (so crawlers can read its noindex tag).
 - Chat is one shared room. Messages show sender name, role and time. "Code / bulk text" messages show in a scrollable code block with a Copy button. Images keep their original bytes (no resizing or compression), show as thumbnails, open full size, and have a Download button. New messages arrive through Supabase Realtime, with a 2.5-second poll as a fallback.
 - Storage bucket `jm-admin-chat` is private. Access is limited by Storage RLS to active accounts; signed URLs are short-lived.
 - The browser only has the Supabase project URL and the **public anon key** (`public/assets/js/admin-config.js`). Row Level Security and server-side RPC checks enforce every rule. Never put a `service_role` or secret key in this repo.

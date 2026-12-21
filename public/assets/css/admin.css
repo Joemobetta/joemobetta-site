@@ -671,6 +671,121 @@
   font-weight: 600;
 }
 
+/* ---------- Tools ---------- */
+
+.tools-panel { min-width: 0; }
+
+.tools-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+.tools-head h2 {
+  margin: 0 0 0.2rem;
+  font-size: clamp(1.4rem, 3vw, 1.85rem);
+}
+
+.tools-summary {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.tools-switch {
+  margin-bottom: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.tools-status {
+  margin: 0 0 0.65rem;
+  color: var(--muted);
+}
+
+.tools-mount {
+  min-width: 0;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* Match the embedded tools to the site palette and the admin panel. */
+.admin-tools .sp-app {
+  --green: var(--forest);
+  --green-2: var(--forest-2);
+  --green-soft: #e6efe3;
+  --ink: #16231d;
+  --muted: #56655c;
+  --line: #e2dccb;
+  --bg: transparent;
+  --card: #ffffff;
+  min-height: 0;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.admin-tools .jm-app {
+  --jm-green: var(--forest);
+  --jm-green-dark: var(--forest-2);
+  --jm-green-soft: #e6efe3;
+  --jm-ink: #16231d;
+  --jm-muted: #56655c;
+  --jm-line: #e2dccb;
+  --jm-bg: transparent;
+  --jm-card: #ffffff;
+  min-height: 0;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+/* The site header uses .brand too; keep the payroll header text white
+   and its logo at the tool's own 36px size. */
+.admin-tools .sp-app .brand,
+.admin-tools .sp-app .brand h1,
+.admin-tools .sp-app .brand p {
+  color: #ffffff;
+}
+.admin-tools .sp-app .brand img {
+  width: 36px;
+  height: 36px;
+}
+
+.admin-tools .sp-app h1,
+.admin-tools .sp-app h2,
+.admin-tools .sp-app h3,
+.admin-tools .sp-app h4,
+.admin-tools .jm-app h1,
+.admin-tools .jm-app h2,
+.admin-tools .jm-app h3,
+.admin-tools .jm-app h4 {
+  font-family: var(--font-body);
+  letter-spacing: normal;
+  color: inherit;
+}
+
+/* The admin tabs switch invoices and estimates, so hide the tool's own switcher
+   and its standalone footer. */
+.admin-tools .jm-toolbar,
+.admin-tools .jm-foot { display: none; }
+
+/* Print sheets are added to <body>, outside the admin panel. Keep the site's
+   serif headings out of them. */
+#printArea h1,
+#printArea h2,
+#printArea h3,
+#printArea h4,
+#jm-print-root h1,
+#jm-print-root h2,
+#jm-print-root h3,
+#jm-print-root h4 {
+  font-family: var(--font-body);
+}
+
 /* ---------- Image preview ---------- */
 
 .lightbox {
@@ -736,4 +851,9 @@
   .leads-head { align-items: stretch; }
   .leads-head .btn { width: 100%; }
   .lead { padding: 0.8rem; }
+  .tools-panel { padding: 1rem; }
+  .tools-head { align-items: stretch; }
+  .tools-head .btn { width: 100%; }
+  .tools-switch { display: flex; border-radius: 14px; }
+  .tools-switch .tab-btn { flex: 1 1 0; justify-content: center; padding: 0.5rem 0.6rem; }
 }

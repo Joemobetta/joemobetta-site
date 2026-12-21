@@ -32,3 +32,10 @@
   ! Cache-Control
   Cache-Control: private, no-store
   X-Robots-Tag: noindex, nofollow
+
+# Scripts and styles for the Tools tab inside /admin. There is no page here:
+# the tool UI can only be mounted after the admin sign-in succeeds. The site
+# CSP from /* still applies; these files add their own noindex header.
+/tools/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: public, max-age=31536000, immutable
