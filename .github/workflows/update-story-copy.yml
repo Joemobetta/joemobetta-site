@@ -1,0 +1,45 @@
+name: Update home Sticky Story copy
+on:
+  push:
+    paths:
+      - .github/workflows/update-story-copy.yml
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Replace Sticky Story copy
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          p = Path("public/index.html")
+          s = p.read_text(encoding="utf-8")
+          pairs = [
+              ("<h3>We walk it together.</h3>\n                <p>You tell us what bugs you. We check the grass, the beds, and the edges, then write a simple plan.</p>",
+               "<h3>A clean cut, every pass.</h3>\n                <p>I show up when I say I will. I mow, trim the edges, and blow off the walks, so your yard looks neat when I leave.</p>"),
+              ("<h3>We show up ready.</h3>\n                <p>Mowers, trimmers, and a clear plan for the beds and edges. You get a tidy yard without giving up your Saturday.</p>",
+               "<h3>Gutters cleared out.</h3>\n                <p>While I'm there, I can clear leaves and debris from your gutters and downspouts, so rain drains away from your home. I can also install gutter guards to help keep debris out.</p>"),
+              ("<h3>You come home to better.</h3>\n                <p>We clean every edge, blow off the walkway, and leave the curb looking like the best one on the block.</p>",
+               "<h3>The house looks sharp again.</h3>\n                <p>If the siding needs it, I wash away dirt, algae, and stains, so your home looks clean again. I can wash driveways, patios, and roofs too.</p>"),
+              ("<figcaption><span aria-hidden=\"true\">01 / 03</span> A clean cut, every pass</figcaption>",
+               "<figcaption><span aria-hidden=\"true\">01 / 03</span> Fresh mowing stripes</figcaption>"),
+          ]
+          for old, new in pairs:
+              if s.count(old) != 1:
+                  sys.exit("Match count " + str(s.count(old)) + " for " + old[:50])
+              s = s.replace(old, new)
+          p.write_text(s, encoding="utf-8")
+          PY
+      - name: Commit and remove workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/index.html
+          git rm .github/workflows/update-story-copy.yml
+          git commit -m "Update home Sticky Story copy to match photos"
+          git push origin HEAD:main
