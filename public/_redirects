@@ -14,4 +14,4 @@
 /feed/*                /                 301
 
 # Current pages that already exist as files (served directly, no redirect):
-# /  /services  /reviews  /request  /porchlight
+# /  /services  /reviews  /request  /porchlight  /projects

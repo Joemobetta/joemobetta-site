@@ -15,6 +15,7 @@ public/
   reviews.html      Reviews   (/reviews)
   request.html      Contact / Request (/request — old URL kept)
   porchlight.html   Porchlight notice (/porchlight — links to https://porchlight.fun)
+  projects.html     Projects (/projects — noindex, not in sitemap)
   404.html          Not found page
   admin.html        Private admin sign-in + chat + leads + tools (/admin — noindex, not in sitemap)
   _headers          Cloudflare Pages security + cache headers
@@ -50,6 +51,12 @@ python3 -m http.server 8080 --directory public
 ```
 
 Open http://localhost:8080. Cloudflare Pages features (`_redirects`, `_headers`, clean URLs like `/request`) work only on Cloudflare, not with the simple local server. Locally use `/request.html`, `/services.html`, and so on.
+
+## Projects page (/projects)
+
+A small public projects page for visitors, linked from the **Projects** link in the footer of every page. It lists **MoBetta Effects** (`https://mobetta-effects.pages.dev`) and **Porchlight** (`https://porchlight.fun`).
+
+The page is kept out of Google search so it does not compete with the lawn care and home services pages: `public/projects.html` has `<meta name="robots" content="noindex, nofollow">`, `_headers` sends `X-Robots-Tag: noindex, nofollow` for `/projects*`, and `/projects` is not in `sitemap.xml`. External links on the page also use `rel="noopener nofollow"`.
 
 ## Deploy on Cloudflare Pages
 
