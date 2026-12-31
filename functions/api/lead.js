@@ -42,6 +42,7 @@ const SERVICES = [
 ];
 
 const TIMINGS = ["As soon as possible", "This week", "Just getting a price"];
+const CONTACT_PREFS = ["Call", "Text"];
 
 const PHOTO_TYPES = {
   "image/jpeg": { mime: "image/jpeg", ext: "jpg" },
@@ -61,7 +62,9 @@ const SAFE_MESSAGES = new Set([
   "Enter your name.",
   "Enter a valid phone number.",
   "Enter a valid email address or leave it blank.",
+  "Enter your address or neighborhood.",
   "Address or neighborhood is too long.",
+  "Choose call or text.",
   "Details are too long (4000 characters max).",
   "Choose a valid timing.",
   "Choose services from the list.",
@@ -394,6 +397,7 @@ export async function onRequestPost(context) {
     const location = cleanText(form.get("location"), 200);
     const details = cleanText(form.get("details"), 4000);
     const timing = cleanText(form.get("timing"), 40);
+    const contactPref = cleanText(form.get("contact_pref"), 20) || "Call";
 
     if (!name || name.length > 120) return badRequest("Enter your name.", "name");
     const phoneDigits = phone.replace(/\D/g, "");
@@ -403,8 +407,10 @@ export async function onRequestPost(context) {
     if (email && (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
       return badRequest("Enter a valid email address or leave it blank.", "email");
     }
+    if (!location) return badRequest("Enter your address or neighborhood.", "location");
     if (location.length > 200) return badRequest("Address or neighborhood is too long.", "location");
     if (details.length > 4000) return badRequest("Details are too long (4000 characters max).", "details");
+    if (!CONTACT_PREFS.includes(contactPref)) return badRequest("Choose call or text.", "contact");
     if (timing && !TIMINGS.includes(timing)) return badRequest("Choose a valid timing.", "timing");
 
     const rawServices = form
@@ -433,7 +439,7 @@ export async function onRequestPost(context) {
       location: location || null,
       services,
       timing: timing || null,
-      details: details || null,
+      details: ("Preferred contact: " + contactPref + (details ? "\n\n" + details : "")).slice(0, 4000),
       source: "request",
       page_url: "https://joemobetta.com/request",
       ip_hash: ipHash,

@@ -1,0 +1,169 @@
+/* SEO and conversion audit additions. Keeps the existing forest, cream and gold look. */
+
+/* ---------- Mobile call bar ---------- */
+.mobile-call-bar { display: none; }
+
+@media (max-width: 640px) {
+  body { padding-bottom: calc(4.4rem + env(safe-area-inset-bottom, 0px)); }
+  .mobile-call-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    padding: 0.9rem 1rem calc(0.9rem + env(safe-area-inset-bottom, 0px));
+    background: var(--forest);
+    border-top: 3px solid var(--gold);
+    color: var(--cream);
+    font-weight: 700;
+    font-size: 1.04rem;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 -10px 24px -16px rgba(0, 0, 0, 0.65);
+  }
+  .mobile-call-bar:hover,
+  .mobile-call-bar:focus { color: var(--forest); background: var(--gold); }
+}
+
+/* ---------- Photo slots and placeholders ---------- */
+.placeholder-note {
+  margin: 1.4rem 0;
+  padding: 1rem 1.15rem;
+  border: 1px dashed var(--gold-dark);
+  border-left: 5px solid var(--gold);
+  border-radius: 12px;
+  background: #fff9e9;
+  color: var(--ink);
+  font-size: 0.96rem;
+}
+.placeholder-note strong { color: var(--forest); }
+
+.photo-slot {
+  margin: 0;
+  border: 1px dashed var(--gold-dark);
+  border-radius: 16px;
+  background: #fff9e9;
+  padding: 0.75rem;
+}
+.photo-slot-box {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.2rem;
+  border-radius: 10px;
+  background: repeating-linear-gradient(135deg, #f5edda 0 10px, #fbf6e8 10px 20px);
+  color: var(--forest);
+  text-align: center;
+}
+.photo-slot-box strong { font-family: var(--font-display); font-size: 1.25rem; }
+.photo-slot-box span { max-width: 34ch; color: var(--muted); font-size: 0.9rem; }
+.photo-slot figcaption { padding: 0.7rem 0.35rem 0.2rem; color: var(--muted); font-size: 0.82rem; }
+
+.about-joseph {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(220px, 0.95fr);
+  gap: 1rem 1.5rem;
+  align-items: center;
+  margin-top: 0.25rem;
+}
+.about-joseph > p { margin: 0; }
+.photo-slot--joseph .photo-slot-box { min-height: 190px; }
+
+/* ---------- Service pages ---------- */
+.service-hero .hero-actions { justify-content: flex-start; margin-bottom: 0; }
+.service-back { margin: 0 0 1.25rem; font-size: 0.95rem; }
+.service-back a { font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(231, 173, 60, 0.75); }
+.service-detail > h2:first-child { margin-bottom: 0.55rem; }
+.service-detail .answer { margin-top: 1.7rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.service-detail .answer h2 { font-size: clamp(1.3rem, 2.2vw, 1.6rem); margin-bottom: 0.5rem; }
+.service-detail .answer p { color: var(--muted); max-width: 70ch; }
+.service-detail .placeholder-note { margin-bottom: 0; }
+
+.comparison-grid.single-proof { grid-template-columns: 1fr; max-width: 640px; }
+.comparison-grid.single-proof:has(> article:nth-child(2)) { grid-template-columns: repeat(2, 1fr); max-width: none; }
+.comparison-grid.single-proof:has(> article:nth-child(2)) > article:nth-child(3) { grid-column: 1 / -1; max-width: 640px; }
+
+.work-card h3 + .work-caption { margin-top: -0.65rem; }
+.work-caption {
+  margin: 0;
+  padding: 0 1.1rem 1rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+.page-home .home-work .work-caption { color: var(--muted); }
+
+.photo-placeholder .photo-slot {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: var(--sand);
+  min-height: 100%;
+  aspect-ratio: 1 / 1;
+}
+.photo-placeholder .photo-slot > .photo-slot-box {
+  min-height: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+/* ---------- Services overview cards ---------- */
+.service-card { display: flex; flex-direction: column; }
+.service-card .service-group {
+  margin: 0 0 0.45rem;
+  color: var(--moss);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.service-card h3 { margin-bottom: 0.55rem; font-size: 1.22rem; }
+.service-card h3 a { color: var(--forest); text-decoration: none; }
+.service-card h3 a:hover { color: var(--gold-dark); text-decoration: underline; }
+.service-card p { color: var(--muted); }
+.service-card .service-card-link { margin-top: auto; margin-bottom: 0; padding-top: 0.35rem; }
+.service-card .service-card-link a {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--forest);
+  text-decoration: none;
+  border-bottom: 2px solid rgba(231, 173, 60, 0.75);
+  padding-bottom: 2px;
+}
+.service-card .service-card-link a:hover { color: var(--gold-dark); border-bottom-color: var(--gold-dark); }
+
+/* ---------- Reviews ---------- */
+.rating-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
+/* ---------- Draft area pages ---------- */
+.draft-banner {
+  margin: 0 0 1.5rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--gold-dark);
+  border-left: 5px solid var(--gold);
+  border-radius: 12px;
+  background: #fff9e9;
+  color: var(--ink);
+  font-size: 0.94rem;
+}
+
+/* ---------- Form additions ---------- */
+.form-consent { color: var(--ink); }
+.contact-field .timing-options { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+@media (max-width: 640px) {
+  .about-joseph { grid-template-columns: 1fr; }
+  .service-hero .hero-actions { justify-content: center; }
+  .comparison-grid.single-proof { max-width: none; }
+  .comparison-grid.single-proof:has(> article:nth-child(2)) { grid-template-columns: 1fr; }
+  .comparison-grid.single-proof:has(> article:nth-child(2)) > article:nth-child(3) { grid-column: auto; max-width: none; }
+  .service-card .service-card-link { margin-top: 0.2rem; }
+}

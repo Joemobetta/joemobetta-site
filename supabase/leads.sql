@@ -210,6 +210,10 @@ begin
     raise exception 'Enter a valid email address or leave it blank.';
   end if;
 
+  if char_length(v_location) < 1 then
+    raise exception 'Enter your address or neighborhood.';
+  end if;
+
   if char_length(v_location) > 200 then
     raise exception 'Address or neighborhood is too long.';
   end if;

@@ -133,3 +133,46 @@ Cloudflare Pages deploys automatically from `main`. No Cloudflare environment va
 ## Contact form
 
 The form on `/request` sends in the page to `/api/lead` (Cloudflare Pages Function). It asks for name, phone, optional email, address or neighborhood, details, one or more services (lawn care, leaf removal, overgrowth removal, gutter cleaning, gutter guard installation, pressure washing, house washing, roof washing, window cleaning, hedge and shrub trimming, moving, junking, or not sure yet), timing, and an optional photo. Every valid request is saved in Supabase first, then Joseph is emailed. The visitor sees a clear success message and the call or text option (`816-955-1803`) stays visible. `assets/js/main.js` is the old mailto script and is no longer loaded by `/request`.
+
+## SEO and conversion audit batch (local branch, not pushed or deployed)
+
+### New pages
+- Nine service pages live under `public/services/`: `lawn-mowing`, `leaf-removal`, `gutter-cleaning`, `gutter-guards`, `window-cleaning`, `pressure-washing`, `overgrowth-removal`, `junk-removal`, and `moving`. `/services` is the overview.
+- Three draft area pages are under `public/areas/`: `gladstone`, `north-kansas-city`, and `liberty`. They are `noindex, nofollow`, are not linked from public pages, and are not in the sitemap. Publish an area page only after Joseph confirms real jobs and photos there.
+- No blog, booking tool, chat widget, stock hero, or painting service page was added.
+
+### Phone
+- The public site and schema use **816-955-1803** as the only number.
+- The number `(660) 620-4877` was reported in an Instagram post. A public web check on 2026-12-31 also found it on: the old Webador site `joegettamobetta.com` (phone link `tel:+1660-620-4877`), a DLM Property Management directory listing, a LocalProBook gutter listing, and the Yelp listing for "Joseph Goree's 0neshop". None of these are in this repository and none were edited. Joseph must update each profile he controls.
+
+### Review count and dates
+- The visible copy and schema show **36** Google reviews. Review dates come from the existing review schema.
+- When the Google count changes, update all visible counts, the homepage `reviewCount`, the reviews page `reviewCount`, and the README together.
+- The reviews page has a direct Google write-review link built from the existing Google Business Profile place ID.
+- Donna Weese's review mentions painting. Joseph must confirm whether painting is offered, or permit removing the word from the quote. No painting page was added.
+
+### Insurance wording
+- Joseph confirmed: "Insured for lawn care and overgrowth removal."
+- The sentence "JoeGetta MoBetta is insured for lawn care and overgrowth removal, including commercial lawn care." appears only on `public/services/lawn-mowing.html` and `public/services/overgrowth-removal.html`.
+- No other service page makes an insurance or licence claim. The old insurance/licence placeholder was removed from the pressure-washing page.
+
+### Placeholders Joseph must fill before launch
+- Starting lawn-mowing price range, in his own words: `public/services/lawn-mowing.html`.
+- Approved soft-wash wording: `public/services/pressure-washing.html`.
+- What junk will not be taken: `public/services/junk-removal.html`.
+- What moving jobs will not be taken: `public/services/moving.html`.
+- A real photo of Joseph: homepage `.photo-slot--joseph` block.
+- Neighborhood captions for existing job photos.
+- Real jobs, photos, and one local sentence for each area page.
+- Matched same-angle photos where a placeholder appears.
+
+### Form and lead handling
+- Address or neighborhood is now required in the page, `request-form-v2.js`, and `/api/lead`.
+- Preferred contact (Call or Text) is saved at the top of the lead's details, so it appears in the Leads tab and the email alert. No database change is needed for that field.
+- `supabase/leads.sql` also contains the required-location check, but that SQL was **not applied**.
+- The phone-only sticky call bar appears on public pages. Admin and tools pages are unchanged.
+
+### Local checks
+- No push or deploy.
+- The site still uses plain HTML and CSS, system fonts, and the existing forest/cream/gold colours.
+- A new share image, `public/assets/img/og-cover-job.jpg`, is 1200 × 630 and uses a real job photo.

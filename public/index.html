@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="/assets/css/styles.css?v=8">
   <link rel="stylesheet" href="/assets/css/sticky-story.css?v=2">
   <link rel="stylesheet" href="/assets/css/orbit-badges.css?v=1">
-  <script src="/assets/js/work-gallery.js?v=2"></script>
+  <script src="/assets/js/work-gallery-v3.js?v=3"></script>
   <script src="/assets/js/sticky-story.js?v=1" defer></script>
   <script src="/assets/js/orbit-badges.js?v=1" defer></script>
 
@@ -22,17 +22,18 @@
   <meta property="og:title" content="JoeGetta MoBetta | Gladstone, MO Lawn Care &amp; Home Services">
   <meta property="og:description" content="Lawn care, gutters, pressure washing, and hauling in Gladstone, MO, the Northland, and North Kansas City. 5.0 Google rating, 36 reviews. Free estimates.">
   <meta property="og:url" content="https://joemobetta.com/">
-  <meta property="og:image" content="https://joemobetta.com/assets/img/og-cover.png">
-  <meta property="og:image:type" content="image/png">
+  <meta property="og:image" content="https://joemobetta.com/assets/img/og-cover-job.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="JoeGetta MoBetta LLC — lawn care and home services in Gladstone, MO and the Northland">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="JoeGetta MoBetta | Gladstone, MO Lawn Care &amp; Home Services">
   <meta name="twitter:description" content="Lawn care, gutters, pressure washing, and hauling in Gladstone, MO, the Northland, and North Kansas City. 5.0 Google rating, 36 reviews. Free estimates.">
-  <meta name="twitter:image" content="https://joemobetta.com/assets/img/og-cover.png">
+  <meta name="twitter:image" content="https://joemobetta.com/assets/img/og-cover-job.jpg">
   <meta name="twitter:image:alt" content="JoeGetta MoBetta LLC — lawn care and home services in Gladstone, MO and the Northland">
 
+  <!-- Keep reviewCount and visible review counts in sync with the Google profile. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -55,7 +56,7 @@
         "url": "https://joemobetta.com/",
         "telephone": "+1-816-955-1803",
         "email": "joseph@joemobetta.com",
-        "image": "https://joemobetta.com/assets/img/og-cover.png",
+        "image": "https://joemobetta.com/assets/img/og-cover-job.jpg",
         "logo": "https://joemobetta.com/assets/img/mark.svg",
         "founder": { "@type": "Person", "name": "Joseph Goree" },
         "priceRange": "$$",
@@ -134,17 +135,17 @@
           "@type": "OfferCatalog",
           "name": "Lawn care and home services",
           "itemListElement": [
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Lawn care and mowing", "url": "https://joemobetta.com/services#lawn-care" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Leaf removal and yard cleanup", "url": "https://joemobetta.com/services#leaf-removal" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gutter cleaning", "url": "https://joemobetta.com/services#gutter-cleaning" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gutter guard installation", "url": "https://joemobetta.com/services#gutter-guard-install" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Window cleaning", "url": "https://joemobetta.com/services#window-cleaning" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pressure washing", "url": "https://joemobetta.com/services#pressure-washing" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "House washing", "url": "https://joemobetta.com/services#house-washing" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Roof washing", "url": "https://joemobetta.com/services#roof-washing" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Overgrowth removal and shrub trimming", "url": "https://joemobetta.com/services#overgrowth-removal" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Junk and debris removal", "url": "https://joemobetta.com/services#junk-removal" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Moving and junking", "url": "https://joemobetta.com/services#moving-junking" } }
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Lawn care and mowing", "url": "https://joemobetta.com/services/lawn-mowing" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Leaf removal and yard cleanup", "url": "https://joemobetta.com/services/leaf-removal" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gutter cleaning", "url": "https://joemobetta.com/services/gutter-cleaning" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gutter guard installation", "url": "https://joemobetta.com/services/gutter-guards" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Window cleaning", "url": "https://joemobetta.com/services/window-cleaning" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pressure washing", "url": "https://joemobetta.com/services/pressure-washing" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "House washing", "url": "https://joemobetta.com/services/pressure-washing" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Roof washing", "url": "https://joemobetta.com/services/pressure-washing" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Overgrowth removal and shrub trimming", "url": "https://joemobetta.com/services/overgrowth-removal" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Junk and debris removal", "url": "https://joemobetta.com/services/junk-removal" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Moving and junking", "url": "https://joemobetta.com/services/moving" } }
           ]
         }
       },
@@ -157,7 +158,7 @@
         "isPartOf": { "@id": "https://joemobetta.com/#website" },
         "about": { "@id": "https://joemobetta.com/#business" },
         "inLanguage": "en-US",
-        "primaryImageOfPage": { "@type": "ImageObject", "url": "https://joemobetta.com/assets/img/og-cover.png" }
+        "primaryImageOfPage": { "@type": "ImageObject", "url": "https://joemobetta.com/assets/img/og-cover-job.jpg" }
       },
       {
         "@type": "FAQPage",
@@ -248,6 +249,7 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="/assets/css/audit.css?v=1">
 </head>
 <body class="page-home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -264,7 +266,6 @@
       <nav class="site-nav" aria-label="Main">
         <a href="/services">Services</a>
         <a href="/reviews">Reviews</a>
-        <a href="/porchlight">Porchlight</a>
         <a class="btn btn-sm" href="/request">Request service</a>
       </nav>
     </div>
@@ -420,7 +421,7 @@
             </span>
             <h3>Lawn care, mowing &amp; leaf removal in Gladstone, MO</h3>
             <p>Clean, reliable mowing, string trimming, edging, blow-off, and leaf removal for a sharp yard in Gladstone, MO and the Northland.</p>
-            <p><a href="/services#lawn-care">Lawn care, mowing &amp; leaf removal details</a></p>
+            <p><a href="/services/lawn-mowing">Lawn care, mowing &amp; leaf removal details</a></p>
           </article>
           <article class="card">
             <span class="icon" aria-hidden="true">
@@ -428,7 +429,7 @@
             </span>
             <h3>Gutter cleaning &amp; window cleaning</h3>
             <p>Full debris clearing for gutters and downspouts so rainwater drains away from your home properly, plus window cleaning.</p>
-            <p><a href="/services#gutter-cleaning">Gutter cleaning &amp; window cleaning details</a></p>
+            <p><a href="/services/gutter-cleaning">Gutter cleaning &amp; window cleaning details</a></p>
           </article>
           <article class="card">
             <span class="icon" aria-hidden="true">
@@ -436,7 +437,7 @@
             </span>
             <h3>Pressure washing, house washing &amp; roof washing</h3>
             <p>Wash away dirt, moss, and stains from driveways, patios, sidewalks, siding, decks, fences, and rooflines.</p>
-            <p><a href="/services#pressure-washing">Pressure washing, house washing &amp; roof washing details</a></p>
+            <p><a href="/services/pressure-washing">Pressure washing, house washing &amp; roof washing details</a></p>
           </article>
           <article class="card">
             <span class="icon" aria-hidden="true">
@@ -444,7 +445,7 @@
             </span>
             <h3>Gutter guard install</h3>
             <p>Gutter guard installation to help keep debris out and water moving away from your home.</p>
-            <p><a href="/services#gutter-guard-install">Gutter guard installation details</a></p>
+            <p><a href="/services/gutter-guards">Gutter guard installation details</a></p>
           </article>
           <article class="card">
             <span class="icon" aria-hidden="true">
@@ -452,7 +453,7 @@
             </span>
             <h3>Overgrowth removal &amp; landscaping cleanup in the Northland</h3>
             <p>Overgrown lawn cleanup, brush clearing, shrub trimming, hedge shaping, and fence-line clearing with haul-away.</p>
-            <p><a href="/services#overgrowth-removal">Overgrowth removal details</a></p>
+            <p><a href="/services/overgrowth-removal">Overgrowth removal details</a></p>
           </article>
           <article class="card">
             <span class="icon" aria-hidden="true">
@@ -460,7 +461,7 @@
             </span>
             <h3>Junk &amp; debris removal, moving &amp; junking</h3>
             <p>Haul off junk, debris, and yard waste. Get help with local moving, loading, unloading, and cleanouts.</p>
-            <p><a href="/services#junk-removal">Junk removal, moving &amp; hauling details</a></p>
+            <p><a href="/services/junk-removal">Junk removal details</a> · <a href="/services/moving">Moving details</a></p>
           </article>
         </div>
         <p class="section-foot">
@@ -479,7 +480,13 @@
           <div class="about-copy">
             <p>JoeGetta MoBetta LLC is Joseph Goree. He is based in Gladstone, MO and takes care of lawns and homes for customers across the Northland, North Kansas City, and Greater Kansas City.</p>
             <p>To Joseph, a good business is built on strong relationships. He cares about his customers, learns what they want for their property, and works to earn their trust. That means he answers the phone himself, shows up when he says he will, and leaves the place looking sharp.</p>
-            <p>You talk to Joseph. Joseph does the work. If you have a question or want a free estimate, call or text <a href="tel:+18169551803">816-955-1803</a>.</p>
+            <div class="about-joseph">
+              <p>You talk to Joseph. Joseph does the work. If you have a question or want a free estimate, call or text <a href="tel:+18169551803">816-955-1803</a>.</p>
+              <figure class="photo-slot photo-slot--joseph">
+                <div class="photo-slot-box" role="img" aria-label="Placeholder for a photo of Joseph Goree"><strong>Photo of Joseph needed</strong><span>Portrait, chest up, clean work shirt, on a job site, natural light, no sunglasses. At least 1200 px on the long side.</span></div>
+                <figcaption>Placeholder — replace with a real photo of Joseph. Do not use a stock photo.</figcaption>
+              </figure>
+            </div>
           </div>
           <div class="panel about-info">
             <h3>Serving Gladstone, MO &amp; the Northland</h3>
@@ -533,134 +540,57 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Recent work</p>
-          <h2 id="work-heading">Recent work in Gladstone and the Northland</h2>
-          <p class="lead">Real photos from recent jobs in Gladstone and the Northland. Drag a slider to see before and after.</p>
+          <h2 id="work-heading">Recent work across the Northland</h2>
+          <p class="lead">Real job photos only. Drag a slider to compare same-angle pairs. Neighborhood captions stay marked “to confirm” until Joseph supplies them.</p>
         </div>
         <div class="comparison-grid">
           <article class="work-card">
             <div class="comparison-slider" role="slider" tabindex="0" aria-label="Overgrowth removal before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-              <div class="comparison-layer before">
-                <img src="/assets/img/work/work-overgrowth-after.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Overgrown bed with tall weeds beside a house before overgrowth removal">
-                <span class="comparison-label comparison-label--before comparison-label--stack" aria-hidden="true">Before</span>
-              </div>
-              <div class="comparison-layer after">
-                <img src="/assets/img/work/work-overgrowth-before.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Cleared bed with fresh mulch and a retaining wall after overgrowth removal">
-                <span class="comparison-label comparison-label--after comparison-label--stack" aria-hidden="true">After</span>
-              </div>
-              <span class="comparison-label comparison-label--before comparison-label--overlay" aria-hidden="true">Before</span>
-              <span class="comparison-label comparison-label--after comparison-label--overlay" aria-hidden="true">After</span>
-              <div class="comparison-handle" aria-hidden="true">
-                <span class="comparison-grabber">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6"/><path d="M15 6l5 6-5 6"/></svg>
-                </span>
-              </div>
+              <div class="comparison-layer before"><img src="/assets/img/work/work-overgrowth-after.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Overgrown bed with tall weeds beside a house before overgrowth removal"><span class="comparison-label comparison-label--before comparison-label--stack" aria-hidden="true">Before</span></div>
+              <div class="comparison-layer after"><img src="/assets/img/work/work-overgrowth-before.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Cleared bed with fresh mulch and a retaining wall after overgrowth removal"><span class="comparison-label comparison-label--after comparison-label--stack" aria-hidden="true">After</span></div>
+              <span class="comparison-label comparison-label--before comparison-label--overlay" aria-hidden="true">Before</span><span class="comparison-label comparison-label--after comparison-label--overlay" aria-hidden="true">After</span>
+              <div class="comparison-handle" aria-hidden="true"><span class="comparison-grabber"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6"/><path d="M15 6l5 6-5 6"/></svg></span></div>
             </div>
             <h3>Overgrowth removal</h3>
-          </article>
-          <article class="work-card">
-            <div class="comparison-slider" role="slider" tabindex="0" aria-label="House washing before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-              <div class="comparison-layer before">
-                <img src="/assets/img/work/work-house-washing-before.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Mobile home siding with green algae streaks before house washing">
-                <span class="comparison-label comparison-label--before comparison-label--stack" aria-hidden="true">Before</span>
-              </div>
-              <div class="comparison-layer after">
-                <img src="/assets/img/work/work-house-washing-after.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Clean cream vinyl siding on a mobile home after house washing">
-                <span class="comparison-label comparison-label--after comparison-label--stack" aria-hidden="true">After</span>
-              </div>
-              <span class="comparison-label comparison-label--before comparison-label--overlay" aria-hidden="true">Before</span>
-              <span class="comparison-label comparison-label--after comparison-label--overlay" aria-hidden="true">After</span>
-              <div class="comparison-handle" aria-hidden="true">
-                <span class="comparison-grabber">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6"/><path d="M15 6l5 6-5 6"/></svg>
-                </span>
-              </div>
-            </div>
-            <h3>House washing</h3>
+            <p class="work-caption">Neighborhood to confirm. Same bed, before and after.</p>
           </article>
           <article class="work-card">
             <div class="comparison-slider" role="slider" tabindex="0" aria-label="Hedge and shrub trimming entrance before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-              <div class="comparison-layer before">
-                <img src="/assets/img/work/work-shrub-trimming-entrance-before.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Overgrown shrubs beside front steps before hedge and shrub trimming">
-                <span class="comparison-label comparison-label--before comparison-label--stack" aria-hidden="true">Before</span>
-              </div>
-              <div class="comparison-layer after">
-                <img src="/assets/img/work/work-shrub-trimming-entrance-after.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Trimmed rounded shrubs beside front steps after hedge and shrub trimming">
-                <span class="comparison-label comparison-label--after comparison-label--stack" aria-hidden="true">After</span>
-              </div>
-              <span class="comparison-label comparison-label--before comparison-label--overlay" aria-hidden="true">Before</span>
-              <span class="comparison-label comparison-label--after comparison-label--overlay" aria-hidden="true">After</span>
-              <div class="comparison-handle" aria-hidden="true">
-                <span class="comparison-grabber">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6"/><path d="M15 6l5 6-5 6"/></svg>
-                </span>
-              </div>
+              <div class="comparison-layer before"><img src="/assets/img/work/work-shrub-trimming-entrance-before.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Overgrown shrubs beside front steps before hedge and shrub trimming"><span class="comparison-label comparison-label--before comparison-label--stack" aria-hidden="true">Before</span></div>
+              <div class="comparison-layer after"><img src="/assets/img/work/work-shrub-trimming-entrance-after.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Trimmed rounded shrubs beside front steps after hedge and shrub trimming"><span class="comparison-label comparison-label--after comparison-label--stack" aria-hidden="true">After</span></div>
+              <span class="comparison-label comparison-label--before comparison-label--overlay" aria-hidden="true">Before</span><span class="comparison-label comparison-label--after comparison-label--overlay" aria-hidden="true">After</span>
+              <div class="comparison-handle" aria-hidden="true"><span class="comparison-grabber"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6"/><path d="M15 6l5 6-5 6"/></svg></span></div>
             </div>
             <h3>Hedge and shrub trimming (entrance)</h3>
+            <p class="work-caption">Neighborhood to confirm. Same steps, before and after.</p>
           </article>
           <article class="work-card">
             <div class="comparison-slider" role="slider" tabindex="0" aria-label="Hedge and shrub trimming walkway before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-              <div class="comparison-layer before">
-                <img src="/assets/img/work/work-shrub-trimming-walkway-before.webp" width="750" height="1000" loading="lazy" decoding="async" alt="Overgrown tall shrubs along a front walkway before hedge and shrub trimming">
-                <span class="comparison-label comparison-label--before comparison-label--stack" aria-hidden="true">Before</span>
-              </div>
-              <div class="comparison-layer after">
-                <img src="/assets/img/work/work-shrub-trimming-walkway-after.webp" width="750" height="1000" loading="lazy" decoding="async" alt="Trimmed rounded shrubs along a front walkway after hedge and shrub trimming">
-                <span class="comparison-label comparison-label--after comparison-label--stack" aria-hidden="true">After</span>
-              </div>
-              <span class="comparison-label comparison-label--before comparison-label--overlay" aria-hidden="true">Before</span>
-              <span class="comparison-label comparison-label--after comparison-label--overlay" aria-hidden="true">After</span>
-              <div class="comparison-handle" aria-hidden="true">
-                <span class="comparison-grabber">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6"/><path d="M15 6l5 6-5 6"/></svg>
-                </span>
-              </div>
+              <div class="comparison-layer before"><img src="/assets/img/work/work-shrub-trimming-walkway-before.webp" width="750" height="1000" loading="lazy" decoding="async" alt="Overgrown tall shrubs along a front walkway before hedge and shrub trimming"><span class="comparison-label comparison-label--before comparison-label--stack" aria-hidden="true">Before</span></div>
+              <div class="comparison-layer after"><img src="/assets/img/work/work-shrub-trimming-walkway-after.webp" width="750" height="1000" loading="lazy" decoding="async" alt="Trimmed rounded shrubs along a front walkway after hedge and shrub trimming"><span class="comparison-label comparison-label--after comparison-label--stack" aria-hidden="true">After</span></div>
+              <span class="comparison-label comparison-label--before comparison-label--overlay" aria-hidden="true">Before</span><span class="comparison-label comparison-label--after comparison-label--overlay" aria-hidden="true">After</span>
+              <div class="comparison-handle" aria-hidden="true"><span class="comparison-grabber"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6"/><path d="M15 6l5 6-5 6"/></svg></span></div>
             </div>
             <h3>Hedge and shrub trimming (walkway)</h3>
+            <p class="work-caption">Neighborhood to confirm. Same walkway, before and after.</p>
+          </article>
+          <article class="work-card">
+            <div class="comparison-slider" role="slider" tabindex="0" aria-label="Gutter cleaning photos. Two different gutter jobs, not a before and after pair." aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-before-label="Leaves in gutter" data-after-label="Clean gutter">
+              <div class="comparison-layer before"><img src="/assets/img/work/work-gutter-cleaning-leaves.webp" width="750" height="1000" loading="lazy" decoding="async" alt="Roof gutter full of leaves before gutter cleaning"><span class="comparison-label comparison-label--before comparison-label--stack" aria-hidden="true">Leaves in gutter</span></div>
+              <div class="comparison-layer after"><img src="/assets/img/work/work-gutter-cleaning-clean.webp" width="750" height="1000" loading="lazy" decoding="async" alt="Clean white gutter above a porch after gutter cleaning"><span class="comparison-label comparison-label--after comparison-label--stack" aria-hidden="true">Clean gutter</span></div>
+              <span class="comparison-label comparison-label--before comparison-label--overlay" aria-hidden="true">Leaves in gutter</span><span class="comparison-label comparison-label--after comparison-label--overlay" aria-hidden="true">Clean gutter</span>
+              <div class="comparison-handle" aria-hidden="true"><span class="comparison-grabber"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6"/><path d="M15 6l5 6-5 6"/></svg></span></div>
+            </div>
+            <h3>Gutter cleaning photos</h3>
+            <p class="work-caption">Two different gutter jobs. Neighborhoods to confirm. A matched same-angle pair is still needed.</p>
           </article>
         </div>
         <div class="work-grid">
-          <article class="work-card">
-            <div class="work-photo">
-              <img src="/assets/img/work/work-lawn-care-stripes.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Freshly mowed lawn with clean mowing stripes in front of a two-story house">
-            </div>
-            <h3>Lawn care</h3>
-          </article>
-          <article class="work-card">
-            <div class="work-photo">
-              <img src="/assets/img/work/work-landscaping-patio.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Back patio with blue chairs, a fire pit and a trimmed landscaped bed">
-            </div>
-            <h3>Landscaping</h3>
-          </article>
-          <article class="work-card">
-            <div class="work-photo">
-              <img src="/assets/img/work/work-shrub-trimming-brick-home.webp" width="750" height="1000" loading="lazy" decoding="async" alt="Trimmed round shrubs in a gravel bed in front of a brick home">
-            </div>
-            <h3>Hedge and shrub trimming</h3>
-          </article>
-          <article class="work-card">
-            <div class="work-photo">
-              <img src="/assets/img/work/work-house-washing-clean-side.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Clean cream siding on the long side of a mobile home after house washing">
-            </div>
-            <h3>House washing</h3>
-          </article>
-          <article class="work-card">
-            <div class="work-photo">
-              <img src="/assets/img/work/work-house-washing-clean-corner.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Clean cream end wall of a mobile home after house washing">
-            </div>
-            <h3>House washing</h3>
-          </article>
-          <article class="work-card">
-            <div class="work-photo">
-              <img src="/assets/img/work/work-gutter-cleaning-leaves.webp" width="750" height="1000" loading="lazy" decoding="async" alt="Roof gutter full of leaves under a tree before gutter cleaning">
-            </div>
-            <h3>Gutter cleaning</h3>
-          </article>
-          <article class="work-card">
-            <div class="work-photo">
-              <img src="/assets/img/work/work-gutter-cleaning-clean.webp" width="750" height="1000" loading="lazy" decoding="async" alt="Clean white gutter above a porch after gutter cleaning">
-            </div>
-            <h3>Gutter cleaning</h3>
-          </article>
+          <article class="work-card"><div class="work-photo"><img src="/assets/img/work/work-landscaping-patio.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Back patio with blue chairs, a fire pit and a trimmed landscaped bed"></div><h3>Landscaping cleanup</h3><p class="work-caption">Neighborhood to confirm.</p></article>
+          <article class="work-card"><div class="work-photo"><img src="/assets/img/work/work-shrub-trimming-brick-home.webp" width="750" height="1000" loading="lazy" decoding="async" alt="Trimmed round shrubs in a gravel bed in front of a brick home"></div><h3>Hedge and shrub trimming</h3><p class="work-caption">Neighborhood to confirm.</p></article>
+          <article class="work-card"><div class="work-photo"><img src="/assets/img/work/work-house-washing-clean-side.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Clean cream siding on the long side of a mobile home after house washing"></div><h3>House washing — after</h3><p class="work-caption">Neighborhood to confirm. Single after photo; matched pair still needed.</p></article>
+          <article class="work-card"><div class="work-photo"><img src="/assets/img/work/work-house-washing-clean-corner.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Clean cream end wall of a mobile home after house washing"></div><h3>House washing — after</h3><p class="work-caption">Neighborhood to confirm. Single after photo; matched pair still needed.</p></article>
+          <article class="work-card"><div class="work-photo"><img src="/assets/img/work/work-lawn-care-stripes.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Fresh mowing stripes in a dormant lawn"></div><h3>Mowing stripes</h3><p class="work-caption">Neighborhood to confirm. Dormant lawn; a stronger paired photo is still needed.</p></article>
         </div>
       </div>
     </section>
@@ -668,6 +598,7 @@
     <section class="section home-reviews" aria-labelledby="reviews-heading">
       <div class="wrap">
         <div class="section-head center">
+          <!-- Content flag for Joseph: Donna Weese mentions painting. Confirm whether painting is offered, or get her permission to remove the word from the quote. Do not add a painting service page until confirmed. -->
           <p class="eyebrow">Google reviews</p>
           <h2 id="reviews-heading">5.0 Google rating, 36 five-star reviews</h2>
         </div>
@@ -675,17 +606,17 @@
           <figure class="quote">
             <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
             <blockquote>“I've had many lawn care services and NONE OF THEM even come close to comparing to joegetta Mobetta!! Professional, caring, friendly, thorough, and dedication is what you can count on when you call on him!!”</blockquote>
-            <figcaption>— Sheena, Google review</figcaption>
+            <figcaption>— Sheena, Google review · <time datetime="2026-04-17">April 17, 2026</time></figcaption>
           </figure>
           <figure class="quote">
             <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
             <blockquote>“I have used Joe for several different projects around my house, power washing, gutter cleaning and painting and have been 100% happy with everything he’s done. I would highly recommend.”</blockquote>
-            <figcaption>— Donna Weese, Google review</figcaption>
+            <figcaption>— Donna Weese, Google review · <time datetime="2026-08-21">August 21, 2026</time></figcaption>
           </figure>
           <figure class="quote">
             <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
             <blockquote>“Joe with Joegetta Mobetta is a great all around clean up man. He has hauled junk out of my basement, bags of leaves/branches, and cleaned my back yard. He is courteous, dependable, reasonable, and professional.”</blockquote>
-            <figcaption>— Pattie Nash, Google review</figcaption>
+            <figcaption>— Pattie Nash, Google review · <time datetime="2026-06-15">June 15, 2026</time></figcaption>
           </figure>
         </div>
         <p class="section-foot">
@@ -791,5 +722,6 @@
       <p>5.0 ★ Google rating · 36 five-star reviews</p>
     </div>
   </footer>
+  <a class="mobile-call-bar" href="tel:+18169551803">Call or text 816-955-1803</a>
 </body>
 </html>
