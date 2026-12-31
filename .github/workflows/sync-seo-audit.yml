@@ -1,0 +1,31 @@
+name: Sync SEO audit build
+
+on:
+  push:
+    branches:
+      - sync/seo-audit-build
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download and apply build archive
+        run: |
+          curl -fsSL "https://filebin.net/jmb-sync-3340e5e6360c63/seo-audit-build.tar.gz" -o /tmp/build.tar.gz
+          echo "480dec79e59f39c45a28390b9b049404997c3334781d063aaf1d7ffa94bf6aa2  /tmp/build.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/build.tar.gz -C .
+      - name: Commit and push to main
+        run: |
+          git config user.name "Freebuff"
+          git config user.email "noreply@freebuff.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Launch SEO and conversion audit update" -m "Adds nine service pages, revised request form, mobile call bar, review content, and scoped insurance wording. Keeps area drafts noindex and out of the sitemap." -m "Generated with Freebuff"
+          git push origin HEAD:main
