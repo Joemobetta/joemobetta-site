@@ -38,6 +38,7 @@ const SERVICES = [
   "Hedge and shrub trimming",
   "Moving",
   "Junking",
+  "Painting",
   "Not sure yet"
 ];
 

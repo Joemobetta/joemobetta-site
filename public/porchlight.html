@@ -26,6 +26,7 @@
   <meta name="twitter:description" content="Porchlight KC has moved to its own home at porchlight.fun.">
   <meta name="twitter:image" content="https://joemobetta.com/assets/img/og-cover-job.jpg">
   <link rel="stylesheet" href="/assets/css/audit.css?v=1">
+  <link rel="stylesheet" href="/assets/css/nav-menu.css?v=1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -39,9 +40,30 @@
           <span>LLC · Greater Kansas City</span>
         </span>
       </a>
-      <nav class="site-nav" aria-label="Main">
-        <a href="/services">Services</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-menu" aria-label="Main">
+        <a href="/">Home</a>
+        <details class="nav-services">
+          <summary>Services</summary>
+          <ul class="nav-services-list">
+            <li><a href="/services/lawn-mowing">Lawn mowing</a></li>
+            <li><a href="/services/leaf-removal">Leaf removal</a></li>
+            <li><a href="/services/gutter-cleaning">Gutter cleaning</a></li>
+            <li><a href="/services/gutter-guards">Gutter guards</a></li>
+            <li><a href="/services/window-cleaning">Window cleaning</a></li>
+            <li><a href="/services/pressure-washing">Pressure washing</a></li>
+            <li><a href="/services/overgrowth-removal">Overgrowth removal</a></li>
+            <li><a href="/services/junk-removal">Junk removal</a></li>
+            <li><a href="/services/moving">Moving</a></li>
+            <li><a class="nav-all" href="/services">All services</a></li>
+          </ul>
+        </details>
         <a href="/reviews">Reviews</a>
+        <a href="/porchlight" aria-current="page">Porchlight</a>
+        <a href="/projects">Projects</a>
         <a class="btn btn-sm" href="/request">Request service</a>
       </nav>
     </div>
@@ -92,5 +114,6 @@
     </div>
   </footer>
   <a class="mobile-call-bar" href="tel:+18169551803">Call or text 816-955-1803</a>
+  <script src="/assets/js/nav-menu.js?v=1" defer></script>
 </body>
 </html>

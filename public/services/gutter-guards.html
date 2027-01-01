@@ -139,6 +139,7 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="/assets/css/nav-menu.css?v=1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -152,9 +153,30 @@
           <span>LLC · Greater Kansas City</span>
         </span>
       </a>
-      <nav class="site-nav" aria-label="Main">
-        <a href="/services" aria-current="page">Services</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-menu" aria-label="Main">
+        <a href="/">Home</a>
+        <details class="nav-services is-current">
+          <summary>Services</summary>
+          <ul class="nav-services-list">
+            <li><a href="/services/lawn-mowing">Lawn mowing</a></li>
+            <li><a href="/services/leaf-removal">Leaf removal</a></li>
+            <li><a href="/services/gutter-cleaning">Gutter cleaning</a></li>
+            <li><a href="/services/gutter-guards" aria-current="page">Gutter guards</a></li>
+            <li><a href="/services/window-cleaning">Window cleaning</a></li>
+            <li><a href="/services/pressure-washing">Pressure washing</a></li>
+            <li><a href="/services/overgrowth-removal">Overgrowth removal</a></li>
+            <li><a href="/services/junk-removal">Junk removal</a></li>
+            <li><a href="/services/moving">Moving</a></li>
+            <li><a class="nav-all" href="/services">All services</a></li>
+          </ul>
+        </details>
         <a href="/reviews">Reviews</a>
+        <a href="/porchlight">Porchlight</a>
+        <a href="/projects">Projects</a>
         <a class="btn btn-sm" href="/request">Request service</a>
       </nav>
     </div>
@@ -187,10 +209,10 @@
         <div class="section-head">
           <p class="eyebrow">Recent work</p>
           <h2>Job photos and proof</h2>
-          <p class="lead">Real job photos only. Neighborhood captions stay marked “to confirm” until Joseph supplies the locations.</p>
+          <p class="lead">Real job photos only. Every job photo is in the Kansas City metro.</p>
         </div>
         <div class="comparison-grid single-proof"><article class="work-card photo-placeholder">
-  <div class="photo-slot" role="img" aria-label="Placeholder: A close photo of installed gutter guards on a confirmed job."><strong>Photo needed</strong><span>A close photo of installed gutter guards on a confirmed job.</span></div>
+  <div class="photo-slot" role="img" aria-label="Placeholder: A close photo of installed gutter guards on a Kansas City metro job."><strong>Photo needed</strong><span>A close photo of installed gutter guards on a Kansas City metro job.</span></div>
   <h3>Gutter guards</h3>
   <p class="work-caption">Placeholder — do not publish as proof until Joseph supplies the photo.</p>
 </article></div>
@@ -241,5 +263,6 @@
     </div>
   </footer>
   <a class="mobile-call-bar" href="tel:+18169551803">Call or text 816-955-1803</a>
+  <script src="/assets/js/nav-menu.js?v=1" defer></script>
 </body>
 </html>

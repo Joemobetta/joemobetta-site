@@ -132,7 +132,7 @@ Cloudflare Pages deploys automatically from `main`. No Cloudflare environment va
 
 ## Contact form
 
-The form on `/request` sends in the page to `/api/lead` (Cloudflare Pages Function). It asks for name, phone, optional email, address or neighborhood, details, one or more services (lawn care, leaf removal, overgrowth removal, gutter cleaning, gutter guard installation, pressure washing, house washing, roof washing, window cleaning, hedge and shrub trimming, moving, junking, or not sure yet), timing, and an optional photo. Every valid request is saved in Supabase first, then Joseph is emailed. The visitor sees a clear success message and the call or text option (`816-955-1803`) stays visible. `assets/js/main.js` is the old mailto script and is no longer loaded by `/request`.
+The form on `/request` sends in the page to `/api/lead` (Cloudflare Pages Function). It asks for name, phone, optional email, address or neighborhood, details, one or more services (lawn care, leaf removal, overgrowth removal, gutter cleaning, gutter guard installation, pressure washing, house washing, roof washing, window cleaning, hedge and shrub trimming, moving, junking, painting, or not sure yet), timing, and an optional photo. Every valid request is saved in Supabase first, then Joseph is emailed. The visitor sees a clear success message and the call or text option (`816-955-1803`) stays visible. `assets/js/main.js` is the old mailto script and is no longer loaded by `/request`.
 
 ## SEO and conversion audit batch (local branch, not pushed or deployed)
 
@@ -149,20 +149,24 @@ The form on `/request` sends in the page to `/api/lead` (Cloudflare Pages Functi
 - The visible copy and schema show **36** Google reviews. Review dates come from the existing review schema.
 - When the Google count changes, update all visible counts, the homepage `reviewCount`, the reviews page `reviewCount`, and the README together.
 - The reviews page has a direct Google write-review link built from the existing Google Business Profile place ID.
-- Donna Weese's review mentions painting. Joseph must confirm whether painting is offered, or permit removing the word from the quote. No painting page was added.
+- Donna Weese's review mentions painting. Joseph confirmed that painting is offered for the right price, and he takes all estimates seriously. No painting service page was added. The homepage FAQ and the request form include painting.
 
 ### Insurance wording
 - Joseph confirmed: "Insured for lawn care and overgrowth removal."
 - The sentence "JoeGetta MoBetta is insured for lawn care and overgrowth removal, including commercial lawn care." appears only on `public/services/lawn-mowing.html` and `public/services/overgrowth-removal.html`.
 - No other service page makes an insurance or licence claim. The old insurance/licence placeholder was removed from the pressure-washing page.
 
+### Joseph's confirmed facts
+- Lawn mowing starts at $80, and smaller yards may cost less. Every quote is free. Shown on `public/services/lawn-mowing.html` and in the homepage FAQ.
+- Lawn care includes mowing, edging, and blowing clippings off the walkway, road, and driveway. Used on the lawn mowing page, the home FAQ, and service cards.
+- Moving: nothing is off the table for the right place, and Joseph takes all jobs for estimates.
+- Junk removal and property cleanouts: nothing is off the table, and Joseph takes all jobs for estimates.
+- Painting: offered for the right price, and Joseph takes all estimates seriously.
+- Soft washing is not offered. Pressure washing, house washing, and roof washing are listed; no soft washing claim appears.
+- Every job photo is in the Kansas City metro. Used in the photo captions and section intros.
+
 ### Placeholders Joseph must fill before launch
-- Starting lawn-mowing price range, in his own words: `public/services/lawn-mowing.html`.
-- Approved soft-wash wording: `public/services/pressure-washing.html`.
-- What junk will not be taken: `public/services/junk-removal.html`.
-- What moving jobs will not be taken: `public/services/moving.html`.
 - A real photo of Joseph: homepage `.photo-slot--joseph` block.
-- Neighborhood captions for existing job photos.
 - Real jobs, photos, and one local sentence for each area page.
 - Matched same-angle photos where a placeholder appears.
 

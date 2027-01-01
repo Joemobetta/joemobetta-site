@@ -165,6 +165,7 @@
 }
   </script>
   <script src="/assets/js/work-gallery-v3.js?v=3"></script>
+  <link rel="stylesheet" href="/assets/css/nav-menu.css?v=1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -178,9 +179,30 @@
           <span>LLC · Greater Kansas City</span>
         </span>
       </a>
-      <nav class="site-nav" aria-label="Main">
-        <a href="/services" aria-current="page">Services</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-menu" aria-label="Main">
+        <a href="/">Home</a>
+        <details class="nav-services is-current">
+          <summary>Services</summary>
+          <ul class="nav-services-list">
+            <li><a href="/services/lawn-mowing">Lawn mowing</a></li>
+            <li><a href="/services/leaf-removal">Leaf removal</a></li>
+            <li><a href="/services/gutter-cleaning">Gutter cleaning</a></li>
+            <li><a href="/services/gutter-guards">Gutter guards</a></li>
+            <li><a href="/services/window-cleaning">Window cleaning</a></li>
+            <li><a href="/services/pressure-washing">Pressure washing</a></li>
+            <li><a href="/services/overgrowth-removal">Overgrowth removal</a></li>
+            <li><a href="/services/junk-removal">Junk removal</a></li>
+            <li><a href="/services/moving">Moving</a></li>
+            <li><a class="nav-all" href="/services" aria-current="page">All services</a></li>
+          </ul>
+        </details>
         <a href="/reviews">Reviews</a>
+        <a href="/porchlight">Porchlight</a>
+        <a href="/projects">Projects</a>
         <a class="btn btn-sm" href="/request">Request service</a>
       </nav>
     </div>
@@ -201,7 +223,7 @@
         <div class="grid-3"><article class="card service-card">
   <p class="service-group">Lawn &amp; yard</p>
   <h3><a href="/services/lawn-mowing">Lawn mowing</a></h3>
-  <p>Dependable mowing, trimming, edging, and blow-off for homes and rentals in Gladstone, MO, the Northland, and North Kansas City.</p>
+  <p>Mowing, edging, and blowing clippings off the walkway, road, and driveway for homes and rentals in Gladstone, MO, the Northland, and North Kansas City.</p>
   <p class="service-card-link"><a href="/services/lawn-mowing">See lawn mowing details →</a></p>
 </article><article class="card service-card">
   <p class="service-group">Lawn &amp; yard</p>
@@ -249,7 +271,7 @@
 
     <section class="section" aria-labelledby="photos-heading">
       <div class="wrap">
-        <div class="section-head"><p class="eyebrow">Work gallery</p><h2 id="photos-heading">Recent work across the Northland</h2><p class="lead">Real job photos only. Drag a slider to compare same-angle before-and-after pairs. Neighborhood captions stay marked “to confirm” until Joseph supplies them.</p></div>
+        <div class="section-head"><p class="eyebrow">Work gallery</p><h2 id="photos-heading">Recent work across the Northland</h2><p class="lead">Real job photos only. Drag a slider to compare same-angle before-and-after pairs. Every job photo is in the Kansas City metro.</p></div>
         <div class="comparison-grid"><article class="work-card">
   <div class="comparison-slider" role="slider" tabindex="0" aria-label="Overgrowth removal before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-before-label="Before" data-after-label="After">
     <div class="comparison-layer before"><img src="/assets/img/work/work-overgrowth-after.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Overgrown bed with tall weeds beside a house before overgrowth removal"><span class="comparison-label comparison-label--before comparison-label--stack" aria-hidden="true">Before</span></div>
@@ -259,7 +281,7 @@
     <div class="comparison-handle" aria-hidden="true"><span class="comparison-grabber"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6"/><path d="M15 6l5 6-5 6"/></svg></span></div>
   </div>
   <h3>Overgrowth removal</h3>
-  <p class="work-caption">Neighborhood to confirm. Drag the slider to compare the same bed before and after.</p>
+  <p class="work-caption">Kansas City metro. Drag the slider to compare the same bed before and after.</p>
 </article><article class="work-card">
   <div class="comparison-slider" role="slider" tabindex="0" aria-label="Hedge and shrub trimming entrance before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-before-label="Before" data-after-label="After">
     <div class="comparison-layer before"><img src="/assets/img/work/work-shrub-trimming-entrance-before.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Overgrown shrubs beside front steps before hedge and shrub trimming"><span class="comparison-label comparison-label--before comparison-label--stack" aria-hidden="true">Before</span></div>
@@ -269,7 +291,7 @@
     <div class="comparison-handle" aria-hidden="true"><span class="comparison-grabber"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6"/><path d="M15 6l5 6-5 6"/></svg></span></div>
   </div>
   <h3>Hedge and shrub trimming (entrance)</h3>
-  <p class="work-caption">Neighborhood to confirm. Drag the slider to compare the same steps before and after.</p>
+  <p class="work-caption">Kansas City metro. Drag the slider to compare the same steps before and after.</p>
 </article></div>
         <div class="comparison-grid single-proof"><article class="work-card">
   <div class="comparison-slider" role="slider" tabindex="0" aria-label="Gutter cleaning photos. These are two different gutter jobs, not a before and after pair." aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-before-label="Leaves in gutter" data-after-label="Clean gutter">
@@ -280,7 +302,7 @@
     <div class="comparison-handle" aria-hidden="true"><span class="comparison-grabber"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6"/><path d="M15 6l5 6-5 6"/></svg></span></div>
   </div>
   <h3>Gutter cleaning photos</h3>
-  <p class="work-caption">Two different gutter jobs. Neighborhoods to confirm. A matched same-angle before-and-after pair is still needed.</p>
+  <p class="work-caption">Two different gutter jobs in the Kansas City metro. A matched same-angle before-and-after pair is still needed.</p>
 </article></div>
       </div>
     </section>
@@ -332,5 +354,6 @@
     </div>
   </footer>
   <a class="mobile-call-bar" href="tel:+18169551803">Call or text 816-955-1803</a>
+  <script src="/assets/js/nav-menu.js?v=1" defer></script>
 </body>
 </html>

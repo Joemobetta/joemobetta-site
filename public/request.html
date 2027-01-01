@@ -104,6 +104,7 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="/assets/css/nav-menu.css?v=1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -117,9 +118,30 @@
           <span>LLC · Greater Kansas City</span>
         </span>
       </a>
-      <nav class="site-nav" aria-label="Main">
-        <a href="/services">Services</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-menu" aria-label="Main">
+        <a href="/">Home</a>
+        <details class="nav-services">
+          <summary>Services</summary>
+          <ul class="nav-services-list">
+            <li><a href="/services/lawn-mowing">Lawn mowing</a></li>
+            <li><a href="/services/leaf-removal">Leaf removal</a></li>
+            <li><a href="/services/gutter-cleaning">Gutter cleaning</a></li>
+            <li><a href="/services/gutter-guards">Gutter guards</a></li>
+            <li><a href="/services/window-cleaning">Window cleaning</a></li>
+            <li><a href="/services/pressure-washing">Pressure washing</a></li>
+            <li><a href="/services/overgrowth-removal">Overgrowth removal</a></li>
+            <li><a href="/services/junk-removal">Junk removal</a></li>
+            <li><a href="/services/moving">Moving</a></li>
+            <li><a class="nav-all" href="/services">All services</a></li>
+          </ul>
+        </details>
         <a href="/reviews">Reviews</a>
+        <a href="/porchlight">Porchlight</a>
+        <a href="/projects">Projects</a>
         <a class="btn btn-sm" href="/request" aria-current="page">Request service</a>
       </nav>
     </div>
@@ -144,7 +166,7 @@
               <div class="field"><label for="phone">Phone <span class="req" aria-hidden="true">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required></div>
               <div class="field"><label for="email">Email <span class="optional">(optional)</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="254"></div>
             </div>
-            <fieldset class="field service-field"><legend>Service needed <span class="field-hint">Pick one or more</span></legend><div class="service-options"><label class="service-option"><input type="checkbox" name="services" value="Lawn care"><span>Lawn care</span></label><label class="service-option"><input type="checkbox" name="services" value="Leaf removal"><span>Leaf removal</span></label><label class="service-option"><input type="checkbox" name="services" value="Overgrowth removal"><span>Overgrowth removal</span></label><label class="service-option"><input type="checkbox" name="services" value="Gutter cleaning"><span>Gutter cleaning</span></label><label class="service-option"><input type="checkbox" name="services" value="Gutter guard installation"><span>Gutter guard installation</span></label><label class="service-option"><input type="checkbox" name="services" value="Pressure washing"><span>Pressure washing</span></label><label class="service-option"><input type="checkbox" name="services" value="House washing"><span>House washing</span></label><label class="service-option"><input type="checkbox" name="services" value="Roof washing"><span>Roof washing</span></label><label class="service-option"><input type="checkbox" name="services" value="Window cleaning"><span>Window cleaning</span></label><label class="service-option"><input type="checkbox" name="services" value="Hedge and shrub trimming"><span>Hedge and shrub trimming</span></label><label class="service-option"><input type="checkbox" name="services" value="Moving"><span>Moving</span></label><label class="service-option"><input type="checkbox" name="services" value="Junking"><span>Junking</span></label><label class="service-option"><input type="checkbox" name="services" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
+            <fieldset class="field service-field"><legend>Service needed <span class="field-hint">Pick one or more</span></legend><div class="service-options"><label class="service-option"><input type="checkbox" name="services" value="Lawn care"><span>Lawn care</span></label><label class="service-option"><input type="checkbox" name="services" value="Leaf removal"><span>Leaf removal</span></label><label class="service-option"><input type="checkbox" name="services" value="Overgrowth removal"><span>Overgrowth removal</span></label><label class="service-option"><input type="checkbox" name="services" value="Gutter cleaning"><span>Gutter cleaning</span></label><label class="service-option"><input type="checkbox" name="services" value="Gutter guard installation"><span>Gutter guard installation</span></label><label class="service-option"><input type="checkbox" name="services" value="Pressure washing"><span>Pressure washing</span></label><label class="service-option"><input type="checkbox" name="services" value="House washing"><span>House washing</span></label><label class="service-option"><input type="checkbox" name="services" value="Roof washing"><span>Roof washing</span></label><label class="service-option"><input type="checkbox" name="services" value="Window cleaning"><span>Window cleaning</span></label><label class="service-option"><input type="checkbox" name="services" value="Hedge and shrub trimming"><span>Hedge and shrub trimming</span></label><label class="service-option"><input type="checkbox" name="services" value="Moving"><span>Moving</span></label><label class="service-option"><input type="checkbox" name="services" value="Junking"><span>Junking</span></label><label class="service-option"><input type="checkbox" name="services" value="Painting"><span>Painting</span></label><label class="service-option"><input type="checkbox" name="services" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
             <fieldset class="field timing-field"><legend>When do you need it? <span class="field-hint">(optional)</span></legend><div class="timing-options">
               <label class="timing-option"><input type="radio" name="timing" value="As soon as possible"><span>As soon as possible</span></label>
               <label class="timing-option"><input type="radio" name="timing" value="This week"><span>This week</span></label>
@@ -220,5 +242,6 @@
     </div>
   </footer>
   <a class="mobile-call-bar" href="tel:+18169551803">Call or text 816-955-1803</a>
+  <script src="/assets/js/nav-menu.js?v=1" defer></script>
 </body>
 </html>
