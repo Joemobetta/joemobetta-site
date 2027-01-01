@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#12382a">
   <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/styles.css?v=9">
-  <link rel="stylesheet" href="/assets/css/audit.css?v=1">
+  <link rel="stylesheet" href="/assets/css/audit.css?v=2">
   
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JoeGetta MoBetta LLC">
@@ -203,17 +203,27 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" aria-labelledby="before-after-heading">
       <div class="wrap narrow">
         <div class="section-head">
-          <p class="eyebrow">Recent work</p>
-          <h2>Job photos and proof</h2>
-          <p class="lead">Real job photos only. Every job photo is in the Kansas City metro.</p>
+          <p class="eyebrow">Before and after</p>
+          <h2 id="before-after-heading">Before and after</h2>
+          <p class="lead">Drag the slider to compare the same spot before and after. Every job photo is in the Kansas City metro.</p>
         </div>
-        <div class="comparison-grid single-proof"><article class="work-card photo-placeholder">
-  <div class="photo-slot" role="img" aria-label="Placeholder: A real junk removal or cleanout photo from the Kansas City metro."><strong>Photo needed</strong><span>A real junk removal or cleanout photo from the Kansas City metro.</span></div>
-  <h3>Junk removal</h3>
-  <p class="work-caption">Placeholder — do not publish as proof until Joseph supplies the photo.</p>
+        <div class="comparison-grid single-proof"><article class="work-card">
+  <div class="photo-slot photo-slot--pair">
+    <!-- Before/after slider slot. Add /assets/img/work/work-junk-removal-before.webp and /assets/img/work/work-junk-removal-after.webp (same spot, same angle, Kansas City metro), then replace this slot with a .comparison-slider like the home page. -->
+    <div class="photo-slot-box" role="img" aria-label="Before and after photo slot for Junk removal">
+      <div class="photo-slot-pair" aria-hidden="true">
+        <span class="photo-slot-half"><strong>Before</strong><span>Photo needed</span></span>
+        <span class="photo-slot-half"><strong>After</strong><span>Photo needed</span></span>
+      </div>
+      <strong>Before and after photos needed</strong>
+      <span>Two photos of the same spot, same angle, Kansas City metro.</span>
+    </div>
+    <p class="photo-slot-note">Placeholder — do not publish as proof until Joseph supplies the before and after photos.</p>
+  </div>
+  <h3>Junk removal before and after</h3>
 </article></div>
       </div>
     </section>

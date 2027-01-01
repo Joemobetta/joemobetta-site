@@ -170,6 +170,18 @@ The form on `/request` sends in the page to `/api/lead` (Cloudflare Pages Functi
 - Real jobs, photos, and one local sentence for each area page.
 - Matched same-angle photos where a placeholder appears.
 
+### Before and after photo slots
+Each service page has a Before and after section. The overgrowth removal page uses the three existing matched pairs. The gutter cleaning page uses the existing gutter slider with Before and After labels. The other seven pages show a photo slot. Add the pair to `public/assets/img/work/` and replace the slot with a `.comparison-slider` like the home page:
+- Lawn mowing: `work-lawn-mowing-before.webp`, `work-lawn-mowing-after.webp`
+- Leaf removal: `work-leaf-removal-before.webp`, `work-leaf-removal-after.webp`
+- Gutter guards: `work-gutter-guards-before.webp`, `work-gutter-guards-after.webp`
+- Window cleaning: `work-window-cleaning-before.webp`, `work-window-cleaning-after.webp`
+- Pressure washing: `work-pressure-washing-before.webp`, `work-pressure-washing-after.webp`
+- Junk removal: `work-junk-removal-before.webp`, `work-junk-removal-after.webp`
+- Moving: `work-moving-before.webp`, `work-moving-after.webp`
+
+Use the same spot and angle for each before and after photo, in the Kansas City metro. Landscape or square, at least 1000 px on the long side, same size for both photos.
+
 ### Form and lead handling
 - Address or neighborhood is now required in the page, `request-form-v2.js`, and `/api/lead`.
 - Preferred contact (Call or Text) is saved at the top of the lead's details, so it appears in the Leads tab and the email alert. No database change is needed for that field.
