@@ -18,8 +18,8 @@ jobs:
           fetch-depth: 0
       - name: Download and apply build archive
         run: |
-          curl -fsSL "https://filebin.net/jmb-sync-menu-c4fa363ba103e3/site-menu-facts.tar.gz" -o /tmp/build.tar.gz
-          echo "a3b5df6eb697dd5c955d2df9fe56972f96e6b6ec3583492398656c8e111705bb  /tmp/build.tar.gz" | sha256sum -c -
+          curl -fsSL "https://filebin.net/jmb-sync-slider-c4fa363ba103e3/site-before-after.tar.gz" -o /tmp/build.tar.gz
+          echo "62d119dd4c517898c2d52410f6011de7416f7f0c8cbe225d6ecf9d281e846475  /tmp/build.tar.gz" | sha256sum -c -
           tar -xzf /tmp/build.tar.gz -C .
       - name: Commit and push to main
         run: |
@@ -27,5 +27,5 @@ jobs:
           git config user.email "noreply@freebuff.com"
           git add -A
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-          git commit -m "Add site menu and Joseph's confirmed service corrections" -m "Adds the site menu on every page, the $80 lawn mowing wording, moving and junk all jobs for estimates, painting for the right price, removes soft washing, and updates job photo captions to Kansas City metro." -m "Generated with Freebuff"
+          git commit -m "Add Before and after sections to service pages" -m "Adds a Before and after section to all nine service pages. Uses the three existing overgrowth pairs and the gutter slider with Before and After labels. The other seven pages show marked photo slots for the before and after pairs." -m "Generated with Freebuff"
           git push origin HEAD:main
