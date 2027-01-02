@@ -10,8 +10,8 @@
      Config & constants
      ------------------------------------------------------------------------ */
 
-  const STORAGE_KEY = 'freshfold.orders.v1';
-  const LATEST_KEY = 'freshfold.latestOrder.v1';
+  const STORAGE_KEY = 'freshfold.orders.v2';
+  const LATEST_KEY = 'freshfold.latestOrder.v2';
   const DAY_MS = 86400000;
 
   const TIME_WINDOWS = [
@@ -229,7 +229,7 @@
       return toISODate(addDays(today, offset));
     };
 
-    const make = function (number, name, phone, email, street, city, state, zip, serviceKey, quantity, pickupOffset, pickupWindow, deliveryOffset, deliveryWindow, status, hoursAgo) {
+    const make = function (number, name, phone, email, street, city, zip, serviceKey, quantity, pickupOffset, pickupWindow, deliveryOffset, deliveryWindow, status, hoursAgo) {
       const service = SERVICES[serviceKey];
       const created = new Date(Date.now() - hoursAgo * 3600000).toISOString();
       return {
@@ -253,7 +253,6 @@
           street: street,
           apt: '',
           city: city,
-          state: state,
           zip: zip,
           notes: ''
         }
@@ -261,12 +260,12 @@
     };
 
     return [
-      make(4820, 'Maya Thompson', '(816) 555-0142', 'maya.thompson@example.com', '2140 NE Vivion Rd', 'Gladstone', 'MO', '64118', 'washfold', 14, 0, '8:00 AM – 10:00 AM', 1, '8:00 AM – 10:00 AM', 'Washing', 5),
-      make(4819, 'Daniel Okafor', '(816) 555-0188', 'daniel.okafor@example.com', '5812 N Oak Trafficway', 'Gladstone', 'MO', '64118', 'drycleaning', 4, 0, '10:00 AM – 12:00 PM', 2, '2:00 PM – 4:00 PM', 'Picked up', 9),
-      make(4818, 'Priya Raman', '(816) 555-0116', 'priya.raman@example.com', '7201 N Broadway', 'Gladstone', 'MO', '64118', 'washfold', 18, 0, '4:00 PM – 6:00 PM', 1, '4:00 PM – 6:00 PM', 'Scheduled', 13),
-      make(4817, 'Linda Carter', '(816) 555-0173', 'linda.carter@example.com', '3000 NE 72nd St', 'Gladstone', 'MO', '64119', 'washfold', 10, -1, '8:00 AM – 10:00 AM', 0, '8:00 AM – 10:00 AM', 'Out for delivery', 30),
-      make(4816, 'Marcus Reed', '(816) 555-0129', 'marcus.reed@example.com', '6409 N Prospect Ave', 'Gladstone', 'MO', '64119', 'drycleaning', 3, -2, '2:00 PM – 4:00 PM', -1, '2:00 PM – 4:00 PM', 'Delivered', 52),
-      make(4815, 'Sofia Alvarez', '(816) 555-0195', 'sofia.alvarez@example.com', '512 NE 64th St', 'Gladstone', 'MO', '64118', 'washfold', 16, -3, '10:00 AM – 12:00 PM', -2, '10:00 AM – 12:00 PM', 'Delivered', 77)
+      make(4820, 'Maya Thompson', '(417) 555-0142', 'maya.thompson@example.com', '2140 E Walnut St', 'Springfield', '65806', 'washfold', 14, 0, '8:00 AM – 10:00 AM', 1, '8:00 AM – 10:00 AM', 'Washing', 5),
+      make(4819, 'Daniel Okafor', '(417) 555-0188', 'daniel.okafor@example.com', '5812 S Campbell Ave', 'Springfield', '65807', 'drycleaning', 4, 0, '10:00 AM – 12:00 PM', 2, '2:00 PM – 4:00 PM', 'Picked up', 9),
+      make(4818, 'Priya Raman', '(417) 555-0116', 'priya.raman@example.com', '7201 E Sunshine St', 'Springfield', '65804', 'washfold', 18, 0, '4:00 PM – 6:00 PM', 1, '4:00 PM – 6:00 PM', 'Scheduled', 13),
+      make(4817, 'Linda Carter', '(417) 555-0173', 'linda.carter@example.com', '3000 W Republic Rd', 'Springfield', '65810', 'washfold', 10, -1, '8:00 AM – 10:00 AM', 0, '8:00 AM – 10:00 AM', 'Out for delivery', 30),
+      make(4816, 'Marcus Reed', '(417) 555-0129', 'marcus.reed@example.com', '6409 S National Ave', 'Springfield', '65804', 'drycleaning', 3, -2, '2:00 PM – 4:00 PM', -1, '2:00 PM – 4:00 PM', 'Delivered', 52),
+      make(4815, 'Sofia Alvarez', '(417) 555-0195', 'sofia.alvarez@example.com', '512 E Commercial St', 'Springfield', '65803', 'washfold', 16, -3, '10:00 AM – 12:00 PM', -2, '10:00 AM – 12:00 PM', 'Delivered', 77)
     ];
   }
 
@@ -336,7 +335,6 @@
     els.street = document.getElementById('street');
     els.apt = document.getElementById('apt');
     els.city = document.getElementById('city');
-    els.state = document.getElementById('state');
     els.zip = document.getElementById('zip');
     els.notes = document.getElementById('notes');
 
@@ -719,7 +717,6 @@
     }
     if (els.street.value.trim().length < 4) return failField(els.street, 'Enter your street address.');
     if (els.city.value.trim().length < 2) return failField(els.city, 'Enter your city.');
-    if (!/^[A-Za-z]{2}$/.test(els.state.value.trim())) return failField(els.state, 'Use a 2-letter state code, like MO.');
     if (!/^\d{5}$/.test(els.zip.value.trim())) return failField(els.zip, 'Enter a 5-digit ZIP code.');
 
     return true;
@@ -771,7 +768,6 @@
         street: els.street.value.trim(),
         apt: els.apt.value.trim(),
         city: els.city.value.trim(),
-        state: els.state.value.trim().toUpperCase(),
         zip: els.zip.value.trim(),
         notes: els.notes.value.trim()
       }
@@ -1018,7 +1014,7 @@
     const currentIndex = Math.max(0, STATUSES.indexOf(order.status));
     const firstName = order.customer.name.trim().split(/\s+/)[0] || 'there';
     const addressLine1 = order.customer.street + (order.customer.apt ? ', ' + order.customer.apt : '');
-    const addressLine2 = order.customer.city + ', ' + order.customer.state + ' ' + order.customer.zip;
+    const addressLine2 = (order.customer.city + ' ' + order.customer.zip).trim();
     const finalPriceNote = order.service === 'washfold'
       ? 'No payment was taken today. Final price is confirmed when we weigh your bag at pickup.'
       : 'No payment was taken today. Final price is confirmed when we count your items at pickup.';
@@ -1204,9 +1200,6 @@
     els.form.addEventListener('input', function (event) {
       const target = event.target;
 
-      if (target.id === 'state') {
-        target.value = target.value.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 2);
-      }
       if (target.id === 'zip') {
         target.value = target.value.replace(/\D/g, '').slice(0, 5);
       }

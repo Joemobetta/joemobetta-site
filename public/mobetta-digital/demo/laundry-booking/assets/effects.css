@@ -171,6 +171,19 @@
    effects.js adds .is-ready only when motion is welcome.
    -------------------------------------------------------------------------- */
 
+/* Step delay comes from classes, so no style attribute is needed in the HTML. */
+.fx-reveal__item--1 {
+  --i: 0;
+}
+
+.fx-reveal__item--2 {
+  --i: 1;
+}
+
+.fx-reveal__item--3 {
+  --i: 2;
+}
+
 .fx-reveal.is-ready .fx-reveal__item {
   opacity: 0;
   transform: translateY(26px);

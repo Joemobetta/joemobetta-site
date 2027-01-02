@@ -614,6 +614,8 @@ a.ccard:hover{border-color:rgba(231,173,60,.6);background:rgba(243,239,228,.09)}
 
   /* ---------- HTML building blocks ---------- */
 
+  var lastBody = null;
+
   function renderShell(d, t) {
     var b = d.business;
     var name = esc(b.name || 'Your Business');
@@ -804,6 +806,12 @@ a.ccard:hover{border-color:rgba(231,173,60,.6);background:rgba(243,239,228,.09)}
 
     var css = BASE_CSS + (TEMPLATE_CSS[d.template] || '');
 
+    var bodyInner = header + '\n' +
+      '<main>\n' + hero + '\n' + servicesHtml + '\n' + aboutHtml + '\n' + hoursHtml + '\n' + contactHtml + '\n</main>\n' +
+      footer;
+
+    lastBody = { template: d.template, bodyHtml: bodyInner };
+
     return '<!DOCTYPE html>\n' +
       '<html lang="en">\n' +
       '<head>\n' +
@@ -819,9 +827,7 @@ a.ccard:hover{border-color:rgba(231,173,60,.6);background:rgba(243,239,228,.09)}
       '<style>' + css + '</style>\n' +
       '</head>\n' +
       '<body class="t-' + d.template + '">\n' +
-      header + '\n' +
-      '<main>\n' + hero + '\n' + servicesHtml + '\n' + aboutHtml + '\n' + hoursHtml + '\n' + contactHtml + '\n</main>\n' +
-      footer + '\n' +
+      bodyInner + '\n' +
       todayScript + '\n' +
       '</body>\n' +
       '</html>';
@@ -832,12 +838,20 @@ a.ccard:hover{border-color:rgba(231,173,60,.6);background:rgba(243,239,228,.09)}
     return renderShell(d, TEMPLATES[d.template]);
   }
 
+  /* Preview payload for preview.html: template key plus the body markup only. */
+  function renderPreview(input) {
+    var d = normalize(input);
+    renderShell(d, TEMPLATES[d.template]);
+    return lastBody;
+  }
+
   return {
     TEMPLATES: TEMPLATES,
     DAYS: DAYS,
     normalize: normalize,
     sampleData: sampleData,
     renderSite: renderSite,
+    renderPreview: renderPreview,
     hoursText: hoursText,
     slug: slug
   };

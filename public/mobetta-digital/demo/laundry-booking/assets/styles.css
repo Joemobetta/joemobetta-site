@@ -1413,7 +1413,7 @@ button:focus-visible {
 
 .city-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(76px, 0.7fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   gap: 13px;
 }
 
@@ -3152,11 +3152,7 @@ button:focus-visible {
   }
 
   .city-row {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-
-  .city-row .field:first-child {
-    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   }
 
   .summary-card {

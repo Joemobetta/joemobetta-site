@@ -225,7 +225,7 @@ function fill(text, business) {
 function normalizeInput(rawName, rawCity, rawState, rawType) {
   let city = rawCity.trim().replace(/\s+/g, ' ');
   let state = rawState.trim().replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 2);
-  // Allow "Gladstone, MO" or "Gladstone MO" in the city field.
+  // Allow "City, ST" or "City ST" in the city field.
   const m = city.match(/^(.*?)[,\s]+([A-Za-z]{2})$/);
   if (m && !state) {
     city = m[1].trim();
@@ -459,12 +459,12 @@ form.addEventListener('submit', async (e) => {
 
 exampleBtn.addEventListener('click', async () => {
   form.elements.name.value = 'Joegetta Mobetta';
-  form.elements.city.value = 'Gladstone';
-  form.elements.state.value = 'MO';
+  form.elements.city.value = 'Springfield';
+  form.elements.state.value = '';
   form.elements.type.value = 'Lawn care';
   errorEl.hidden = true;
   ['name', 'city', 'type'].forEach((f) => form.elements[f].classList.remove('invalid'));
-  await showReport(normalizeInput('Joegetta Mobetta', 'Gladstone', 'MO', 'Lawn care'));
+  await showReport(normalizeInput('Joegetta Mobetta', 'Springfield', '', 'Lawn care'));
 });
 
 async function showReport(business) {

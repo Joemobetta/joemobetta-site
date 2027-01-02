@@ -51,13 +51,32 @@
   /* ---------- preview ---------- */
 
   var previewTimer = null;
+  var previewFrame = $('preview');
+  var previewPayload = null;
+
+  function postPreview() {
+    if (!previewPayload || !previewFrame.contentWindow) return;
+    previewFrame.contentWindow.postMessage(
+      { type: 'mobetta-site-preview', template: previewPayload.template, bodyHtml: previewPayload.bodyHtml },
+      window.location.origin
+    );
+  }
+
+  /* The preview frame is the same-origin preview.html page, so the site policy
+     allows it. That page loads css/site.css and fills in the generated markup. */
   function renderPreview() {
-    $('preview').srcdoc = R.renderSite(state);
+    previewPayload = R.renderPreview(state);
+    postPreview();
   }
   function schedulePreview() {
     clearTimeout(previewTimer);
     previewTimer = setTimeout(renderPreview, 140);
   }
+  window.addEventListener('message', function (e) {
+    if (e.origin !== window.location.origin) return;
+    if (e.data && e.data.type === 'mobetta-site-preview-ready') postPreview();
+  });
+  previewFrame.addEventListener('load', postPreview);
 
   /* ---------- template cards ---------- */
 
