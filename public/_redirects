@@ -15,7 +15,3 @@
 
 # Current pages that already exist as files (served directly, no redirect):
 # /  /services  /reviews  /request  /porchlight  /projects
-
-# Mobetta Digital moved from /services/mobetta-digital to /mobetta-digital (301 permanent)
-/services/mobetta-digital     /mobetta-digital/                 301
-/services/mobetta-digital/*   /mobetta-digital/:splat          301
