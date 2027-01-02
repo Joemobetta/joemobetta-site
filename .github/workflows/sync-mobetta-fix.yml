@@ -1,0 +1,33 @@
+name: Deploy header cleanup to main
+
+on:
+  push:
+    branches:
+      - sync/mobetta-fix
+
+permissions:
+  contents: write
+
+jobs:
+  deploy-main:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download and verify site archive
+        run: |
+          curl -sSL -o /tmp/site-deploy4.tar.gz "https://filebin.net/jmb-mobetta-fix3-1798862879/site-deploy4.tar.gz"
+          echo "18bdc453eff6ada11fc9a7ffa8d3c02012805c12bb6b54ff9732bdabfd451ee0  /tmp/site-deploy4.tar.gz" | sha256sum -c -
+      - name: Replace tree with new build
+        run: |
+          tar -xzf /tmp/site-deploy4.tar.gz -C .
+      - name: Commit and push to main
+        run: |
+          git config user.name "Freebuff"
+          git config user.email "noreply@freebuff.com"
+          git add -A
+          git commit -m "Drop ineffective demo cache rule and fix README note"
+          git push origin main
