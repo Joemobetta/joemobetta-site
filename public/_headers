@@ -27,12 +27,6 @@
 /sitemap.xml
   Cache-Control: public, max-age=3600
 
-# Demo pages and their assets revalidate on every visit, so an update shows at
-# once instead of waiting out the default asset cache.
-/mobetta-digital/demo/*
-  ! Cache-Control
-  Cache-Control: public, max-age=0, must-revalidate
-
 # Website builder live preview: only the builder page frames this one file.
 # Same site CSP as /*, but framing by this site is allowed.
 /mobetta-digital/demo/website-builder/preview*
