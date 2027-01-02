@@ -39,6 +39,7 @@ const SERVICES = [
   "Moving",
   "Junking",
   "Painting",
+  "Mobetta Digital",
   "Not sure yet"
 ];
 
