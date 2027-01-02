@@ -27,6 +27,20 @@
 /sitemap.xml
   Cache-Control: public, max-age=3600
 
+# Demo pages and their assets revalidate on every visit, so an update shows at
+# once instead of waiting out the default asset cache.
+/mobetta-digital/demo/*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Website builder live preview: only the builder page frames this one file.
+# Same site CSP as /*, but framing by this site is allowed.
+/mobetta-digital/demo/website-builder/preview*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; frame-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self' mailto:; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+  ! X-Frame-Options
+  X-Frame-Options: SAMEORIGIN
+
 # Private admin area. The "!" lines remove site-wide values inherited from /*
 # so /admin can set its own CSP (Supabase auth, realtime, storage) and no-store.
 /admin*
