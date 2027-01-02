@@ -132,7 +132,7 @@ Cloudflare Pages deploys automatically from `main`. No Cloudflare environment va
 
 ## Contact form
 
-The form on `/request` sends in the page to `/api/lead` (Cloudflare Pages Function). It asks for name, phone, optional email, address or neighborhood, details, one or more services (lawn care, leaf removal, overgrowth removal, gutter cleaning, gutter guard installation, pressure washing, house washing, roof washing, window cleaning, hedge and shrub trimming, moving, junking, painting, or not sure yet), timing, and an optional photo. Every valid request is saved in Supabase first, then Joseph is emailed. The visitor sees a clear success message and the call or text option (`816-955-1803`) stays visible. `assets/js/main.js` is the old mailto script and is no longer loaded by `/request`.
+The form on `/request` sends in the page to `/api/lead` (Cloudflare Pages Function). It asks for name, phone, optional email, address or neighborhood, details, one or more services (lawn care, leaf removal, overgrowth removal, gutter cleaning, gutter guard installation, pressure washing, house washing, roof washing, window cleaning, hedge and shrub trimming, moving, junking, painting, Mobetta Digital, or not sure yet), timing, and an optional photo. Every valid request is saved in Supabase first, then Joseph is emailed. The visitor sees a clear success message and the call or text option (`816-955-1803`) stays visible. `assets/js/main.js` is the old mailto script and is no longer loaded by `/request`.
 
 ## SEO and conversion audit batch (local branch, not pushed or deployed)
 
@@ -179,6 +179,7 @@ Each service page has a Before and after section. The overgrowth removal page us
 - Pressure washing: `work-pressure-washing-before.webp`, `work-pressure-washing-after.webp`
 - Junk removal: `work-junk-removal-before.webp`, `work-junk-removal-after.webp`
 - Moving: `work-moving-before.webp`, `work-moving-after.webp`
+- Mobetta Digital: `work-mobetta-digital-before.webp`, `work-mobetta-digital-after.webp`
 
 Use the same spot and angle for each before and after photo, in the Kansas City metro. Landscape or square, at least 1000 px on the long side, same size for both photos.
 
@@ -188,7 +189,19 @@ Use the same spot and angle for each before and after photo, in the Kansas City 
 - `supabase/leads.sql` also contains the required-location check, but that SQL was **not applied**.
 - The phone-only sticky call bar appears on public pages. Admin and tools pages are unchanged.
 
+### Mobetta Digital pages and demo hub
+- Service page: `public/mobetta-digital/index.html` (URLs `/mobetta-digital/` and `/mobetta-digital`). Moved from `/services/mobetta-digital` on 2027-01-02.
+- Hub page: `public/mobetta-digital/demo/index.html` (URLs `/mobetta-digital/demo/` and `/mobetta-digital/demo`). It has a demo menu (select plus Open demo button), five cards, and links back to `/mobetta-digital/` and `/request`. It is listed in `sitemap.xml` and linked from the service page.
+- Old URLs redirect with 301 in `public/_redirects`: `/services/mobetta-digital` to `/mobetta-digital/`, and `/services/mobetta-digital/*` to `/mobetta-digital/:splat`.
+- Menu script: `public/assets/js/demo-menu.js`. Hub styles: `public/assets/css/demo-hub.css`.
+- Each demo folder holds a real build and its `index.html` has `noindex, nofollow`. No demo page is in `sitemap.xml`:
+  - `public/mobetta-digital/demo/home-booking/` — Home service booking (Mobetta Home). A built React app: `index.html`, `favicon.svg`, `images/`, and `assets/` (one JS bundle, one CSS file, fonts). The demo location is the neutral "Springfield" (no state), edited in `index.html` and the JS bundle at Joseph's request. Sample-order phone numbers still use the 816 area code.
+  - `public/mobetta-digital/demo/laundry-booking/` — Laundry pickup and delivery booking (FreshFold). `index.html` plus `assets/` (scripts, styles, fonts, image). Location is the neutral "Springfield" (no state). Three inline `style` attributes on the "How it works" cards are blocked by the site CSP (`style-src 'self'`); the cards still show, but with no one-by-one reveal delay.
+  - `public/mobetta-digital/demo/website-builder/` — Small-business website builder (Mobetta Site Builder). `index.html`, `css/`, `js/`, `examples/`. The live builder page sets styles from script and has no inline styles. The four `examples/*.html` pages are part of the build and contain inline `<style>`/`<script>` tags, so the site CSP blocks their inline CSS when opened directly; the builder's own preview iframe also inherits the site CSP.
+  - `public/mobetta-digital/demo/ai-visibility/` — AI visibility check (Mobetta AI Visibility Check). `index.html`, `app.js`, `styles.css`, `mobetta-effects.js`, `mobetta-effects.css`.
+  - `public/mobetta-digital/demo/puzzle-game/` — Sorting puzzle mobile game (Posy Pegs). `index.html`, `src/`, `styles.css`, `sw.js`, `manifest.webmanifest`, `icons/`, `fonts/`, `assets/`, `screenshots/`. Styles are set from script, so the site CSP blocks nothing. Service worker cache version is `posy-pegs-v3`.
+- To wire in a real demo build: replace that folder's `index.html` with the build's main HTML file, and copy the build's other files (scripts, CSS, images) into the same folder. Do not put demo files in `public/assets/`. Inside a demo, use relative paths (for example `./app.js`). The site CSP allows only local scripts and styles, so a demo must not load CDN files or use inline scripts or inline styles. Keep `<meta name="robots" content="noindex, nofollow">` in a demo page unless Joseph wants that demo indexed; demo pages are not in `sitemap.xml`.
+
 ### Local checks
-- No push or deploy.
 - The site still uses plain HTML and CSS, system fonts, and the existing forest/cream/gold colours.
 - A new share image, `public/assets/img/og-cover-job.jpg`, is 1200 × 630 and uses a real job photo.

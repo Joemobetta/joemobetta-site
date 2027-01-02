@@ -1,0 +1,99 @@
+/* MoBetta Effects — free effects copied into this project (no runtime link to the library site).
+   Source: https://mobetta-effects.pages.dev
+     - Staggered Headline  (effects/headline-reveal/effect.css)
+     - Reveal on Scroll    (effects/section-reveal/effect.css)
+     - Count Up Stats      (effects/number-counter/effect.css)
+   The card hover-lift pattern and the soft grid + glow backdrop come from the library's own
+   page stylesheet. Colors and sizes are adapted to the Mobetta Digital palette.
+   Every effect keeps a static fallback and respects prefers-reduced-motion. */
+
+/* ---------- Staggered Headline ---------- */
+
+.fx-hl__title {
+  margin: 0;
+  color: #fbf8f0;
+  font-size: clamp(1.8rem, 1vw + 1.5rem, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.fx-hl__mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  vertical-align: bottom;
+}
+
+.fx-hl__word {
+  display: inline-block;
+  transform-origin: 0 100%;
+  animation: fx-hl-rise 0.95s cubic-bezier(0.16, 0.84, 0.28, 1) both;
+  animation-delay: calc(var(--i, 0) * 85ms + 180ms);
+  will-change: transform;
+}
+
+.fx-hl__word--mark {
+  color: #E7AD3C;
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  font-size: 0.98em;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+@keyframes fx-hl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(112%) rotate(4deg) scale(0.96);
+  }
+  55% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+/* ---------- Reveal on Scroll ---------- */
+
+.fx-reveal.is-ready [data-reveal-item] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.65s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 80ms);
+  will-change: opacity, transform;
+}
+
+.fx-reveal.is-ready [data-reveal-item].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Count Up Stats ---------- */
+
+[data-count-to] {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Static fallbacks ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-hl__word {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .fx-reveal.is-ready [data-reveal-item] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

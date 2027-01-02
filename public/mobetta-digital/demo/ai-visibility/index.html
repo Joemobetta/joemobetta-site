@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Mobetta AI Visibility Check</title>
+  <meta name="description" content="See how your local business shows up in AI answers. A demo by Mobetta Digital." />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./mobetta-effects.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E2E22'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23E7AD3C' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23E7AD3C'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Mobetta AI Visibility Check home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36">
+            <circle cx="20" cy="20" r="18" fill="none" stroke="#E7AD3C" stroke-width="2.5"/>
+            <path d="M13 25 L20 13 L27 25" fill="none" stroke="#E7AD3C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20" cy="27" r="2.2" fill="#E7AD3C"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Mobetta</strong>
+          <span>AI Visibility Check</span>
+        </span>
+      </a>
+      <div class="header-side">
+        <span class="demo-credit">Demo by Mobetta Digital</span>
+        <a class="header-link" href="https://joemobetta.com/mobetta-digital/" target="_blank" rel="noopener" aria-label="Mobetta Digital services at joemobetta.com">
+          Mobetta Digital services
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-band fx-am" data-fx-am aria-label="AI visibility check">
+      <div class="fx-am__bg" aria-hidden="true">
+        <span class="fx-am__blob fx-am__blob--a"></span>
+        <span class="fx-am__blob fx-am__blob--b"></span>
+        <span class="fx-am__blob fx-am__blob--c"></span>
+        <span class="fx-am__grain"></span>
+      </div>
+      <div class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">For local businesses</p>
+        <h1 class="fx-hl__title" data-fx-headline="See what AI says about your business." data-mark="business">See what AI says about your business.</h1>
+        <p class="lede">
+          More customers ask AI tools for recommendations. Enter your business once.
+          We show likely customer questions, whether AI answers mention you, a simple
+          visibility score, and tips to improve it.
+        </p>
+      </div>
+
+      <form id="check-form" class="check-form card" novalidate>
+        <div class="field field-wide">
+          <label for="biz-name">Business name</label>
+          <input id="biz-name" name="name" type="text" placeholder="Joegetta Mobetta" autocomplete="organization" required />
+        </div>
+        <div class="field field-city">
+          <label for="biz-city">City</label>
+          <input id="biz-city" name="city" type="text" placeholder="Gladstone" autocomplete="address-level2" required />
+        </div>
+        <div class="field field-state">
+          <label for="biz-state">State <span class="opt">(optional)</span></label>
+          <input id="biz-state" name="state" type="text" placeholder="MO" maxlength="2" autocomplete="address-level1" />
+        </div>
+        <div class="field field-wide">
+          <label for="biz-type">Type of business</label>
+          <input id="biz-type" name="type" type="text" placeholder="Lawn care" list="type-list" required />
+          <datalist id="type-list">
+            <option value="Lawn care"></option>
+            <option value="Plumbing"></option>
+            <option value="Roofing"></option>
+            <option value="Dentist"></option>
+            <option value="Restaurant"></option>
+            <option value="Auto repair"></option>
+            <option value="Salon"></option>
+            <option value="Gym"></option>
+            <option value="Cleaning service"></option>
+            <option value="Law firm"></option>
+          </datalist>
+        </div>
+        <div class="form-actions field-wide">
+          <button type="submit" class="btn-primary">
+            Check my visibility
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" id="example-btn" class="btn-ghost">Try a sample business</button>
+        </div>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <p class="form-note">Answers are samples in this demo. The page does not call a real AI service yet.</p>
+      </form>
+      </div>
+    </section>
+
+    <section id="results" class="wrap results" hidden aria-live="polite">
+      <div class="results-head">
+        <div>
+          <p class="eyebrow">Visibility report</p>
+          <h2 id="result-title">Visibility for your business</h2>
+          <p class="result-sub" id="result-sub"></p>
+        </div>
+        <span class="sample-tag">Sample answers · demo mode</span>
+      </div>
+
+      <div class="overview-grid" id="overview" data-fx-count>
+        <article class="card score-card">
+          <div class="score-ring" role="img" id="score-ring" aria-label="Visibility score">
+            <svg viewBox="0 0 120 120" width="150" height="150">
+              <circle class="ring-track" cx="60" cy="60" r="52" />
+              <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="52" />
+            </svg>
+            <div class="score-center">
+              <span class="score-num" id="score-num" data-count-to="0" data-count-duration="900">0</span>
+              <span class="score-max">/ 100</span>
+            </div>
+          </div>
+          <div class="score-meta">
+            <span class="score-label" id="score-label">—</span>
+            <p id="score-line"></p>
+          </div>
+        </article>
+
+        <div class="stat-grid">
+          <article class="card stat">
+            <span class="stat-num" id="stat-mentioned">0/0</span>
+            <span class="stat-name">Questions that mention you</span>
+          </article>
+          <article class="card stat">
+            <span class="stat-num" id="stat-first">0</span>
+            <span class="stat-name">Times named first</span>
+          </article>
+          <article class="card stat">
+            <span class="stat-num" id="stat-missed">0</span>
+            <span class="stat-name">Questions that miss you</span>
+          </article>
+          <article class="card stat">
+            <span class="stat-num" id="stat-questions">0</span>
+            <span class="stat-name">Likely customer questions checked</span>
+          </article>
+        </div>
+      </div>
+
+      <section class="block" aria-labelledby="q-heading">
+        <div class="block-head">
+          <h3 id="q-heading">Likely customer questions</h3>
+          <p>Each card shows a question a local customer may ask an AI tool, and a sample answer.</p>
+        </div>
+        <div id="question-list" class="question-list" data-fx-reveal></div>
+      </section>
+
+      <section class="block" aria-labelledby="tips-heading">
+        <div class="block-head">
+          <h3 id="tips-heading">Tips to improve your visibility</h3>
+          <p>Start with the first tip. Each one helps AI tools find and trust your business.</p>
+        </div>
+        <ol id="tips-list" class="tips-list" data-fx-reveal></ol>
+      </section>
+
+      <section class="plug-in card" aria-labelledby="plug-heading">
+        <h3 id="plug-heading">Where a real AI check plugs in</h3>
+        <p>
+          This demo builds the customer questions for real and shows sample answers.
+          It does not call an AI service, so it needs no keys and costs nothing.
+        </p>
+        <ul>
+          <li><code>app.js → runCheck()</code> builds the question list for the business.</li>
+          <li><code>app.js → askAI()</code> returns the sample answer. That is the one function to replace.</li>
+          <li>To go live, point <code>askAI()</code> at your own server route or cloud function. Keep the free AI API key on that server, never in the page.</li>
+          <li>The report then checks each real answer for the business name and shows the true score.</li>
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Mobetta AI Visibility Check</strong> · Demo by Mobetta Digital · Joegetta Mobetta LLC, Gladstone MO</p>
+      <p class="footer-link-row">
+        <a href="https://joemobetta.com/mobetta-digital/" target="_blank" rel="noopener">See Mobetta Digital services at joemobetta.com →</a>
+      </p>
+      <p class="fine">Sample data only. AI answers shown here are illustrations, not real AI output.</p>
+    </div>
+  </footer>
+
+  <script src="./mobetta-effects.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

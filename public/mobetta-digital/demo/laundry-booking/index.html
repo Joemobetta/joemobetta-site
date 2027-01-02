@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FreshFold — Laundry pickup &amp; delivery in Springfield</title>
+  <meta name="description" content="Book laundry pickup and delivery in Springfield. Choose wash &amp; fold or dry cleaning, pick your times, and see your price before you book.">
+  <meta name="theme-color" content="#0E2E22">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23E7AD3C'/%3E%3Cpath d='M11 26c3-2 5-2 8 0s5 2 10 0M11 31c3-2 5-2 8 0s5 2 10 0M20 8l1.9 5.1L27 15l-5.1 1.9L20 22l-1.9-5.1L13 15l5.1-1.9L20 8z' fill='none' stroke='%230E2E22' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="stylesheet" href="./assets/effects.css">
+</head>
+<body>
+
+  <!-- Inline icon sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-basket" viewBox="0 0 24 24"><path d="M4 9h16l-1.5 9.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5L4 9Z"/><path d="M8 9V6.5a4 4 0 0 1 8 0V9"/><path d="M9.5 13.5v3M14.5 13.5v3"/></symbol>
+    <symbol id="i-hanger" viewBox="0 0 24 24"><path d="M12 6.5a2.2 2.2 0 1 1 2.2 2.2c-.9.3-2.2 1-2.2 2.3"/><path d="m12 11 8.2 5.4a1.4 1.4 0 0 1-.8 2.6H4.6a1.4 1.4 0 0 1-.8-2.6L12 11Z"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11V16H3z"/><path d="M14 9.5h3.6l3.4 3.2V16h-7z"/><circle cx="7" cy="17.4" r="1.8"/><circle cx="17" cy="17.4" r="1.8"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M5.5 15a8 8 0 1 0 .7-7.5L4 10"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></symbol>
+    <symbol id="i-orders" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M9 10h6M9 14h6M9 18h3"/></symbol>
+    <symbol id="i-waves" viewBox="0 0 24 24"><path d="M3 8c3-2.5 6-2.5 9 0s6 2.5 9 0M3 13c3-2.5 6-2.5 9 0s6 2.5 9 0M3 18c3-2.5 6-2.5 9 0s6 2.5 9 0"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <a href="#/" class="brand" aria-label="FreshFold home">
+          <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#E7AD3C"/><path d="M10.5 25.5c3-2 5.5-2 8.5 0s5.5 2 10.5 0M10.5 30.5c3-2 5.5-2 8.5 0s5.5 2 10.5 0M20 7.5l2 5.4 5.4 2-5.4 2-2 5.4-2-5.4-5.4-2 5.4-2 2-5.4Z" fill="none" stroke="#0E2E22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+          <span class="brand-name">Fresh<em>Fold</em></span>
+        </a>
+        <a class="brand-byline" href="https://joemobetta.com/mobetta-digital/" target="_blank" rel="noopener">Demo by <strong>Mobetta Digital</strong></a>
+      </div>
+      <nav class="site-nav" aria-label="Main">
+        <a class="nav-link" href="#/book" data-scroll="booking">Book a pickup</a>
+        <a class="nav-link" href="#/how-it-works" data-scroll="how-it-works">How it works</a>
+        <a class="nav-owner" href="#/owner">Owner dashboard <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- ============================== CUSTOMER VIEW ============================== -->
+    <div id="homeView" class="view">
+
+      <section class="hero" data-fx-am>
+        <div class="fx-am__bg" aria-hidden="true">
+          <span class="fx-am__blob fx-am__blob--a"></span>
+          <span class="fx-am__blob fx-am__blob--b"></span>
+          <span class="fx-am__blob fx-am__blob--c"></span>
+          <span class="fx-am__grain"></span>
+        </div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow eyebrow-gold">Laundry pickup &amp; delivery in Springfield</p>
+            <h1 class="hero-title" data-fx-headline="Laundry day, | off your list." data-mark="off,your,list">Laundry day,<br><em>off your list.</em></h1>
+            <p class="hero-lede">Fresh wash &amp; fold and dry cleaning, picked up from your door and delivered back crisp. Book in about a minute.</p>
+            <div class="hero-actions">
+              <a href="#/book" class="btn btn-gold btn-lg" data-scroll="booking">Book a pickup <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+              <a href="#/how-it-works" class="btn btn-outline-light btn-lg" data-scroll="how-it-works">How it works</a>
+            </div>
+            <ul class="hero-points">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Free pickup &amp; delivery</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Next-day delivery available</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>No payment today</li>
+            </ul>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-photo">
+              <img src="./assets/img/hero-laundry.jpg" alt="A basket of folded laundry on a sunlit doorstep beside a deep green front door" width="1184" height="880">
+            </div>
+            <div class="floating-card floating-free">
+              <span class="floating-icon" aria-hidden="true"><svg><use href="#i-truck"/></svg></span>
+              <span class="floating-copy"><strong>Free pickup &amp; delivery</strong><small>On every order</small></span>
+            </div>
+            <div class="floating-card floating-rate">
+              <small>Wash &amp; fold from</small>
+              <strong>$2.25<span>/lb</span></strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="booking-section" id="booking">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Book a pickup</p>
+            <h2>Three steps to fresh laundry.</h2>
+            <p class="section-lede">Pick a service, choose your pickup and delivery times, and tell us where to stop.</p>
+            <p class="sample-note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>Sample prices are placeholders for this demo.</span></p>
+          </div>
+
+          <form class="booking-grid" id="bookingForm" novalidate>
+            <div class="flow-main">
+              <ol class="stepper" id="stepper" aria-label="Booking steps">
+                <li class="stepper-item is-current" data-step="1" aria-current="step"><span class="stepper-num">1</span><span class="stepper-label">Service</span></li>
+                <li class="stepper-item" data-step="2"><span class="stepper-num">2</span><span class="stepper-label">Schedule</span></li>
+                <li class="stepper-item" data-step="3"><span class="stepper-num">3</span><span class="stepper-label">Address</span></li>
+              </ol>
+
+              <div class="form-alert" id="formAlert" role="alert" hidden></div>
+
+              <!-- Step 1 -->
+              <section class="step-panel" data-panel="1" aria-labelledby="step1Title">
+                <div class="step-head">
+                  <p class="step-kicker">Step 1 of 3</p>
+                  <h3 class="step-title" id="step1Title" tabindex="-1">What are we cleaning?</h3>
+                  <p class="step-text">Choose a service and tell us about how much you have. You can change it before you book.</p>
+                </div>
+
+                <div class="service-options" role="radiogroup" aria-label="Service" data-fx-spc>
+                  <label class="service-card">
+                    <input class="service-radio" type="radio" name="service" value="washfold" checked>
+                    <span class="service-content fx-spc__card">
+                      <span class="service-top">
+                        <span class="service-icon" aria-hidden="true"><svg><use href="#i-basket"/></svg></span>
+                        <span class="service-tag">Most popular</span>
+                      </span>
+                      <span class="service-name">Wash &amp; fold</span>
+                      <span class="service-desc">Everyday laundry, washed, dried and folded neatly.</span>
+                      <span class="service-rate"><strong>$2.25</strong> / lb</span>
+                      <span class="service-check" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+                    </span>
+                  </label>
+                  <label class="service-card">
+                    <input class="service-radio" type="radio" name="service" value="drycleaning">
+                    <span class="service-content fx-spc__card">
+                      <span class="service-top">
+                        <span class="service-icon" aria-hidden="true"><svg><use href="#i-hanger"/></svg></span>
+                      </span>
+                      <span class="service-name">Dry cleaning</span>
+                      <span class="service-desc">Suits, dresses, coats and delicate pieces, cleaned with care.</span>
+                      <span class="service-rate"><strong>$6.50</strong> / item</span>
+                      <span class="service-check" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+                    </span>
+                  </label>
+                </div>
+
+                <div class="qty-panel" id="washfoldQtyPanel">
+                  <div class="qty-copy">
+                    <label for="washfoldQty" class="field-label">Estimated weight</label>
+                    <p class="field-hint">8 lb minimum. We confirm the exact weight at pickup.</p>
+                  </div>
+                  <div class="qty-controls">
+                    <div class="stepper-input">
+                      <button type="button" class="qty-btn" data-qty-step="-1" data-qty-target="washfoldQty" aria-label="Decrease estimated weight">−</button>
+                      <input id="washfoldQty" class="qty-input" type="number" inputmode="numeric" min="8" max="100" step="1" value="10" aria-describedby="washfoldQtyError">
+                      <span class="qty-unit" id="washfoldQtyUnit">lb</span>
+                      <button type="button" class="qty-btn" data-qty-step="1" data-qty-target="washfoldQty" aria-label="Increase estimated weight">+</button>
+                    </div>
+                  </div>
+                  <div class="qty-presets" aria-label="Quick weight choices">
+                    <button type="button" class="chip" data-qty-preset="8" data-qty-target="washfoldQty">8 lb</button>
+                    <button type="button" class="chip" data-qty-preset="12" data-qty-target="washfoldQty">12 lb</button>
+                    <button type="button" class="chip" data-qty-preset="16" data-qty-target="washfoldQty">16 lb</button>
+                    <button type="button" class="chip" data-qty-preset="20" data-qty-target="washfoldQty">20 lb</button>
+                  </div>
+                  <p class="field-error" id="washfoldQtyError" hidden></p>
+                </div>
+
+                <div class="qty-panel" id="drycleaningQtyPanel" hidden>
+                  <div class="qty-copy">
+                    <label for="drycleaningQty" class="field-label">Number of items</label>
+                    <p class="field-hint">Suits, dresses, coats and more. We confirm the count at pickup.</p>
+                  </div>
+                  <div class="qty-controls">
+                    <div class="stepper-input">
+                      <button type="button" class="qty-btn" data-qty-step="-1" data-qty-target="drycleaningQty" aria-label="Decrease number of items">−</button>
+                      <input id="drycleaningQty" class="qty-input" type="number" inputmode="numeric" min="1" max="30" step="1" value="3" aria-describedby="drycleaningQtyError">
+                      <span class="qty-unit" id="drycleaningQtyUnit">items</span>
+                      <button type="button" class="qty-btn" data-qty-step="1" data-qty-target="drycleaningQty" aria-label="Increase number of items">+</button>
+                    </div>
+                  </div>
+                  <div class="qty-presets" aria-label="Quick item choices">
+                    <button type="button" class="chip" data-qty-preset="1" data-qty-target="drycleaningQty">1 item</button>
+                    <button type="button" class="chip" data-qty-preset="3" data-qty-target="drycleaningQty">3 items</button>
+                    <button type="button" class="chip" data-qty-preset="5" data-qty-target="drycleaningQty">5 items</button>
+                    <button type="button" class="chip" data-qty-preset="10" data-qty-target="drycleaningQty">10 items</button>
+                  </div>
+                  <p class="field-error" id="drycleaningQtyError" hidden></p>
+                </div>
+              </section>
+
+              <!-- Step 2 -->
+              <section class="step-panel" data-panel="2" aria-labelledby="step2Title" hidden>
+                <div class="step-head">
+                  <p class="step-kicker">Step 2 of 3</p>
+                  <h3 class="step-title" id="step2Title" tabindex="-1">Pick your pickup and delivery times.</h3>
+                  <p class="step-text">Pickup takes just a couple of minutes. Choose a delivery day from the next day up to a week later.</p>
+                </div>
+
+                <p class="step-tip">
+                  <svg aria-hidden="true"><use href="#i-calendar"/></svg>
+                  <span>Two-hour windows keep your day flexible. Pickup and delivery are always free.</span>
+                </p>
+
+                <div class="schedule-grid">
+                  <div class="schedule-card" role="group" aria-labelledby="pickupLegend">
+                    <p class="schedule-head" id="pickupLegend"><span class="schedule-icon" aria-hidden="true"><svg><use href="#i-basket"/></svg></span> Pickup</p>
+                    <div class="field">
+                      <label class="field-label" for="pickupDate">Pickup day</label>
+                      <div class="select-wrap">
+                        <select id="pickupDate" name="pickupDate" aria-describedby="pickupDateError"></select>
+                        <svg aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                      </div>
+                      <p class="field-error" id="pickupDateError" hidden></p>
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="pickupWindow">Pickup time window</label>
+                      <div class="select-wrap">
+                        <select id="pickupWindow" name="pickupWindow" aria-describedby="pickupWindowError"></select>
+                        <svg aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                      </div>
+                      <p class="field-error" id="pickupWindowError" hidden></p>
+                    </div>
+                  </div>
+
+                  <div class="schedule-card is-delivery" role="group" aria-labelledby="deliveryLegend">
+                    <p class="schedule-head" id="deliveryLegend"><span class="schedule-icon" aria-hidden="true"><svg><use href="#i-truck"/></svg></span> Delivery</p>
+                    <div class="field">
+                      <label class="field-label" for="deliveryDate">Delivery day</label>
+                      <div class="select-wrap">
+                        <select id="deliveryDate" name="deliveryDate" aria-describedby="deliveryDateError"></select>
+                        <svg aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                      </div>
+                      <p class="field-error" id="deliveryDateError" hidden></p>
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="deliveryWindow">Delivery time window</label>
+                      <div class="select-wrap">
+                        <select id="deliveryWindow" name="deliveryWindow" aria-describedby="deliveryWindowError"></select>
+                        <svg aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                      </div>
+                      <p class="field-error" id="deliveryWindowError" hidden></p>
+                    </div>
+                    <p class="schedule-note" id="deliveryHint">Earliest delivery is the day after pickup. You can choose up to 7 days later.</p>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Step 3 -->
+              <section class="step-panel" data-panel="3" aria-labelledby="step3Title" hidden>
+                <div class="step-head">
+                  <p class="step-kicker">Step 3 of 3</p>
+                  <h3 class="step-title" id="step3Title" tabindex="-1">Where should we pick up?</h3>
+                  <p class="step-text">Tell us who to ask for and where to find your laundry. We will text you when the driver is close.</p>
+                </div>
+
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="field-label" for="fullName">Full name</label>
+                    <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="Jordan Lee" aria-describedby="fullNameError">
+                    <p class="field-error" id="fullNameError" hidden></p>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="phone">Phone</label>
+                    <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(816) 555-0134" aria-describedby="phoneError">
+                    <p class="field-error" id="phoneError" hidden></p>
+                  </div>
+                  <div class="field field-full">
+                    <label class="field-label" for="email">Email</label>
+                    <input id="email" name="email" type="email" autocomplete="email" placeholder="jordan@example.com" aria-describedby="emailError">
+                    <p class="field-error" id="emailError" hidden></p>
+                  </div>
+                  <div class="field field-full">
+                    <label class="field-label" for="street">Street address</label>
+                    <input id="street" name="street" type="text" autocomplete="address-line1" placeholder="1234 NE 72nd St" aria-describedby="streetError">
+                    <p class="field-error" id="streetError" hidden></p>
+                  </div>
+                  <div class="field field-full">
+                    <label class="field-label" for="apt">Apartment, suite, etc. <span class="optional">Optional</span></label>
+                    <input id="apt" name="apt" type="text" autocomplete="address-line2" placeholder="Apt 2B">
+                  </div>
+                  <div class="field field-full">
+                    <div class="city-row">
+                      <div class="field">
+                        <label class="field-label" for="city">City</label>
+                        <input id="city" name="city" type="text" autocomplete="address-level2" value="Springfield" aria-describedby="cityError">
+                        <p class="field-error" id="cityError" hidden></p>
+                      </div>
+                      <div class="field">
+                        <label class="field-label" for="state">State</label>
+                        <input id="state" name="state" type="text" autocomplete="address-level1" value="" maxlength="2" autocapitalize="characters" spellcheck="false" aria-describedby="stateError">
+                        <p class="field-error" id="stateError" hidden></p>
+                      </div>
+                      <div class="field">
+                        <label class="field-label" for="zip">ZIP code</label>
+                        <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="64118" maxlength="5" aria-describedby="zipError">
+                        <p class="field-error" id="zipError" hidden></p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="field field-full">
+                    <label class="field-label" for="notes">Pickup notes <span class="optional">Optional</span></label>
+                    <textarea id="notes" name="notes" rows="2" placeholder="Gate code, porch, where to find the bag..."></textarea>
+                  </div>
+                </div>
+
+                <p class="privacy-note">
+                  <svg aria-hidden="true"><use href="#i-shield"/></svg>
+                  <span>This demo saves your order only in this browser. Nothing is sent to a server, and no payment is taken.</span>
+                </p>
+              </section>
+            </div>
+
+            <aside class="flow-side" aria-label="Order estimate and actions">
+              <div class="summary-card">
+                <div class="summary-head">
+                  <span class="summary-kicker">Your estimate</span>
+                  <span class="summary-flag">No payment today</span>
+                </div>
+                <p class="summary-total" id="summaryTotal">$22.50</p>
+                <p class="summary-caption" id="summaryCaption">10 lb × $2.25 / lb</p>
+
+                <dl class="summary-rows">
+                  <div class="summary-row">
+                    <dt>Service</dt>
+                    <dd id="summaryService">Wash &amp; fold</dd>
+                  </div>
+                  <div class="summary-row">
+                    <dt>Pickup</dt>
+                    <dd><span id="summaryPickupDay">—</span><span class="summary-sub is-missing" id="summaryPickupTime">Choose a time window</span></dd>
+                  </div>
+                  <div class="summary-row">
+                    <dt>Delivery</dt>
+                    <dd><span id="summaryDeliveryDay">—</span><span class="summary-sub is-missing" id="summaryDeliveryTime">Choose a time window</span></dd>
+                  </div>
+                  <div class="summary-row">
+                    <dt>Pickup &amp; delivery</dt>
+                    <dd class="summary-free">Free</dd>
+                  </div>
+                </dl>
+
+                <p class="summary-note">
+                  <svg aria-hidden="true"><use href="#i-info"/></svg>
+                  <span>Final price is confirmed when we weigh or count your items at pickup.</span>
+                </p>
+
+                <div class="summary-actions">
+                  <button type="submit" class="btn btn-gold btn-block" id="primaryAction">
+                    <span id="primaryActionLabel">Continue to schedule</span>
+                    <svg aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                  </button>
+                  <button type="button" class="btn btn-ghost-light btn-block" id="backAction" hidden>
+                    <svg aria-hidden="true"><use href="#i-arrow-left"/></svg>
+                    <span id="backActionLabel">Back to service</span>
+                  </button>
+                </div>
+
+                <p class="summary-foot">
+                  <svg aria-hidden="true"><use href="#i-shield"/></svg>
+                  <span>No card needed. This demo saves orders in this browser only.</span>
+                </p>
+              </div>
+            </aside>
+          </form>
+        </div>
+      </section>
+
+      <section class="how-section" id="how-it-works">
+        <div class="container">
+          <div class="section-heading section-heading-split">
+            <div>
+              <p class="eyebrow">How it works</p>
+              <h2>From doorstep to fresh, and back again.</h2>
+            </div>
+            <p class="section-aside">Serving Springfield and nearby neighborhoods.</p>
+          </div>
+
+          <div class="how-grid fx-reveal" data-fx-reveal>
+            <article class="how-card fx-reveal__item" data-reveal-item style="--i: 0">
+              <span class="how-num" aria-hidden="true">01</span>
+              <span class="how-icon" aria-hidden="true"><svg><use href="#i-calendar"/></svg></span>
+              <h3>Pick your times</h3>
+              <p>Choose wash &amp; fold or dry cleaning. Then pick a pickup window and a delivery window that fit your day.</p>
+            </article>
+            <article class="how-card fx-reveal__item" data-reveal-item style="--i: 1">
+              <span class="how-num" aria-hidden="true">02</span>
+              <span class="how-icon" aria-hidden="true"><svg><use href="#i-waves"/></svg></span>
+              <h3>We collect &amp; clean</h3>
+              <p>We pick up your laundry at your door, weigh or count it, and confirm your final price.</p>
+            </article>
+            <article class="how-card fx-reveal__item" data-reveal-item style="--i: 2">
+              <span class="how-num" aria-hidden="true">03</span>
+              <span class="how-icon" aria-hidden="true"><svg><use href="#i-truck"/></svg></span>
+              <h3>Delivered fresh</h3>
+              <p>Your laundry comes back neatly folded or pressed, right to your door in your chosen window.</p>
+            </article>
+          </div>
+
+          <div class="how-cta">
+            <p>Ready when you are.</p>
+            <a href="#/book" class="btn btn-gold" data-scroll="booking">Book a pickup <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================== OWNER VIEW ============================== -->
+    <section id="ownerView" class="view owner-view" hidden aria-labelledby="ownerTitle">
+      <div class="container">
+        <div class="owner-hero">
+          <div class="owner-hero-copy">
+            <p class="eyebrow eyebrow-gold">Owner dashboard</p>
+            <h1 id="ownerTitle">Orders at a glance.</h1>
+            <p id="ownerSummary">Loading orders...</p>
+          </div>
+          <div class="owner-hero-side">
+            <span class="demo-pill"><span class="demo-dot" aria-hidden="true"></span> Demo data · saved in this browser</span>
+            <button type="button" class="btn btn-outline-light btn-sm" id="resetDemoBtn">
+              <svg aria-hidden="true"><use href="#i-refresh"/></svg>
+              Reset demo data
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="ownerStats" aria-label="Order statistics"></div>
+
+        <div class="orders-panel">
+          <div class="orders-toolbar">
+            <div class="filter-tabs" id="ownerTabs" role="tablist" aria-label="Filter orders by status"></div>
+            <label class="search-box">
+              <svg aria-hidden="true"><use href="#i-search"/></svg>
+              <span class="sr-only">Search orders</span>
+              <input type="search" id="ownerSearch" placeholder="Search name or order #" autocomplete="off">
+            </label>
+          </div>
+          <div class="orders-head" aria-hidden="true">
+            <span>Order</span>
+            <span>Service</span>
+            <span>Pickup</span>
+            <span>Delivery</span>
+            <span>Estimate</span>
+            <span>Status</span>
+          </div>
+          <div class="orders-list" id="ownerOrders"></div>
+          <p class="orders-hint" id="ordersHint"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== ORDER CONFIRMATION VIEW ============================== -->
+    <section id="orderView" class="view order-view" hidden aria-label="Order confirmation"></section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#/" class="brand brand-light" aria-label="FreshFold home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#E7AD3C"/><path d="M10.5 25.5c3-2 5.5-2 8.5 0s5.5 2 10.5 0M10.5 30.5c3-2 5.5-2 8.5 0s5.5 2 10.5 0M20 7.5l2 5.4 5.4 2-5.4 2-2 5.4-2-5.4-5.4-2 5.4-2 2-5.4Z" fill="none" stroke="#0E2E22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="brand-name">Fresh<em>Fold</em></span>
+        </a>
+        <p>Laundry pickup &amp; delivery, made simple. Currently serving Springfield and nearby neighborhoods.</p>
+        <p class="footer-credit">A portfolio demo by Mobetta Digital. Sample prices are placeholders.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#/book" data-scroll="booking">Book a pickup</a>
+        <a href="#/how-it-works" data-scroll="how-it-works">How it works</a>
+        <a href="#/owner">Owner dashboard</a>
+        <a href="#/" id="footerTrack" hidden>Track latest order</a>
+        <a class="footer-portfolio" href="https://joemobetta.com/mobetta-digital/" target="_blank" rel="noopener">Mobetta Digital services <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="footerYear">2027</span> FreshFold. A demo by Mobetta Digital.</p>
+      <p>Demo only · orders stay in this browser</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/app.js" defer></script>
+  <script src="./assets/effects.js" defer></script>
+</body>
+</html>

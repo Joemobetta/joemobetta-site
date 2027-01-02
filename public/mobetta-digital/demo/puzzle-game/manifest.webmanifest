@@ -1,0 +1,72 @@
+{
+  "name": "Posy Pegs — Cozy Flower Sort",
+  "short_name": "Posy Pegs",
+  "description": "A calm flower sorting puzzle. Move blooms between pegs until every peg holds one kind. Play offline.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#FFF6E5",
+  "theme_color": "#FFF6E5",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["games", "puzzle"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/title.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Posy Pegs start screen with a Demo by Mobetta Digital chip and a link to more Mobetta Digital work."
+    },
+    {
+      "src": "screenshots/gameplay.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Sorting blooms: one peg is in bloom, a bloom is lifted, and two pegs glow as valid places to drop it."
+    },
+    {
+      "src": "screenshots/level.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Level 22 with six kinds of flowers, groups of four and two empty pegs."
+    },
+    {
+      "src": "screenshots/win.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Win screen with petal confetti, moves, best score and the next level button."
+    }
+  ]
+}

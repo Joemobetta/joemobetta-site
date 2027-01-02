@@ -1,0 +1,215 @@
+/* ==========================================================================
+   MoBetta Effects — local copy for the Mobetta AI Visibility Check demo
+   Source: https://mobetta-effects.pages.dev
+   Copied into this project so the page has no runtime dependency on that site.
+
+   Effects used (code adapted to this page's green, gold and cream palette):
+     1. Aurora Mesh (fx-am)        — soft drifting color clouds + fine grain
+     2. Staggered Headline (fx-hl) — hero title rises word by word
+     3. Reveal on Scroll (fx-reveal) — cards fade and lift as they enter view
+     4. Count Up Stats (fx-count)  — numbers count up when they enter view
+   Each effect keeps its reduced-motion fallback. No libraries.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Aurora Mesh — hero backdrop
+   -------------------------------------------------------------------------- */
+.fx-am,
+.fx-am *,
+.fx-am *::before,
+.fx-am *::after {
+  box-sizing: border-box;
+}
+
+.fx-am {
+  --mx: 0;
+  --my: 0;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0a2118;
+  color: var(--cream, #f3efe4);
+}
+
+.fx-am__bg {
+  position: absolute;
+  inset: -8%;
+  z-index: 0;
+  overflow: hidden;
+  transform: translate3d(calc(var(--mx) * 14px), calc(var(--my) * 10px), 0) scale(1.04);
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.fx-am__blob {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  filter: blur(58px);
+  opacity: 0.5;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+.fx-am__blob--a {
+  top: -18%;
+  right: -2%;
+  width: 46vmax;
+  height: 46vmax;
+  background: radial-gradient(circle at 42% 42%, #e7ad3c 0%, rgba(231, 173, 60, 0.42) 34%, transparent 68%);
+  animation: fx-am-drift-a 17s ease-in-out infinite alternate;
+  opacity: 0.34;
+}
+
+.fx-am__blob--b {
+  left: -12%;
+  bottom: -26%;
+  width: 46vmax;
+  height: 46vmax;
+  background: radial-gradient(circle at 50% 50%, #2f8a66 0%, rgba(47, 138, 102, 0.4) 34%, transparent 68%);
+  animation: fx-am-drift-b 21s ease-in-out infinite alternate;
+  opacity: 0.55;
+}
+
+.fx-am__blob--c {
+  left: 26%;
+  top: 18%;
+  width: 34vmax;
+  height: 34vmax;
+  background: radial-gradient(circle at 50% 50%, #f3efe4 0%, rgba(243, 239, 228, 0.3) 36%, transparent 68%);
+  animation: fx-am-drift-c 19s ease-in-out infinite alternate;
+  opacity: 0.12;
+}
+
+/* Fine grain, same SVG noise tile as the library effect. */
+.fx-am__grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.fx-am::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(ellipse 70% 70% at 50% 45%, transparent 20%, rgba(6, 20, 15, 0.5) 100%);
+  pointer-events: none;
+}
+
+@keyframes fx-am-drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-7%, 9%, 0) scale(1.12); }
+}
+
+@keyframes fx-am-drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.06); }
+  to { transform: translate3d(10%, -10%, 0) scale(0.94); }
+}
+
+@keyframes fx-am-drift-c {
+  from { transform: translate3d(-5%, 4%, 0) scale(0.95); }
+  to { transform: translate3d(8%, 8%, 0) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-am__bg { transform: none; transition: none; }
+  .fx-am__blob { animation: none; }
+}
+
+/* --------------------------------------------------------------------------
+   2. Staggered Headline — hero title words rise on load
+   -------------------------------------------------------------------------- */
+.fx-hl__mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.09em;
+  margin-bottom: -0.09em;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+.fx-hl__word {
+  display: inline-block;
+  transform-origin: 0 100%;
+  animation: fx-hl-rise 0.95s cubic-bezier(0.16, 0.84, 0.28, 1) both;
+  animation-delay: calc(var(--i, 0) * 85ms + 140ms);
+  will-change: transform;
+}
+
+.fx-hl__word--mark {
+  color: var(--gold, #e7ad3c);
+  font-style: italic;
+}
+
+@keyframes fx-hl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(112%) rotate(4deg) scale(0.96);
+  }
+  55% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-hl__word {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Reveal on Scroll — result cards fade and lift into place once
+   -------------------------------------------------------------------------- */
+/* Stagger order. Classes replace inline style attributes (a host rule). */
+.ri-0 { --i: 0; }
+.ri-1 { --i: 1; }
+.ri-2 { --i: 2; }
+.ri-3 { --i: 3; }
+.ri-4 { --i: 4; }
+.ri-5 { --i: 5; }
+.ri-6 { --i: 6; }
+.ri-7 { --i: 7; }
+.ri-8 { --i: 8; }
+.ri-9 { --i: 9; }
+
+.fx-reveal.is-ready [data-reveal-item] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 60ms);
+  will-change: opacity, transform;
+}
+
+.fx-reveal.is-ready [data-reveal-item].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-reveal.is-ready [data-reveal-item] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Count Up Stats — number styling helpers for the counting values
+   -------------------------------------------------------------------------- */
+[data-count-to] {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}

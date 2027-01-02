@@ -1,0 +1,269 @@
+/* ==========================================================================
+   FreshFold — local MoBetta Effects layer (customer side only)
+   Adapted from the MoBetta Effects library: https://mobetta-effects.pages.dev
+
+   1. Aurora Mesh ......... soft gold/green gradient blobs + grain in the hero
+   2. Staggered Headline ... hero title rises word by word
+   3. Reveal on Scroll ..... the three "How it works" cards ease in on scroll
+   4. Spotlight Cards ...... warm gold glow on the two service cards on hover
+
+   Everything is local. No effect code loads from another site.
+   Each effect has a prefers-reduced-motion fallback.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Aurora Mesh
+   -------------------------------------------------------------------------- */
+
+.hero {
+  --mx: 0;
+  --my: 0;
+}
+
+.hero .fx-am__bg {
+  position: absolute;
+  inset: -8%;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translate3d(calc(var(--mx) * 14px), calc(var(--my) * 10px), 0) scale(1.04);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
+}
+
+.hero .fx-am__blob {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  filter: blur(62px);
+  opacity: 0.5;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+.hero .fx-am__blob--a {
+  top: -18%;
+  right: -2%;
+  width: 46vmax;
+  height: 46vmax;
+  background: radial-gradient(circle at 42% 42%, rgba(231, 173, 60, 0.62) 0%, rgba(231, 173, 60, 0.22) 34%, transparent 68%);
+  animation: fx-am-drift-a 23s ease-in-out infinite alternate;
+}
+
+.hero .fx-am__blob--b {
+  left: -14%;
+  bottom: -30%;
+  width: 44vmax;
+  height: 44vmax;
+  background: radial-gradient(circle at 50% 50%, rgba(43, 126, 94, 0.62) 0%, rgba(43, 126, 94, 0.24) 36%, transparent 68%);
+  animation: fx-am-drift-b 27s ease-in-out infinite alternate;
+}
+
+.hero .fx-am__blob--c {
+  left: 36%;
+  top: 8%;
+  width: 32vmax;
+  height: 32vmax;
+  background: radial-gradient(circle at 50% 50%, rgba(243, 239, 228, 0.34) 0%, rgba(243, 239, 228, 0.12) 38%, transparent 70%);
+  animation: fx-am-drift-c 25s ease-in-out infinite alternate;
+  opacity: 0.3;
+}
+
+.hero .fx-am__grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.11;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+@keyframes fx-am-drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-7%, 9%, 0) scale(1.12); }
+}
+
+@keyframes fx-am-drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.06); }
+  to { transform: translate3d(10%, -10%, 0) scale(0.94); }
+}
+
+@keyframes fx-am-drift-c {
+  from { transform: translate3d(-5%, 4%, 0) scale(0.95); }
+  to { transform: translate3d(8%, 8%, 0) scale(1.1); }
+}
+
+@media (max-width: 760px) {
+  .hero .fx-am__blob {
+    filter: blur(44px);
+  }
+
+  .hero .fx-am__blob--c {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .fx-am__bg {
+    transform: none;
+    transition: none;
+  }
+
+  .hero .fx-am__blob {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Staggered Headline
+   Words are wrapped by effects.js. Without JavaScript, the plain heading shows.
+   -------------------------------------------------------------------------- */
+
+.hero-title .fx-hl__mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+.hero-title .fx-hl__word {
+  display: inline-block;
+  transform-origin: 0 100%;
+  animation: fx-hl-rise 0.85s cubic-bezier(0.16, 0.84, 0.28, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 100ms);
+  will-change: transform;
+}
+
+.hero-title .fx-hl__word--mark {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+@keyframes fx-hl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(112%) rotate(4deg) scale(0.96);
+  }
+  55% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .fx-hl__word {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Reveal on Scroll — the three "How it works" cards
+   effects.js adds .is-ready only when motion is welcome.
+   -------------------------------------------------------------------------- */
+
+.fx-reveal.is-ready .fx-reveal__item {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 85ms);
+  will-change: opacity, transform;
+}
+
+.fx-reveal.is-ready .fx-reveal__item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Keep the existing card hover lift once the reveal finishes. */
+.fx-reveal.is-ready .how-card.is-visible:hover {
+  transform: translateY(-4px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition-delay: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-reveal__item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .fx-reveal__item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Spotlight Cards — subtle hover glow on the two service cards
+   -------------------------------------------------------------------------- */
+
+.fx-spc__card {
+  --x: 50%;
+  --y: 40%;
+  --spot: 0;
+}
+
+.service-content.fx-spc__card {
+  overflow: hidden;
+}
+
+.service-content.fx-spc__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(circle 190px at var(--x) var(--y), rgba(231, 173, 60, 0.3), transparent 72%);
+  opacity: var(--spot);
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.service-content.fx-spc__card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(231, 173, 60, 0.85), transparent);
+  opacity: var(--spot);
+  pointer-events: none;
+}
+
+.service-content.fx-spc__card > *:not(.service-check) {
+  position: relative;
+  z-index: 1;
+}
+
+.service-content.fx-spc__card > .service-check {
+  z-index: 2;
+}
+
+.service-radio:focus-visible + .service-content.fx-spc__card {
+  --x: 50% !important;
+  --y: 28% !important;
+  --spot: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-content.fx-spc__card::before,
+  .service-content.fx-spc__card::after {
+    transition: none;
+  }
+}

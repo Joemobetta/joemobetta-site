@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-build="static">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mobetta Site Builder — Demo by Mobetta Digital</title>
+  <meta name="description" content="Guest demo by Mobetta Digital: pick a template, type your business details, and get a finished one-page website to download. Client sites start at a $500 flat fee.">
+  <meta name="theme-color" content="#0E2E22">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E2E22'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='900' text-anchor='middle' fill='%23E7AD3C'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./css/builder.css">
+  <link rel="stylesheet" href="./css/mobetta-effects.css">
+</head>
+<body class="view-edit">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">M</span>
+      <div class="brand-text">
+        <strong>Mobetta Site Builder</strong>
+        <small>Demo by Mobetta Digital</small>
+      </div>
+    </div>
+    <a class="toplink" href="https://joemobetta.com/mobetta-digital/" target="_blank" rel="noopener">Mobetta Digital website services <span aria-hidden="true">&#8599;</span></a>
+    <div class="mobtabs" role="tablist" aria-label="Builder view">
+      <button type="button" role="tab" data-tab="edit" class="on" aria-selected="true">Edit</button>
+      <button type="button" role="tab" data-tab="preview" aria-selected="false">Preview</button>
+    </div>
+    <div class="top-actions">
+      <button id="btnDownload" class="btn btn-gold" type="button">Download HTML</button>
+    </div>
+  </header>
+
+  <main class="app">
+    <section class="panel editor" id="editorPanel" aria-label="Website editor">
+      <div class="panel-scroll">
+        <section class="panel-hero" aria-labelledby="builderTitle">
+          <p class="fx-kicker"><span aria-hidden="true"></span>Demo by Mobetta Digital</p>
+          <h1 id="builderTitle" class="fx-hl__title" data-fx-headline="A finished website, ready in minutes." data-mark="minutes">A finished website, ready in minutes.</h1>
+          <p class="panel-hero__sub">Client sites like these are built by Mobetta Digital for a $500 flat fee.</p>
+        </section>
+
+        <p class="hint">Pick a template and type your details. The preview updates as you type.</p>
+
+        <nav class="examples" aria-label="Example sites">
+          <span class="examples__label">See the four example sites</span>
+          <div class="examples__links">
+            <a href="./examples/example-lawn.html" target="_blank" rel="noopener">Lawn care <span aria-hidden="true">&#8599;</span></a>
+            <a href="./examples/example-restaurant.html" target="_blank" rel="noopener">Restaurant <span aria-hidden="true">&#8599;</span></a>
+            <a href="./examples/example-salon.html" target="_blank" rel="noopener">Salon <span aria-hidden="true">&#8599;</span></a>
+            <a href="./examples/example-handyman.html" target="_blank" rel="noopener">Handyman <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </nav>
+
+        <div class="step">
+          <div class="step-head"><span class="num">1</span><h2>Choose a template</h2></div>
+          <p class="step-note">Each template starts with example content you can edit.</p>
+          <div class="tpl-grid" id="tplGrid"></div>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="num">2</span><h2>Your business</h2></div>
+          <label class="field"><span>Business name</span>
+            <input id="fName" type="text" maxlength="60" autocomplete="organization" placeholder="e.g. Fresh Cut Lawn Care">
+          </label>
+          <label class="field"><span>Tagline</span>
+            <input id="fTagline" type="text" maxlength="90" placeholder="A short line under your name">
+          </label>
+          <div class="row2">
+            <label class="field"><span>Phone</span>
+              <input id="fPhone" type="tel" maxlength="30" autocomplete="tel" placeholder="(417) 555-0100">
+            </label>
+            <label class="field"><span>Email</span>
+              <input id="fEmail" type="email" maxlength="80" autocomplete="email" placeholder="hello@yourbusiness.com">
+            </label>
+          </div>
+          <label class="field"><span>Address or service area</span>
+            <input id="fAddress" type="text" maxlength="90" placeholder="City, state or 'Serving ___'">
+          </label>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="num">3</span><h2>Services</h2></div>
+          <p class="step-note">Add up to 8. Each one becomes a card on your site.</p>
+          <div id="servicesList" class="svc-list"></div>
+          <button type="button" id="btnAddSvc" class="btn-add">+ Add a service</button>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="num">4</span><h2>Hours</h2></div>
+          <p class="step-note">Uncheck "Open" to show Closed for that day.</p>
+          <div id="hoursList" class="hours-list"></div>
+        </div>
+
+        <section class="mobetta-band fx-reveal" id="mobetta" aria-labelledby="mobettaTitle" data-fx-reveal>
+          <p class="fx-kicker"><span aria-hidden="true"></span>Demo by Mobetta Digital</p>
+          <h2 id="mobettaTitle">Like what you see?</h2>
+          <p class="band-lede">These four starter sites are the kind Mobetta Digital builds for small businesses: fast pages, clear calls to action, and a look that fits your brand.</p>
+          <ul class="band-points">
+            <li data-reveal-item>
+              <span class="band-dot" aria-hidden="true">&#10003;</span>
+              <div><strong>Client sites start at a $500 flat fee.</strong><p>One finished page, written around your services and ready to share.</p></div>
+            </li>
+            <li data-reveal-item>
+              <span class="band-dot" aria-hidden="true">&#10003;</span>
+              <div><strong>Made by Joe, not a ticket queue.</strong><p>You work directly with the person who builds your site.</p></div>
+            </li>
+            <li data-reveal-item>
+              <span class="band-dot" aria-hidden="true">&#10003;</span>
+              <div><strong>Your content stays yours.</strong><p>Download the HTML file and keep it. No lock-in.</p></div>
+            </li>
+          </ul>
+          <div class="band-stats" data-fx-count>
+            <div class="stat">
+              <span class="stat-num"><span class="stat-prefix">$</span><span data-count-to="500" data-count-duration="1500">500</span></span>
+              <span class="stat-label">Flat fee per site</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num"><span data-count-to="4" data-count-duration="1200">4</span></span>
+              <span class="stat-label">Starter templates</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num"><span data-count-to="1" data-count-duration="1000">1</span></span>
+              <span class="stat-label">Fast, single page</span>
+            </div>
+          </div>
+          <a class="btn btn-gold band-cta" href="https://joemobetta.com/mobetta-digital/" target="_blank" rel="noopener">See Mobetta Digital website services <span aria-hidden="true">&#8599;</span></a>
+          <p class="band-note">Guest demo: no login, no sign-up. Your edits stay in this browser.</p>
+        </section>
+
+        <p class="foot-note">Your work is saved in this browser. Download the HTML file to keep it.</p>
+      </div>
+    </section>
+
+    <section class="panel previewwrap" id="previewPanel" aria-label="Live preview">
+      <div class="ptoolbar">
+        <span class="ptitle"><span class="dotlive" aria-hidden="true"></span>Live preview</span>
+        <div class="seg" role="group" aria-label="Preview size">
+          <button type="button" data-view="desktop" class="on">Desktop</button>
+          <button type="button" data-view="phone">Phone</button>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <iframe id="preview" title="Website preview"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/renderer.js"></script>
+  <script src="./js/builder.js"></script>
+  <script src="./js/effects.js"></script>
+</body>
+</html>

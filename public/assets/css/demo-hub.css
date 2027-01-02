@@ -1,0 +1,46 @@
+/* ---------- Mobetta Digital demo hub ---------- */
+.demo-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.85rem;
+  margin: 0 0 0.9rem;
+}
+.demo-picker .field { flex: 1 1 280px; margin: 0; }
+.demo-picker .btn { flex: 0 0 auto; }
+
+.demo-note {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.demo-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.1rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.demo-index a {
+  font-weight: 700;
+  color: var(--forest);
+  text-decoration: none;
+  border-bottom: 2px solid rgba(231, 173, 60, 0.75);
+  padding-bottom: 2px;
+}
+.demo-index a:hover { color: var(--gold-dark); border-bottom-color: var(--gold-dark); }
+
+.demo-coming {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--gold);
+  border-radius: 16px;
+  padding: 1.4rem 1.5rem;
+}
+.demo-coming p:last-child { margin-bottom: 0; }
+
+@media (max-width: 640px) {
+  .demo-picker .btn { width: 100%; }
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Hour Salon — Look good. Feel even better.</title>
+<meta name="description" content="Look good. Feel even better.">
+<meta name="theme-color" content="#0E2E22">
+<meta property="og:title" content="Golden Hour Salon — Look good. Feel even better.">
+<meta property="og:description" content="Look good. Feel even better.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Golden Hour Salon","description":"Look good. Feel even better.","telephone":"(417) 555-0129","email":"hello@goldenhoursalon.com","address":{"@type":"PostalAddress","streetAddress":"48 Oak Street, Suite 2, Gladstone, MO"},"openingHours":["Mo 10:00-18:00","Tu 10:00-18:00","We 10:00-18:00","Th 10:00-20:00","Fr 10:00-20:00","Sa 09:00-16:00"]}</script>
+<style>
+:root{--green:#0E2E22;--green2:#164737;--green3:#0a2118;--gold:#E7AD3C;--gold2:#f1c368;--cream:#f3efe4;--paper:#fbf9f2;--ink:#13251d;--muted:#586960;--line:rgba(14,46,34,.13);--head:'Inter','Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;--body:'Inter','Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;--radius:22px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{font-family:var(--head);line-height:1.08;letter-spacing:-.02em;margin:0 0 .5em;font-weight:700;color:var(--ink)}
+h1{font-size:clamp(2.4rem,5.4vw,4.05rem)}
+h2{font-size:clamp(1.85rem,3.6vw,2.65rem)}
+h3{font-size:1.2rem;letter-spacing:-.01em;line-height:1.28}
+p{margin:0 0 1em}
+a{color:inherit;text-decoration:none}
+ul,dl,dd{margin:0;padding:0;list-style:none}
+::selection{background:var(--gold);color:var(--green)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.ico{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.75rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#8a6415;margin:0 0 1rem}
+.eyebrow::before{content:"";width:26px;height:2px;background:currentColor;border-radius:2px}
+.hero .eyebrow,.contact .eyebrow,.about .eyebrow{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.92rem 1.55rem;border-radius:999px;font-weight:700;font-size:.98rem;line-height:1;border:1.5px solid transparent;transition:transform .15s,background-color .15s,border-color .15s,color .15s;cursor:pointer;font-family:var(--body)}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:#1c1608}
+.btn-gold:hover{background:var(--gold2)}
+.btn-ghost{border-color:rgba(243,239,228,.4);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-sm{padding:.68rem 1.05rem;font-size:.9rem}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(14,46,34,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--cream);border-bottom:1px solid rgba(231,173,60,.2)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+.brand{display:inline-flex;align-items:center;gap:.7rem;font-weight:800;font-size:1.08rem;letter-spacing:-.01em;min-width:0}
+.mono{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--gold);color:var(--green);font-weight:900;font-size:1.08rem;font-family:var(--body);flex:none}
+.bname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.navlinks{display:flex;gap:30px;font-size:.95rem;font-weight:600;color:rgba(243,239,228,.82)}
+.navlinks a{transition:color .15s}
+.navlinks a:hover{color:var(--gold)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:var(--cream);background:radial-gradient(900px 520px at 84% 6%,rgba(231,173,60,.2),transparent 62%),linear-gradient(155deg,var(--green2),var(--green) 55%,var(--green3))}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:56px;align-items:center;padding:92px 0 100px}
+.hero-copy{position:relative;z-index:1;min-width:0}
+.hero h1{color:var(--cream);margin-bottom:.35em;overflow-wrap:break-word}
+.tagline{font-size:clamp(1.12rem,1.7vw,1.32rem);color:rgba(243,239,228,.82);max-width:36ch;margin-bottom:2rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:2.3rem}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.95rem;color:rgba(243,239,228,.78)}
+.hero-meta span{display:inline-flex;align-items:center;gap:.5rem;min-width:0}
+.hero-meta .ico{color:var(--gold);width:1.05em;height:1.05em}
+.hero-art{position:relative;min-width:0}
+.hero-art svg{width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.28))}
+
+/* sections */
+.sec{padding:92px 0}
+.sec-head{max-width:660px;margin-bottom:44px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head.center .eyebrow::before{display:none}
+.sec-head h2{margin-bottom:.35em}
+.lead{color:var(--muted);font-size:1.08rem;margin:0}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:20px}
+.svc{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;box-shadow:0 1px 0 rgba(14,46,34,.03),0 14px 30px -22px rgba(14,46,34,.28);transition:transform .18s,box-shadow .18s}
+.svc:hover{transform:translateY(-3px);box-shadow:0 22px 40px -24px rgba(14,46,34,.4)}
+.svc-ico{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:rgba(231,173,60,.2);color:#7a5a12;margin-bottom:18px;flex:none}
+.svc-ico .ico{width:24px;height:24px}
+.svc h3{margin-bottom:.4em}
+.svc p{color:var(--muted);font-size:.97rem;margin:0}
+
+/* about */
+.about{background:var(--paper)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about-copy p{color:var(--muted);font-size:1.06rem;margin:0}
+.points{display:grid;gap:14px}
+.points li{display:flex;gap:14px;align-items:flex-start;background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.points .dot{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:var(--gold);flex:none}
+.points .dot .ico{width:17px;height:17px}
+.points h3{font-size:1.02rem;margin:0 0 .15em}
+.points p{color:var(--muted);font-size:.93rem;margin:0}
+
+/* hours */
+.hours-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.hours-copy p{color:var(--muted);margin:0}
+.hours-card{background:var(--green);color:var(--cream);border-radius:26px;padding:34px 36px;box-shadow:0 30px 60px -36px rgba(14,46,34,.6);position:relative;overflow:hidden}
+.hours-card::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(231,173,60,.28),transparent 70%);pointer-events:none}
+.hours-head{display:flex;align-items:center;gap:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--gold);margin-bottom:14px}
+.hours-head .ico{width:18px;height:18px}
+.hrow{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px dashed rgba(243,239,228,.18);font-size:1rem}
+.hrow:last-child{border-bottom:0;padding-bottom:0}
+.hrow dt{font-weight:600;color:rgba(243,239,228,.78)}
+.hrow dd{margin:0;font-weight:700;color:var(--cream);font-variant-numeric:tabular-nums;text-align:right}
+.hrow.closed dd{color:rgba(243,239,228,.45);font-weight:600}
+.hrow.today dt,.hrow.today dd{color:var(--gold)}
+
+/* contact */
+.contact{background:radial-gradient(800px 420px at 15% 0%,rgba(231,173,60,.16),transparent 60%),linear-gradient(160deg,var(--green2),var(--green3));color:var(--cream)}
+.contact .sec-head{color:var(--cream)}
+.contact h2{color:var(--cream)}
+.contact .lead{color:rgba(243,239,228,.82)}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:34px}
+.ccard{display:flex;gap:16px;align-items:flex-start;padding:24px;border-radius:20px;background:rgba(243,239,228,.06);border:1px solid rgba(243,239,228,.14);transition:border-color .15s,background-color .15s;min-width:0}
+a.ccard:hover{border-color:rgba(231,173,60,.6);background:rgba(243,239,228,.09)}
+.ccard .svc-ico{margin:0;background:rgba(231,173,60,.18);color:var(--gold)}
+.ccard small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.3em}
+.ccard strong{display:block;font-size:1.03rem;line-height:1.4;overflow-wrap:anywhere;color:var(--cream);font-weight:700}
+.contact-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* footer */
+.foot{background:var(--green3);color:rgba(243,239,228,.72);padding:52px 0 26px;font-size:.94rem}
+.foot-in{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid rgba(243,239,228,.1);margin-bottom:22px}
+.foot .brand{color:var(--cream);margin-bottom:.6rem}
+.foot-tag{margin:0;max-width:36ch}
+.foot-links{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:flex-start;font-weight:600}
+.foot-links a:hover{color:var(--gold)}
+.foot-base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.84rem;color:rgba(243,239,228,.5)}
+
+/* responsive */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:40px;padding:64px 0 72px}
+  .hero-art{max-width:420px;margin-inline:auto;width:100%}
+}
+@media(max-width:820px){
+  .navlinks{display:none}
+  .about-grid{grid-template-columns:1fr;gap:34px}
+}
+@media(max-width:860px){
+  .hours-grid{grid-template-columns:1fr;gap:30px}
+}
+@media(max-width:640px){
+  .wrap{width:min(1120px,100% - 36px)}
+  .sec{padding:68px 0}
+  .svc{padding:24px 22px}
+  .hours-card{padding:28px 24px}
+  .nav-in{height:64px;gap:12px}
+  .nav-cta-text{display:none}
+  .btn{padding:.88rem 1.35rem}
+  .contact-cta .btn{flex:1 1 auto}
+  .hero-meta{gap:8px 18px}
+}
+
+.t-salon{--head:'Georgia','Times New Roman',serif}
+.t-salon h1,.t-salon h2{font-weight:600;letter-spacing:-.01em}
+.t-salon .hero{background:radial-gradient(720px 460px at 86% 18%,rgba(231,173,60,.3),transparent 65%),linear-gradient(160deg,#fbf8f0,var(--cream) 60%,#eae1cc);color:var(--ink)}
+.t-salon .hero h1{color:var(--green)}
+.t-salon .hero .eyebrow{color:#8a6415}
+.t-salon .tagline{color:#4b5b53}
+.t-salon .hero .btn-ghost{border-color:rgba(14,46,34,.28);color:var(--green)}
+.t-salon .hero .btn-ghost:hover{border-color:var(--green);background:rgba(14,46,34,.05);color:var(--green)}
+.t-salon .hero-meta{color:#4b5b53}
+.t-salon .hero-meta .ico{color:#8a6415}
+.t-salon .hero-art svg{filter:drop-shadow(0 26px 34px rgba(14,46,34,.18))}
+.t-salon .svc-grid{grid-template-columns:repeat(2,1fr);counter-reset:svc}
+.t-salon .svc{position:relative;border-radius:18px}
+.t-salon .svc-ico{display:none}
+.t-salon .svc::before{counter-increment:svc;content:"0" counter(svc);display:block;font-family:'Georgia',serif;font-size:1.7rem;line-height:1;color:#c08a20;margin-bottom:14px}
+.t-salon .about{background:var(--green);color:var(--cream)}
+.t-salon .about h2{color:var(--cream)}
+.t-salon .about-copy p{color:rgba(243,239,228,.82)}
+.t-salon .points li{background:rgba(243,239,228,.07);border-color:rgba(243,239,228,.14)}
+.t-salon .points h3{color:var(--cream)}
+.t-salon .points p{color:rgba(243,239,228,.72)}
+.t-salon .points .dot{background:var(--gold);color:var(--green)}
+.t-salon .hours-card{background:var(--paper);color:var(--ink);border:1.5px solid rgba(231,173,60,.65);box-shadow:0 26px 50px -34px rgba(14,46,34,.35)}
+.t-salon .hours-card::after{display:none}
+.t-salon .hours-head{color:#8a6415}
+.t-salon .hrow{border-color:rgba(14,46,34,.13)}
+.t-salon .hrow dt{color:var(--muted)}
+.t-salon .hrow dd{color:var(--ink)}
+.t-salon .hrow.closed dd{color:#98a39c}
+.t-salon .hrow.today dt,.t-salon .hrow.today dd{color:#a3751a}
+@media(max-width:760px){.t-salon .svc-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="t-salon">
+<header class="nav" id="top"><div class="wrap nav-in"><a class="brand" href="#top" aria-label="Golden Hour Salon"><span class="mono">G</span><span class="bname">Golden Hour Salon</span></a><nav class="navlinks" aria-label="Main"><a href="#services">Services</a><a href="#about">The studio</a><a href="#hours">Hours</a><a href="#contact">Visit</a></nav><a class="btn btn-gold btn-sm nav-cta" href="tel:4175550129" aria-label="Call (417) 555-0129"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span class="nav-cta-text">(417) 555-0129</span></a></div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><p class="eyebrow">A salon for everyone</p><h1>Golden Hour Salon</h1><p class="tagline">Look good. Feel even better.</p><div class="hero-cta"><a class="btn btn-gold" href="#contact">Book an appointment</a><a class="btn btn-ghost" href="#services">See services</a></div><div class="hero-meta"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>(417) 555-0129</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>48 Oak Street, Suite 2, Gladstone, MO</span></div></div><div class="hero-art" aria-hidden="false"><svg viewBox="0 0 480 400" role="img" aria-label="Illustration of an arched salon mirror with gold sparkles"><rect x="0" y="366" width="480" height="20" rx="10" fill="#0E2E22" opacity=".12"/><path d="M128 366 V192 a112 112 0 0 1 224 0 V366Z" fill="#0E2E22"/><path d="M150 366 V192 a90 90 0 0 1 180 0 V366Z" fill="#fbf9f2"/><path d="M150 192 a90 90 0 0 1 180 0 V366" fill="none" stroke="#E7AD3C" stroke-width="3"/><path d="M176 330 C 196 262, 240 222, 296 196" stroke="#E7AD3C" stroke-width="5" fill="none" opacity=".8" stroke-linecap="round"/><path d="M186 356 C 212 300, 256 262, 304 240" stroke="#E7AD3C" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/><circle cx="262" cy="288" r="24" fill="rgba(231,173,60,.25)"/><rect x="104" y="366" width="272" height="22" rx="11" fill="#E7AD3C"/><g fill="#E7AD3C"><path d="M104 132 q3 12 15 15 q-12 3 -15 15 q-3 -12 -15 -15 q12 -3 15 -15Z"/><path d="M388 106 q2 8 10 10 q-8 2 -10 10 q-2 -8 -10 -10 q8 -2 10 -10Z"/><path d="M372 286 q2 7 9 9 q-7 2 -9 9 q-2 -7 -9 -9 q7 -2 9 -9Z"/><circle cx="396" cy="176" r="4"/><circle cx="86" cy="232" r="4" opacity=".7"/></g><g fill="#1d5a43"><path d="M40 366 C 36 316, 58 288, 92 276 C 100 312, 84 348, 40 366Z"/><path d="M40 366 C 30 336, 26 312, 20 288" stroke="#164737" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg></div></div></section>
+<section class="sec services" id="services"><div class="wrap"><div class="sec-head"><p class="eyebrow">Services</p><h2>Time for you</h2><p class="lead">Every visit starts with a talk and ends with a look you love.</p></div><div class="svc-grid"><article class="svc"><div class="svc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 8l12 10M8 16 20 6"/></svg></div><h3>Haircut &amp; Style</h3><p>A full wash, cut and finish shaped to your hair and your day.</p></article><article class="svc"><div class="svc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.6 5 2.4 7.4 9 9-6.6 1.6-8.4 4-9 9-.6-5-2.4-7.4-9-9 6.6-1.6 8.4-4 9-9Z"/></svg></div><h3>Color &amp; Highlights</h3><p>Rich, lasting color with a plan to keep it healthy.</p></article><article class="svc"><div class="svc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.7-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.3-8 10-8 10Z"/></svg></div><h3>Self-Care Facial</h3><p>A calm, 45-minute facial for tired skin.</p></article><article class="svc"><div class="svc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z"/></svg></div><h3>Mani &amp; Pedi</h3><p>Clean, neat nails with polish that lasts.</p></article></div></div></section>
+<section class="sec about" id="about"><div class="wrap about-grid"><div class="about-copy"><p class="eyebrow">The studio</p><h2>Relaxed, bright and all about you.</h2><p>Our small team takes the time to listen. No rush, no pressure, and honest advice for your hair and skin.</p></div><ul class="points"><li><span class="dot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span><div><h3>Friendly, skilled team</h3><p>Stylists who keep learning and love what they do.</p></div></li><li><span class="dot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span><div><h3>Clean, calm space</h3><p>A bright studio where you can slow down for an hour.</p></div></li><li><span class="dot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span><div><h3>Walk-ins when we can</h3><p>No appointment? Call first and we will fit you in if we can.</p></div></li></ul></div></section>
+<section class="sec hours" id="hours"><div class="wrap hours-grid"><div class="hours-copy"><p class="eyebrow">Hours</p><h2>When the chair is ready</h2><p>Call or email to book. We will find a time that works for you.</p></div><div class="hours-card"><div class="hours-head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hours</div><div class="hours-list"><div class="hrow" data-day="0"><dt>Monday</dt><dd>10:00 AM – 6:00 PM</dd></div><div class="hrow" data-day="1"><dt>Tuesday</dt><dd>10:00 AM – 6:00 PM</dd></div><div class="hrow" data-day="2"><dt>Wednesday</dt><dd>10:00 AM – 6:00 PM</dd></div><div class="hrow" data-day="3"><dt>Thursday</dt><dd>10:00 AM – 8:00 PM</dd></div><div class="hrow" data-day="4"><dt>Friday</dt><dd>10:00 AM – 8:00 PM</dd></div><div class="hrow" data-day="5"><dt>Saturday</dt><dd>9:00 AM – 4:00 PM</dd></div><div class="hrow closed" data-day="6"><dt>Sunday</dt><dd>Closed</dd></div></div></div></div></section>
+<section class="sec contact" id="contact"><div class="wrap"><div class="sec-head center"><p class="eyebrow">Visit</p><h2>Treat yourself this week.</h2><p class="lead">Call or email to book your visit. New clients are always welcome.</p></div><div class="contact-grid"><a class="ccard" href="tel:4175550129"><span class="svc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span><span><small>Call</small><strong>(417) 555-0129</strong></span></a><a class="ccard" href="mailto:hello@goldenhoursalon.com"><span class="svc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>Email</small><strong>hello@goldenhoursalon.com</strong></span></a><div class="ccard"><span class="svc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Visit</small><strong>48 Oak Street, Suite 2, Gladstone, MO</strong></span></div></div><div class="contact-cta"><a class="btn btn-gold" href="tel:4175550129"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Call (417) 555-0129</a><a class="btn btn-ghost" href="mailto:hello@goldenhoursalon.com"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email us</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap foot-in"><div><a class="brand" href="#top" aria-label="Golden Hour Salon"><span class="mono">G</span><span class="bname">Golden Hour Salon</span></a><p class="foot-tag">Made with care in Gladstone.</p></div><nav class="foot-links" aria-label="Footer"><a href="#services">Services</a><a href="#about">The studio</a><a href="#hours">Hours</a><a href="#contact">Visit</a></nav></div><div class="wrap foot-base"><span>© 2027 Golden Hour Salon. All rights reserved.</span><span>Website by Mobetta Digital</span></div></footer>
+<script>(function(){try{var d=(new Date().getDay()+6)%7;var r=document.querySelector('.hrow[data-day="'+d+'"]');if(r)r.classList.add('today');}catch(e){}})();</script>
+</body>
+</html>

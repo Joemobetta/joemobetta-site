@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fresh Cut Lawn Care — A greener yard, without the work.</title>
+<meta name="description" content="A greener yard, without the work.">
+<meta name="theme-color" content="#0E2E22">
+<meta property="og:title" content="Fresh Cut Lawn Care — A greener yard, without the work.">
+<meta property="og:description" content="A greener yard, without the work.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Fresh Cut Lawn Care","description":"A greener yard, without the work.","telephone":"(417) 555-0142","email":"hello@freshcutlawn.com","address":{"@type":"PostalAddress","streetAddress":"Serving Gladstone, MO and nearby"},"openingHours":["Mo 08:00-18:00","Tu 08:00-18:00","We 08:00-18:00","Th 08:00-18:00","Fr 08:00-18:00","Sa 09:00-16:00"]}</script>
+<style>
+:root{--green:#0E2E22;--green2:#164737;--green3:#0a2118;--gold:#E7AD3C;--gold2:#f1c368;--cream:#f3efe4;--paper:#fbf9f2;--ink:#13251d;--muted:#586960;--line:rgba(14,46,34,.13);--head:'Inter','Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;--body:'Inter','Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;--radius:22px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{font-family:var(--head);line-height:1.08;letter-spacing:-.02em;margin:0 0 .5em;font-weight:700;color:var(--ink)}
+h1{font-size:clamp(2.4rem,5.4vw,4.05rem)}
+h2{font-size:clamp(1.85rem,3.6vw,2.65rem)}
+h3{font-size:1.2rem;letter-spacing:-.01em;line-height:1.28}
+p{margin:0 0 1em}
+a{color:inherit;text-decoration:none}
+ul,dl,dd{margin:0;padding:0;list-style:none}
+::selection{background:var(--gold);color:var(--green)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.ico{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.75rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#8a6415;margin:0 0 1rem}
+.eyebrow::before{content:"";width:26px;height:2px;background:currentColor;border-radius:2px}
+.hero .eyebrow,.contact .eyebrow,.about .eyebrow{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.92rem 1.55rem;border-radius:999px;font-weight:700;font-size:.98rem;line-height:1;border:1.5px solid transparent;transition:transform .15s,background-color .15s,border-color .15s,color .15s;cursor:pointer;font-family:var(--body)}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:#1c1608}
+.btn-gold:hover{background:var(--gold2)}
+.btn-ghost{border-color:rgba(243,239,228,.4);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-sm{padding:.68rem 1.05rem;font-size:.9rem}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(14,46,34,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--cream);border-bottom:1px solid rgba(231,173,60,.2)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+.brand{display:inline-flex;align-items:center;gap:.7rem;font-weight:800;font-size:1.08rem;letter-spacing:-.01em;min-width:0}
+.mono{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--gold);color:var(--green);font-weight:900;font-size:1.08rem;font-family:var(--body);flex:none}
+.bname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.navlinks{display:flex;gap:30px;font-size:.95rem;font-weight:600;color:rgba(243,239,228,.82)}
+.navlinks a{transition:color .15s}
+.navlinks a:hover{color:var(--gold)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:var(--cream);background:radial-gradient(900px 520px at 84% 6%,rgba(231,173,60,.2),transparent 62%),linear-gradient(155deg,var(--green2),var(--green) 55%,var(--green3))}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:56px;align-items:center;padding:92px 0 100px}
+.hero-copy{position:relative;z-index:1;min-width:0}
+.hero h1{color:var(--cream);margin-bottom:.35em;overflow-wrap:break-word}
+.tagline{font-size:clamp(1.12rem,1.7vw,1.32rem);color:rgba(243,239,228,.82);max-width:36ch;margin-bottom:2rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:2.3rem}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.95rem;color:rgba(243,239,228,.78)}
+.hero-meta span{display:inline-flex;align-items:center;gap:.5rem;min-width:0}
+.hero-meta .ico{color:var(--gold);width:1.05em;height:1.05em}
+.hero-art{position:relative;min-width:0}
+.hero-art svg{width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.28))}
+
+/* sections */
+.sec{padding:92px 0}
+.sec-head{max-width:660px;margin-bottom:44px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head.center .eyebrow::before{display:none}
+.sec-head h2{margin-bottom:.35em}
+.lead{color:var(--muted);font-size:1.08rem;margin:0}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:20px}
+.svc{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;box-shadow:0 1px 0 rgba(14,46,34,.03),0 14px 30px -22px rgba(14,46,34,.28);transition:transform .18s,box-shadow .18s}
+.svc:hover{transform:translateY(-3px);box-shadow:0 22px 40px -24px rgba(14,46,34,.4)}
+.svc-ico{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:rgba(231,173,60,.2);color:#7a5a12;margin-bottom:18px;flex:none}
+.svc-ico .ico{width:24px;height:24px}
+.svc h3{margin-bottom:.4em}
+.svc p{color:var(--muted);font-size:.97rem;margin:0}
+
+/* about */
+.about{background:var(--paper)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about-copy p{color:var(--muted);font-size:1.06rem;margin:0}
+.points{display:grid;gap:14px}
+.points li{display:flex;gap:14px;align-items:flex-start;background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.points .dot{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:var(--gold);flex:none}
+.points .dot .ico{width:17px;height:17px}
+.points h3{font-size:1.02rem;margin:0 0 .15em}
+.points p{color:var(--muted);font-size:.93rem;margin:0}
+
+/* hours */
+.hours-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.hours-copy p{color:var(--muted);margin:0}
+.hours-card{background:var(--green);color:var(--cream);border-radius:26px;padding:34px 36px;box-shadow:0 30px 60px -36px rgba(14,46,34,.6);position:relative;overflow:hidden}
+.hours-card::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(231,173,60,.28),transparent 70%);pointer-events:none}
+.hours-head{display:flex;align-items:center;gap:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--gold);margin-bottom:14px}
+.hours-head .ico{width:18px;height:18px}
+.hrow{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px dashed rgba(243,239,228,.18);font-size:1rem}
+.hrow:last-child{border-bottom:0;padding-bottom:0}
+.hrow dt{font-weight:600;color:rgba(243,239,228,.78)}
+.hrow dd{margin:0;font-weight:700;color:var(--cream);font-variant-numeric:tabular-nums;text-align:right}
+.hrow.closed dd{color:rgba(243,239,228,.45);font-weight:600}
+.hrow.today dt,.hrow.today dd{color:var(--gold)}
+
+/* contact */
+.contact{background:radial-gradient(800px 420px at 15% 0%,rgba(231,173,60,.16),transparent 60%),linear-gradient(160deg,var(--green2),var(--green3));color:var(--cream)}
+.contact .sec-head{color:var(--cream)}
+.contact h2{color:var(--cream)}
+.contact .lead{color:rgba(243,239,228,.82)}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:34px}
+.ccard{display:flex;gap:16px;align-items:flex-start;padding:24px;border-radius:20px;background:rgba(243,239,228,.06);border:1px solid rgba(243,239,228,.14);transition:border-color .15s,background-color .15s;min-width:0}
+a.ccard:hover{border-color:rgba(231,173,60,.6);background:rgba(243,239,228,.09)}
+.ccard .svc-ico{margin:0;background:rgba(231,173,60,.18);color:var(--gold)}
+.ccard small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.3em}
+.ccard strong{display:block;font-size:1.03rem;line-height:1.4;overflow-wrap:anywhere;color:var(--cream);font-weight:700}
+.contact-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* footer */
+.foot{background:var(--green3);color:rgba(243,239,228,.72);padding:52px 0 26px;font-size:.94rem}
+.foot-in{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid rgba(243,239,228,.1);margin-bottom:22px}
+.foot .brand{color:var(--cream);margin-bottom:.6rem}
+.foot-tag{margin:0;max-width:36ch}
+.foot-links{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:flex-start;font-weight:600}
+.foot-links a:hover{color:var(--gold)}
+.foot-base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.84rem;color:rgba(243,239,228,.5)}
+
+/* responsive */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:40px;padding:64px 0 72px}
+  .hero-art{max-width:420px;margin-inline:auto;width:100%}
+}
+@media(max-width:820px){
+  .navlinks{display:none}
+  .about-grid{grid-template-columns:1fr;gap:34px}
+}
+@media(max-width:860px){
+  .hours-grid{grid-template-columns:1fr;gap:30px}
+}
+@media(max-width:640px){
+  .wrap{width:min(1120px,100% - 36px)}
+  .sec{padding:68px 0}
+  .svc{padding:24px 22px}
+  .hours-card{padding:28px 24px}
+  .nav-in{height:64px;gap:12px}
+  .nav-cta-text{display:none}
+  .btn{padding:.88rem 1.35rem}
+  .contact-cta .btn{flex:1 1 auto}
+  .hero-meta{gap:8px 18px}
+}
+
+.t-lawn .hero{background:radial-gradient(760px 460px at 86% 4%,rgba(231,173,60,.24),transparent 62%),repeating-linear-gradient(118deg,rgba(231,173,60,.045) 0 2px,transparent 2px 46px),linear-gradient(155deg,#17493a,var(--green) 55%,var(--green3))}
+</style>
+</head>
+<body class="t-lawn">
+<header class="nav" id="top"><div class="wrap nav-in"><a class="brand" href="#top" aria-label="Fresh Cut Lawn Care"><span class="mono">F</span><span class="bname">Fresh Cut Lawn Care</span></a><nav class="navlinks" aria-label="Main"><a href="#services">Services</a><a href="#about">Why us</a><a href="#hours">Hours</a><a href="#contact">Contact</a></nav><a class="btn btn-gold btn-sm nav-cta" href="tel:4175550142" aria-label="Call (417) 555-0142"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span class="nav-cta-text">(417) 555-0142</span></a></div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><p class="eyebrow">Lawn care you can count on</p><h1>Fresh Cut Lawn Care</h1><p class="tagline">A greener yard, without the work.</p><div class="hero-cta"><a class="btn btn-gold" href="#contact">Get a free quote</a><a class="btn btn-ghost" href="#services">See services</a></div><div class="hero-meta"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>(417) 555-0142</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Serving Gladstone, MO and nearby</span></div></div><div class="hero-art" aria-hidden="false"><svg viewBox="0 0 480 400" role="img" aria-label="Illustration of a freshly mowed green lawn"><defs><clipPath id="cl-lawn"><rect x="0" y="150" width="480" height="250" rx="30"/></clipPath></defs><circle cx="372" cy="88" r="84" fill="#E7AD3C" opacity=".16"/><circle cx="372" cy="88" r="54" fill="#E7AD3C"/><path d="M0 215 C 90 160, 190 170, 270 205 S 420 235, 480 190 L480 400 L0 400Z" fill="#1d5a43"/><g clip-path="url(#cl-lawn)"><path d="M0 250 C 120 205, 230 215, 320 250 S 430 275, 480 240 L480 400 L0 400Z" fill="#2c7a58"/><path d="M-20 302 C 100 257, 220 264, 320 300 S 440 322, 500 287" stroke="#3f946c" stroke-width="22" fill="none"/><path d="M-20 338 C 100 297, 220 302, 320 336 S 440 358, 500 324" stroke="#3f946c" stroke-width="22" fill="none"/><path d="M-20 374 C 100 336, 220 340, 320 372 S 440 394, 500 360" stroke="#3f946c" stroke-width="22" fill="none"/></g><g transform="translate(84 128)"><rect x="-7" y="40" width="14" height="62" rx="5" fill="#0a2118"/><circle cx="0" cy="14" r="34" fill="#164737"/><circle cx="-20" cy="36" r="20" fill="#1d5a43"/><circle cx="20" cy="38" r="22" fill="#164737"/></g><g fill="#E7AD3C"><path d="M150 96 q3 9 12 12 q-9 3 -12 12 q-3 -9 -12 -12 q9 -3 12 -12Z"/><circle cx="190" cy="74" r="4"/><circle cx="300" cy="150" r="5" opacity=".7"/></g></svg></div></div></section>
+<section class="sec services" id="services"><div class="wrap"><div class="sec-head"><p class="eyebrow">Services</p><h2>What we do</h2><p class="lead">Simple, honest yard care for homes and small businesses.</p></div><div class="svc-grid"><article class="svc"><div class="svc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 1 9-4 15-12 15Z"/><path d="M5 19c2-5 5-8 9-10"/></svg></div><h3>Lawn Mowing</h3><p>Weekly or every-other-week cuts with crisp, clean stripes.</p></article><article class="svc"><div class="svc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 8l12 10M8 16 20 6"/></svg></div><h3>Edge &amp; Trim</h3><p>Sharp edges along walks, drives and garden beds.</p></article><article class="svc"><div class="svc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z"/></svg></div><h3>Yard Cleanup</h3><p>Leaf removal, bed weeding and seasonal cleanups.</p></article><article class="svc"><div class="svc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></div><h3>Fertilize &amp; Weed Control</h3><p>A simple care plan that keeps your grass thick and healthy.</p></article></div></div></section>
+<section class="sec about" id="about"><div class="wrap about-grid"><div class="about-copy"><p class="eyebrow">Why neighbors choose us</p><h2>Reliable work, fair prices.</h2><p>We show up when we say we will, treat your yard like our own, and leave it clean every visit. No long contracts. No surprise fees.</p></div><ul class="points"><li><span class="dot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span><div><h3>On time, every visit</h3><p>You get a reminder the day before, and a clean cut on the day we promised.</p></div></li><li><span class="dot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span><div><h3>Clear, upfront pricing</h3><p>You know the price before we start. No hidden charges.</p></div></li><li><span class="dot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span><div><h3>Locally owned and operated</h3><p>A small local team that stands behind every job.</p></div></li></ul></div></section>
+<section class="sec hours" id="hours"><div class="wrap hours-grid"><div class="hours-copy"><p class="eyebrow">Hours</p><h2>When we are around</h2><p>Call or text to book a visit. We reply the same day.</p></div><div class="hours-card"><div class="hours-head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hours</div><div class="hours-list"><div class="hrow" data-day="0"><dt>Monday</dt><dd>8:00 AM – 6:00 PM</dd></div><div class="hrow" data-day="1"><dt>Tuesday</dt><dd>8:00 AM – 6:00 PM</dd></div><div class="hrow" data-day="2"><dt>Wednesday</dt><dd>8:00 AM – 6:00 PM</dd></div><div class="hrow" data-day="3"><dt>Thursday</dt><dd>8:00 AM – 6:00 PM</dd></div><div class="hrow" data-day="4"><dt>Friday</dt><dd>8:00 AM – 6:00 PM</dd></div><div class="hrow" data-day="5"><dt>Saturday</dt><dd>9:00 AM – 4:00 PM</dd></div><div class="hrow closed" data-day="6"><dt>Sunday</dt><dd>Closed</dd></div></div></div></div></section>
+<section class="sec contact" id="contact"><div class="wrap"><div class="sec-head center"><p class="eyebrow">Contact</p><h2>Ready for a better-looking yard?</h2><p class="lead">Call or email for a free quote. We serve homes and small businesses in the area.</p></div><div class="contact-grid"><a class="ccard" href="tel:4175550142"><span class="svc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span><span><small>Call</small><strong>(417) 555-0142</strong></span></a><a class="ccard" href="mailto:hello@freshcutlawn.com"><span class="svc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>Email</small><strong>hello@freshcutlawn.com</strong></span></a><div class="ccard"><span class="svc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Visit</small><strong>Serving Gladstone, MO and nearby</strong></span></div></div><div class="contact-cta"><a class="btn btn-gold" href="tel:4175550142"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Call (417) 555-0142</a><a class="btn btn-ghost" href="mailto:hello@freshcutlawn.com"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email us</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap foot-in"><div><a class="brand" href="#top" aria-label="Fresh Cut Lawn Care"><span class="mono">F</span><span class="bname">Fresh Cut Lawn Care</span></a><p class="foot-tag">Proudly serving our neighbors.</p></div><nav class="foot-links" aria-label="Footer"><a href="#services">Services</a><a href="#about">Why us</a><a href="#hours">Hours</a><a href="#contact">Contact</a></nav></div><div class="wrap foot-base"><span>© 2027 Fresh Cut Lawn Care. All rights reserved.</span><span>Website by Mobetta Digital</span></div></footer>
+<script>(function(){try{var d=(new Date().getDay()+6)%7;var r=document.querySelector('.hrow[data-day="'+d+'"]');if(r)r.classList.add('today');}catch(e){}})();</script>
+</body>
+</html>
